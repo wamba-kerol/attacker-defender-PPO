@@ -1,0 +1,47 @@
+# Hyperparamètres PPO pour les deux agents (cf. Table 7 du rapport)
+attacker:
+  algorithm: PPO
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.20
+  n_epochs: 10
+  batch_size: 256
+  n_steps: 2048
+  learning_rate: 3.0e-4
+  ent_coef: 0.02         # entropie élevée pour exploration
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  policy_kwargs:
+    net_arch: [128, 128]
+    activation: tanh
+
+defender:
+  algorithm: PPO
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.10        # clipping plus serré (Section 7.3)
+  n_epochs: 10
+  batch_size: 256
+  n_steps: 2048
+  learning_rate: 3.0e-4
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  policy_kwargs:
+    net_arch: [128, 128]
+    activation: tanh
+
+# Self-play
+self_play:
+  adversary_pool_size: 5
+  pool_update_interval: 4096   # steps entre snapshots
+  uniform_sampling: true
+
+# Phases d'entraînement
+training:
+  phase1_steps: 60000    # attaquant vs no defense
+  phase2_steps: 60000    # attaquant vs static defense
+  phase3_steps: 100000   # self-play dynamique
+  eval_interval: 10000
+  eval_episodes: 50
+  seed: 42
