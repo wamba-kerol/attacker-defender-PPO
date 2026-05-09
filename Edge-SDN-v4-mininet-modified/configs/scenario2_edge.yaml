@@ -1,0 +1,29 @@
+# Scénario 2 : Attaque ciblant les serveurs Edge
+scenario:
+  name: "scenario2_edge"
+  target_layer: "edge"
+  description: "Reconnaissance + exploitation Edge pour exfiltrer données IoT agrégées"
+  max_steps: 100
+
+# Récompenses
+rewards:
+  alpha: 50.0
+  beta: 5.0
+  delta: 1.0
+
+defense_costs:
+  honeypot: 0.60   # honeypot Edge plus coûteux (faux serveur entier)
+  mtd: 1.40        # MTD Edge plus disruptif
+  observe: 0.05
+
+attacker:
+  exfiltration_threshold: 0.75
+  scan_efficiency: 0.70   # Edge plus difficile à reconnaître
+
+defender:
+  honeypot_effectiveness: 0.85   # leurre Edge très convaincant
+  mtd_effectiveness: 0.85
+  sinkhole_capture: 0.80
+  # Scénario 2 : le défenseur déploie honeypots Edge + MTD Edge
+  # Actions autorisées : honeypot_edge + mtd_edge (pas d'actions IoT)
+  allowed_actions: "honeypot_edge_mtd_edge"

@@ -1,0 +1,30 @@
+# Scénario 1 : Attaque ciblant les noeuds IoT
+scenario:
+  name: "scenario1_iot"
+  target_layer: "iot"
+  description: "Reconnaissance + exploitation IoT pour exfiltrer données via les serveurs Edge"
+  max_steps: 80
+
+# Récompenses (cf. section 5 du rapport)
+rewards:
+  alpha: 50.0    # récompense terminale exfiltration
+  beta: 5.0      # récompense de progression (nouvelle info)
+  delta: 1.0     # pénalité temporelle
+
+# Coûts défensifs
+defense_costs:
+  honeypot: 0.50
+  mtd: 1.20
+  observe: 0.05
+
+# Pondérations spécifiques
+attacker:
+  exfiltration_threshold: 0.70  # seuil compétence/données — un peu plus dur
+  scan_efficiency: 0.85         # IoT plus simple à scanner
+
+defender:
+  honeypot_effectiveness: 0.75  # capture probability si déployé sur la cible
+  mtd_effectiveness: 0.90        # invalidation cartographie
+  # Scénario 1 : le défenseur n'utilise que le MTD sur les noeuds IoT
+  # Actions autorisées : mtd_iot uniquement (pas de honeypot, pas de mtd_edge)
+  allowed_actions: "mtd_iot_only"
