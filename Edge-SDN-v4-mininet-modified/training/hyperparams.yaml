@@ -42,6 +42,7 @@ training:
   phase1_steps: 60000    # attaquant vs no defense
   phase2_steps: 60000    # attaquant vs static defense
   phase3_steps: 100000   # self-play dynamique
+  episodes_per_phase: 1000
   eval_interval: 10000
-  eval_episodes: 50
+  eval_episodes: 1000
   seed: 42

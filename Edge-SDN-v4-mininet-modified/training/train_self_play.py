@@ -19,10 +19,11 @@ import numpy as np
 from agents.self_play_runner import SelfPlayRunner
 from envs.mininet_bridge import MininetBridge
 from training.callbacks import EpisodeMetricsCallback
+from training.artifacts import reset_training_artifacts
 
 
 def _eval_self_play(runner: SelfPlayRunner, csv_path: str,
-                    n_episodes: int = 200) -> None:
+                    n_episodes: int = 1000) -> None:
     """Évalue le couple (attaquant, défenseur) entraînés en self-play."""
     Path(csv_path).parent.mkdir(parents=True, exist_ok=True)
     env = runner.atk_env_raw
@@ -62,7 +63,8 @@ def run_phase3(scenario_cfg: str = "configs/scenario1_iot.yaml",
                total_timesteps: int = 200_000,
                out_csv: str = "data/results/phase3_metrics.csv",
                model_prefix: str = "phase3",
-               eval_episodes: int = 200,
+               eval_episodes: int = 1000,
+               max_episodes: int = 1000,
                seed: int = 42):
     print("=" * 70)
     print("PHASE 3 : Self-play PPO attaquant <-> PPO défenseur (déception dynamique)")
@@ -81,6 +83,12 @@ def run_phase3(scenario_cfg: str = "configs/scenario1_iot.yaml",
     # le même réseau réel).
     bridge = MininetBridge(num_iot=n_iot, num_edge=n_edge)
     bridge.start()
+
+    train_csv = out_csv.replace(".csv", "_training.csv")
+    reset_training_artifacts(
+        csv_paths=[out_csv, train_csv],
+        log_dirs=["data/logs/self_play"],
+    )
 
     try:
         runner = SelfPlayRunner(
@@ -105,9 +113,9 @@ def run_phase3(scenario_cfg: str = "configs/scenario1_iot.yaml",
         runner.warm_start_attacker(_warm_path)
 
         # ── Callback métriques défenseur ──────────────────────────────
-        train_csv = out_csv.replace(".csv", "_training.csv")
         cb_def = EpisodeMetricsCallback(train_csv,
-                                        phase_label="phase3_dynamic_defense_training")
+                                        phase_label="phase3_dynamic_defense_training",
+                                        max_episodes=max_episodes)
 
         runner.train(total_timesteps=total_timesteps,
                      defender_callback=cb_def)
@@ -129,10 +137,12 @@ if __name__ == "__main__":
     p.add_argument("--steps", type=int, default=200_000)
     p.add_argument("--out-csv", default="data/results/phase3_metrics.csv")
     p.add_argument("--model-prefix", default="phase3")
-    p.add_argument("--eval-episodes", type=int, default=200)
+    p.add_argument("--eval-episodes", type=int, default=1000)
+    p.add_argument("--max-episodes", type=int, default=1000)
     p.add_argument("--seed", type=int, default=42)
     args = p.parse_args()
     run_phase3(scenario_cfg=args.scenario, net_cfg=args.net_cfg,
                hp_path=args.hp, total_timesteps=args.steps,
                out_csv=args.out_csv, model_prefix=args.model_prefix,
-               eval_episodes=args.eval_episodes, seed=args.seed)
+               eval_episodes=args.eval_episodes,
+               max_episodes=args.max_episodes, seed=args.seed)

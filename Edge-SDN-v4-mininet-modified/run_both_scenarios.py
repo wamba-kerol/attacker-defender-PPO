@@ -101,6 +101,7 @@ def run_scenario(
     hp: dict,
     steps: dict,
     eval_eps: int,
+    max_eps: int,
     seed: int,
     phase_filter: int | None,
     results_dir: Path,
@@ -134,6 +135,7 @@ def run_scenario(
             total_timesteps=steps[1],
             out_csv=csv_paths["phase1_no_defense"],
             model_out=_model_prefix(models_dir, "1"),
+            max_episodes=max_eps,
             seed=seed,
         )
         print(f"  ✓ Phase 1 terminée en {_elapsed(t0)}\n")
@@ -149,6 +151,7 @@ def run_scenario(
             total_timesteps=steps[2],
             out_csv=csv_paths["phase2_static_defense"],
             model_out=_model_prefix(models_dir, "2"),
+            max_episodes=max_eps,
             seed=seed,
         )
         print(f"  ✓ Phase 2 terminée en {_elapsed(t0)}\n")
@@ -165,6 +168,7 @@ def run_scenario(
             out_csv=csv_paths["phase3_dynamic_defense"],
             model_prefix=str(models_dir / "phase3"),
             eval_episodes=eval_eps,
+            max_episodes=max_eps,
             seed=seed,
         )
         print(f"  ✓ Phase 3 terminée en {_elapsed(t0)}\n")
@@ -230,17 +234,20 @@ def main() -> None:
     # ── Hyperparamètres ───────────────────────────────────────────────────────
     with open(HP_PATH, "r") as f:
         hp = yaml.safe_load(f)
+    episodes_per_phase = int(hp["training"].get("episodes_per_phase", 1000))
 
     if args.quick:
         steps = {1: 8_000, 2: 8_000, 3: 16_000}
         eval_eps = 60
+        max_eps = min(episodes_per_phase, 200)
     else:
         steps = {
             1: hp["training"]["phase1_steps"],
             2: hp["training"]["phase2_steps"],
             3: hp["training"]["phase3_steps"],
         }
-        eval_eps = 200
+        eval_eps = int(hp["training"].get("eval_episodes", 1000))
+        max_eps = episodes_per_phase
 
     results_root = Path(args.results_root)
 
@@ -271,6 +278,7 @@ def main() -> None:
                 hp=hp,
                 steps=steps,
                 eval_eps=eval_eps,
+                max_eps=max_eps,
                 seed=args.seed,
                 phase_filter=args.phase,
                 results_dir=results_dir,

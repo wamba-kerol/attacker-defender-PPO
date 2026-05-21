@@ -4,9 +4,8 @@ clés (TTC, deception rate, rewards, etc.) dans un CSV pour le post-traitement.
 """
 from __future__ import annotations
 import csv
-import os
 from pathlib import Path
-from typing import Optional, List, Dict
+from typing import Optional
 import numpy as np
 
 from stable_baselines3.common.callbacks import BaseCallback
@@ -28,11 +27,12 @@ class EpisodeMetricsCallback(BaseCallback):
     ]
 
     def __init__(self, csv_path: str, phase_label: str = "phase",
-                 verbose: int = 0):
+                 max_episodes: Optional[int] = None, verbose: int = 0):
         super().__init__(verbose)
         self.csv_path = Path(csv_path)
         self.csv_path.parent.mkdir(parents=True, exist_ok=True)
         self.phase_label = phase_label
+        self.max_episodes = max_episodes
         self._episode_idx = 0
         self._wrote_header = False
         self._last_atk_R = 0.0
@@ -100,4 +100,8 @@ class EpisodeMetricsCallback(BaseCallback):
 
                 self._cum_atk = 0.0
                 self._cum_def = 0.0
+
+                if self.max_episodes is not None and self._episode_idx >= self.max_episodes:
+                    print(f"[{self.phase_label}] arrêt à {self.max_episodes} épisodes.")
+                    return False
         return True

@@ -1,6 +1,6 @@
 # Edge-SDN-v4 — Déception Dynamique vs Attaquant PPO Autonome
 
-Implémentation complète du cadre formel décrit dans le rapport technique
+Implémentation complète du cadre formel de la
 "Déception Dynamique contre des Bots Autonomes basés sur l'Apprentissage par
 Renforcement dans les Environnements Edge Computing Orchestrés par SDN".
 
@@ -8,7 +8,7 @@ Renforcement dans les Environnements Edge Computing Orchestrés par SDN".
 
 ```
 Edge-SDN-v4/
-├── agents/              # PPO attaquant, défenseur, self-play runner
+├── agents/              # PPO attaquant, PPOdéfenseur, self-play runner
 ├── configs/             # YAML : réseau, scénario 1 IoT, scénario 2 Edge
 ├── core/                # Moteur déception, MTD, table de récompenses
 ├── data/
@@ -34,8 +34,7 @@ pip install -r requirements.txt
 ```
 
 Mininet et Ryu sont **détectés automatiquement** au démarrage de l'entraînement.
-S'ils sont présents, le réseau réel est lancé et synchronisé. S'ils sont absents,
-l'entraînement continue en simulation pure — les résultats sont identiques.
+S'ils sont présents, le réseau réel est lancé et synchronisé. 
 
 Pour activer l'intégration réseau réelle :
 

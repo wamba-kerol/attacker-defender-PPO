@@ -18,6 +18,7 @@ from envs.edge_network_env import EdgeNetworkEnv, DEFENSE_NONE, ATK_VERBOSE_STEP
 from envs.mininet_bridge import MininetBridge
 from agents.attacker_agent import build_attacker_ppo
 from training.callbacks import EpisodeMetricsCallback
+from training.artifacts import reset_training_artifacts
 
 
 def run_phase1(scenario_cfg: str = "configs/scenario1_iot.yaml",
@@ -26,6 +27,7 @@ def run_phase1(scenario_cfg: str = "configs/scenario1_iot.yaml",
                total_timesteps: int = 150_000,
                out_csv: str = "data/results/phase1_metrics.csv",
                model_out: str = "data/models/phase1_attacker",
+               max_episodes: int = 1000,
                seed: int = 42):
     print("=" * 70)
     print("PHASE 1 : Attaquant PPO vs PAS de défense active")
@@ -33,6 +35,11 @@ def run_phase1(scenario_cfg: str = "configs/scenario1_iot.yaml",
 
     with open(hp_path, "r") as f:
         hp = yaml.safe_load(f)
+
+    reset_training_artifacts(
+        csv_paths=[out_csv],
+        log_dirs=["data/logs/phase1"],
+    )
 
     # ── Charger config réseau pour dimensionner le bridge ──────────────
     with open(net_cfg, "r") as f:
@@ -59,7 +66,11 @@ def run_phase1(scenario_cfg: str = "configs/scenario1_iot.yaml",
                                    log_dir="data/logs/phase1",
                                    seed=seed, verbose=0)
 
-        cb = EpisodeMetricsCallback(out_csv, phase_label="phase1_no_defense")
+        cb = EpisodeMetricsCallback(
+            out_csv,
+            phase_label="phase1_no_defense",
+            max_episodes=max_episodes,
+        )
         model.learn(total_timesteps=total_timesteps, callback=cb,
                     progress_bar=False)
         Path(model_out).parent.mkdir(parents=True, exist_ok=True)
@@ -81,8 +92,10 @@ if __name__ == "__main__":
     p.add_argument("--steps", type=int, default=150_000)
     p.add_argument("--out-csv", default="data/results/phase1_metrics.csv")
     p.add_argument("--out-model", default="data/models/phase1_attacker")
+    p.add_argument("--max-episodes", type=int, default=1000)
     p.add_argument("--seed", type=int, default=42)
     args = p.parse_args()
     run_phase1(scenario_cfg=args.scenario, net_cfg=args.net_cfg,
                hp_path=args.hp, total_timesteps=args.steps,
-               out_csv=args.out_csv, model_out=args.out_model, seed=args.seed)
+               out_csv=args.out_csv, model_out=args.out_model,
+               max_episodes=args.max_episodes, seed=args.seed)
