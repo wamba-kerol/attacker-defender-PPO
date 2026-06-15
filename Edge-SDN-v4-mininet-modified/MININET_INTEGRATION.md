@@ -151,12 +151,4 @@ sont donc **identiques** que Mininet soit présent ou non.
 | §3.2.3 Sinkhole | `SDNController.push_sinkhole` | non synchronisé (scénarios 1 & 2) |
 | Honeypot scénario 2 | `DeceptionEngine.deploy_honeypot_edge` | `MininetBridge.on_honeypot_edge` |
 
-## Limitations
-
-- Le sinkhole OpenFlow (`push_sinkhole`) n'est pas synchronisé vers Mininet :
-  il s'agit d'une isolation logique dans le simulateur, sans équivalent direct
-  dans les scénarios 1 et 2.
-- Les honeypots IoT (scénario 1) n'ont pas de représentation dans le réseau
-  réel : c'est intentionnel (voir section Scénario 1 ci-dessus).
-- La détection d'attaque en temps réel nécessiterait un IDS (Suricata/Snort)
-  en complément, hors périmètre de ce projet.
+ 

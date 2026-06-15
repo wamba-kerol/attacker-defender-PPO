@@ -104,18 +104,7 @@ donc identiques avec ou sans Mininet.
 
 ## Résultats
 
-Tous les graphes sont produits automatiquement dans `data/results/` :
-
-- `fig_01_ttc_evolution.png`       — Time-To-Compromise par phase
-- `fig_02_rewards_attacker.png`    — Récompenses attaquant
-- `fig_03_rewards_defender.png`    — Récompenses défenseur
-- `fig_04_defense_success.png`     — Taux de succès défensif par phase
-- `fig_05_deception_metrics.png`   — Captures HP + invalidations MTD
-- `fig_06_overhead_latency.png`    — Coût défensif (ressources, latence)
-- `fig_07_alerts_distribution.png` — Distribution des alertes SDN
-- `fig_08_metrics_radar.png`       — Profil normalisé des phases
-- `fig_09_action_distribution.png` — Répartition des actions
-- `fig_10_ttc_boxplot.png`         — Distribution TTC par phase
+Tous les graphes sont produits automatiquement dans `data/results/ 
 
 Plus `summary_table.csv` avec les métriques agrégées.
 
