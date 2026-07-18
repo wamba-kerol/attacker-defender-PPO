@@ -20,6 +20,7 @@ from agents.self_play_runner import SelfPlayRunner
 from envs.mininet_bridge import MininetBridge
 from training.callbacks import EpisodeMetricsCallback
 from training.artifacts import reset_training_artifacts
+from training.mlflow_utils import mlflow_run, log_params_from_config, is_mlflow_available
 
 
 def _eval_self_play(runner: SelfPlayRunner, csv_path: str,
@@ -90,39 +91,55 @@ def run_phase3(scenario_cfg: str = "configs/scenario1_iot.yaml",
         log_dirs=["data/logs/self_play"],
     )
 
+    with open(scenario_cfg, "r") as f:
+        scenario_cfg_data = yaml.safe_load(f)
+
     try:
-        runner = SelfPlayRunner(
-            net_cfg_path=net_cfg,
-            scenario_cfg_path=scenario_cfg,
-            hp_atk=hp["attacker"],
-            hp_def=hp["defender"],
-            pool_size=hp["self_play"]["adversary_pool_size"],
-            swap_interval_steps=hp["self_play"]["pool_update_interval"],
-            seed=seed,
-        )
+        with mlflow_run(
+            run_name=f"phase3-{Path(scenario_cfg).stem}",
+            experiment_name="edge-sdn-ppo",
+            tags={"phase": "phase3", "scenario": Path(scenario_cfg).stem, "mode": "self-play"},
+        ) as _:
+            if is_mlflow_available():
+                log_params_from_config(net_cfg_data, scenario_cfg_data, hp, run_name=f"phase3-{Path(scenario_cfg).stem}")
 
-        # ── Connecter le bridge aux deux environnements ─────────────────
-        runner.set_bridge(bridge)
+            runner = SelfPlayRunner(
+                net_cfg_path=net_cfg,
+                scenario_cfg_path=scenario_cfg,
+                hp_atk=hp["attacker"],
+                hp_def=hp["defender"],
+                pool_size=hp["self_play"]["adversary_pool_size"],
+                swap_interval_steps=hp["self_play"]["pool_update_interval"],
+                seed=seed,
+            )
 
-        # ── Warm-start attaquant depuis phase 2 ────────────────────────
-        import os
-        _prefix_dir = str(Path(model_prefix).parent)
-        _warm_path = os.path.join(_prefix_dir, "phase2_attacker")
-        if not (Path(_warm_path).exists() or Path(_warm_path + ".zip").exists()):
-            _warm_path = "data/models/phase2_attacker"
-        runner.warm_start_attacker(_warm_path)
+            # ── Connecter le bridge aux deux environnements ─────────────────
+            runner.set_bridge(bridge)
 
-        # ── Callback métriques défenseur ──────────────────────────────
-        cb_def = EpisodeMetricsCallback(train_csv,
-                                        phase_label="phase3_dynamic_defense_training",
-                                        max_episodes=max_episodes)
+            # ── Warm-start attaquant depuis phase 2 ────────────────────────
+            import os
+            _prefix_dir = str(Path(model_prefix).parent)
+            _warm_path = os.path.join(_prefix_dir, "phase2_attacker")
+            if not (Path(_warm_path).exists() or Path(_warm_path + ".zip").exists()):
+                _warm_path = "data/models/phase2_attacker"
+            runner.warm_start_attacker(_warm_path)
 
-        runner.train(total_timesteps=total_timesteps,
-                     defender_callback=cb_def)
-        runner.save(prefix=model_prefix)
-        _eval_self_play(runner, csv_path=out_csv, n_episodes=eval_episodes)
+            # ── Callback métriques défenseur ──────────────────────────────
+            cb_def = EpisodeMetricsCallback(train_csv,
+                                            phase_label="phase3_dynamic_defense_training",
+                                            max_episodes=max_episodes)
 
-        print(f"[Phase 3] {bridge}")
+            runner.train(total_timesteps=total_timesteps,
+                         defender_callback=cb_def)
+            runner.save(prefix=model_prefix)
+            if is_mlflow_available():
+                import mlflow
+                model_path = f"{model_prefix}_attacker.zip"
+                if Path(model_path).exists():
+                    mlflow.log_artifact(model_path)
+            _eval_self_play(runner, csv_path=out_csv, n_episodes=eval_episodes)
+
+            print(f"[Phase 3] {bridge}")
     finally:
         bridge.stop()
 

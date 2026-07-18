@@ -192,9 +192,9 @@ def build_topo(num_iot: int = 12, num_edge: int = 3, num_ap: int = 5,
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Topologie Mininet Edge-SDN v4")
-    p.add_argument("--iot",  type=int, default=12)
-    p.add_argument("--edge", type=int, default=3)
-    p.add_argument("--ap",   type=int, default=5)
+    p.add_argument("--iot",  type=int, default=100)
+    p.add_argument("--edge", type=int, default=20)
+    p.add_argument("--ap",   type=int, default=10)
     p.add_argument("--controller-ip",   default="127.0.0.1")
     p.add_argument("--controller-port", type=int, default=6633)
     p.add_argument("--no-ryu", action="store_true",

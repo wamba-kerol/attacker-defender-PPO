@@ -7,3 +7,4 @@ stable-baselines3>=2.4
 torch>=2.0
 PyYAML>=6.0
 tqdm
+mlflow>=2.14

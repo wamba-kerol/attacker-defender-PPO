@@ -1,9 +1,9 @@
 # Configuration du réseau SDN/Edge/IoT
 network:
-  num_iot_nodes: 12        # N : nombre de noeuds IoT
-  num_edge_servers: 3      # NE : nombre de serveurs Edge
-  num_switches: 3          # Nsw : switches OpenFlow
-  num_access_points: 5     # AP : points d'accès
+  num_iot_nodes: 100       # N : nombre de noeuds IoT
+  num_edge_servers: 20    # NE : nombre de serveurs Edge
+  num_switches: 10        # Nsw : switches OpenFlow
+  num_access_points: 10   # AP : points d'accès
   num_services_per_node: 4 # Nsvc : services par noeud
   history_window: 5        # w : fenêtre glissante des actions
   step_duration_s: 0.5     # durée réelle d'un time-step (pour TTC en secondes)

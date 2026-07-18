@@ -1,0 +1,14 @@
+artifact_uri: file:///home/kerol/Images/attacker-defender-PPO/Edge-SDN-v4-mininet-modified/data/mlruns/815654177358633755/270fffd8e9284f1c88d6945177fb92e1/artifacts
+end_time: 1783191306778
+entry_point_name: ''
+experiment_id: '815654177358633755'
+lifecycle_stage: active
+run_id: 270fffd8e9284f1c88d6945177fb92e1
+run_name: phase1-scenario1_iot
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1783190139142
+status: 3
+tags: []
+user_id: kerol

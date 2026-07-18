@@ -19,6 +19,7 @@ from envs.mininet_bridge import MininetBridge
 from agents.attacker_agent import build_attacker_ppo
 from training.callbacks import EpisodeMetricsCallback
 from training.artifacts import reset_training_artifacts
+from training.mlflow_utils import mlflow_run, log_params_from_config, is_mlflow_available
 
 
 def run_phase1(scenario_cfg: str = "configs/scenario1_iot.yaml",
@@ -51,33 +52,49 @@ def run_phase1(scenario_cfg: str = "configs/scenario1_iot.yaml",
     bridge = MininetBridge(num_iot=n_iot, num_edge=n_edge)
     bridge.start()   # no-op si Mininet/Ryu absents
 
-    try:
-        env = EdgeNetworkEnv(
-            controlled="attacker",
-            net_cfg_path=net_cfg,
-            scenario_cfg_path=scenario_cfg,
-            defense_mode=DEFENSE_NONE,
-            seed=seed,
-            mininet_bridge=bridge,
-            atk_verbose=ATK_VERBOSE_STEP,
-        )
-        vec = DummyVecEnv([lambda: env])
-        model = build_attacker_ppo(vec, hp["attacker"],
-                                   log_dir="data/logs/phase1",
-                                   seed=seed, verbose=0)
+    with open(scenario_cfg, "r") as f:
+        scenario_cfg_data = yaml.safe_load(f)
 
-        cb = EpisodeMetricsCallback(
-            out_csv,
-            phase_label="phase1_no_defense",
-            max_episodes=max_episodes,
-        )
-        model.learn(total_timesteps=total_timesteps, callback=cb,
-                    progress_bar=False)
-        Path(model_out).parent.mkdir(parents=True, exist_ok=True)
-        model.save(model_out)
-        print(f"[Phase 1] modèle sauvegardé: {model_out}.zip")
-        print(f"[Phase 1] métriques par épisode: {out_csv}")
-        print(f"[Phase 1] {bridge}")
+    try:
+        with mlflow_run(
+            run_name=f"phase1-{Path(scenario_cfg).stem}",
+            experiment_name="edge-sdn-ppo",
+            tags={"phase": "phase1", "scenario": Path(scenario_cfg).stem, "mode": "attacker-only"},
+        ) as _:
+            if is_mlflow_available():
+                log_params_from_config(net_cfg_data, scenario_cfg_data, hp, run_name=f"phase1-{Path(scenario_cfg).stem}")
+
+            env = EdgeNetworkEnv(
+                controlled="attacker",
+                net_cfg_path=net_cfg,
+                scenario_cfg_path=scenario_cfg,
+                defense_mode=DEFENSE_NONE,
+                seed=seed,
+                mininet_bridge=bridge,
+                atk_verbose=ATK_VERBOSE_STEP,
+            )
+            vec = DummyVecEnv([lambda: env])
+            model = build_attacker_ppo(vec, hp["attacker"],
+                                       log_dir="data/logs/phase1",
+                                       seed=seed, verbose=0)
+
+            cb = EpisodeMetricsCallback(
+                out_csv,
+                phase_label="phase1_no_defense",
+                max_episodes=max_episodes,
+            )
+            model.learn(total_timesteps=total_timesteps, callback=cb,
+                        progress_bar=False)
+            Path(model_out).parent.mkdir(parents=True, exist_ok=True)
+            model.save(model_out)
+            if is_mlflow_available():
+                import mlflow
+                artifact_path = f"{model_out}.zip"
+                if Path(artifact_path).exists():
+                    mlflow.log_artifact(artifact_path)
+            print(f"[Phase 1] modèle sauvegardé: {model_out}.zip")
+            print(f"[Phase 1] métriques par épisode: {out_csv}")
+            print(f"[Phase 1] {bridge}")
     finally:
         bridge.stop()
 

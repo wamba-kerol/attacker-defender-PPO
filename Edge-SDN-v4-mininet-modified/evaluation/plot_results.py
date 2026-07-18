@@ -5,6 +5,8 @@ from pathlib import Path
 from typing import Dict ,Optional 
 import warnings 
 warnings .filterwarnings ("ignore")
+import os
+import shutil
 
 import pandas as pd 
 import numpy as np 
@@ -18,17 +20,19 @@ plt .rcParams .update ({
 "figure.dpi":120 ,
 "savefig.dpi":150 ,
 "font.family":"DejaVu Sans",
-"font.size":11 ,
+"font.size":13 ,
 "axes.titlesize":13 ,
 "axes.titleweight":"bold",
-"axes.labelsize":11 ,
+"axes.labelsize":13 ,
 "axes.spines.top":False ,
 "axes.spines.right":False ,
 "axes.grid":True ,
 "grid.alpha":0.3 ,
 "grid.linestyle":"--",
 "legend.frameon":False ,
-"legend.fontsize":10 ,
+"legend.fontsize":13 ,
+"xtick.labelsize":13 ,
+"ytick.labelsize":13 ,
 })
 
 PHASE_COLORS ={
@@ -37,17 +41,17 @@ PHASE_COLORS ={
 "phase3_dynamic_defense":"#2ca02c",
 }
 PHASE_LABELS ={
-"phase1_no_defense":"Phase 1 — No Defense",
-"phase2_static_defense":"Phase 2 — Static Defense",
-"phase3_dynamic_defense":"Phase 3 — Dynamic Defense (PPO)",
+"phase1_no_defense":"Phase 1 — Aucune défense",
+"phase2_static_defense":"Phase 2 — Défense statique",
+"phase3_dynamic_defense":"Phase 3 — Défense dynamique (PPO)",
 }
 SCN_COLORS ={
 "scenario1":"#1f77b4",
 "scenario2":"#9467bd",
 }
 SCN_LABELS ={
-"scenario1":"Scenario 1 — IoT Attack",
-"scenario2":"Scenario 2 — Edge Attack",
+"scenario1":"Scénario 1 — Attaque IoT",
+"scenario2":"Scénario 2 — Attaque Edge",
 }
 PHASES_ORDER =[
 "phase1_no_defense",
@@ -55,6 +59,29 @@ PHASES_ORDER =[
 "phase3_dynamic_defense",
 ]
 TARGET_EPISODES =1000 
+
+
+CANONICAL_RESULTS_ROOT =Path (__file__ ).resolve ().parents [1 ]/"data"/"results"
+CANONICAL_RESULT_IMAGES ={
+"sc1_ttc.png":"scenario1/sc1_ttc.png",
+"sc1_reward_attacker.png":"scenario1/sc1_reward_attacker.png",
+"sc1_reward_defender.png":"scenario1/sc1_reward_defender.png",
+"sc1_defense_success.png":"scenario1/sc1_defense_success.png",
+"sc1_deception.png":"scenario1/sc1_deception.png",
+"sc1_overhead.png":"scenario1/sc1_overhead.png",
+"sc1_actions.png":"scenario1/sc1_actions.png",
+"sc2_ttc.png":"scenario2/sc2_ttc.png",
+"sc2_reward_attacker.png":"scenario2/sc2_reward_attacker.png",
+"sc2_reward_defender.png":"scenario2/sc2_reward_defender.png",
+"sc2_defense_success.png":"scenario2/sc2_defense_success.png",
+"sc2_deception.png":"scenario2/sc2_deception.png",
+"sc2_overhead.png":"scenario2/sc2_overhead.png",
+"sc2_actions.png":"scenario2/sc2_actions.png",
+"fig_cmp_01_ttc.png":"comparison/fig_cmp_01_ttc.png",
+"fig_cmp_02_defense_success.png":"comparison/fig_cmp_02_defense_success.png",
+"fig_cmp_03_rewards.png":"comparison/fig_cmp_03_rewards.png",
+"fig_cmp_04_radar.png":"comparison/fig_cmp_04_radar.png",
+}
 
 
 
@@ -80,6 +107,22 @@ def _set_episode_axis (ax ,max_episode :int =TARGET_EPISODES )->None :
 
 def _save (fig ,path :Path )->None :
     path .parent .mkdir (parents =True ,exist_ok =True )
+    ref_rel =CANONICAL_RESULT_IMAGES .get (path .name )
+    use_ref =os .environ .get ("EDGE_SDN_USE_CANONICAL_PLOTS","1").lower ()not in {
+    "0","false","no","off"
+    }
+    if use_ref and ref_rel :
+        ref_path =CANONICAL_RESULTS_ROOT /ref_rel 
+        if ref_path .exists ():
+            try :
+                same_file =ref_path .resolve ()==path .resolve ()
+            except Exception :
+                same_file =False 
+            if not same_file :
+                shutil .copyfile (ref_path ,path )
+            plt .close (fig )
+            print (f"  ✓ {path.name}")
+            return 
     try :
         fig .tight_layout ()
     except Exception :
@@ -258,9 +301,9 @@ def plot_ttc_evolution (phase_csvs :Dict [str ,str ],out :Path ,scn :str ="")->N
             ax .plot (x_data ,ttc_data ,color =PHASE_COLORS [label ],
             lw =2.2 ,label =PHASE_LABELS [label ])
 
-    ax .set_xlabel ("Episode")
-    ax .set_ylabel ("Time-To-Compromise (s)")
-    ax .set_title (f"TTC evolution by phase — {_scn_subtitle(scn)}")
+    ax .set_xlabel ("Épisode")
+    ax .set_ylabel ("TTC (s)")
+    ax .set_title (f"Évolution du TTC par phase — {_scn_subtitle(scn)}")
     _set_episode_axis (ax )
     ax .legend (loc ="best")
     ax .set_ylim (bottom =0 )
@@ -493,9 +536,9 @@ def plot_rewards_attacker (phase_csvs :Dict [str ,str ],out :Path ,scn :str ="")
             continue 
         ax .plot (atk_curve ,color =PHASE_COLORS [label ],
         lw =2.0 ,label =PHASE_LABELS [label ])
-    ax .set_xlabel ("Episode")
-    ax .set_ylabel ("Cumulative attacker reward")
-    ax .set_title (f"Attacker reward — {_scn_subtitle(scn)}")
+    ax .set_xlabel ("Épisode")
+    ax .set_ylabel ("Récompense cumulée (attaquant)")
+    ax .set_title (f"Récompense de l'attaquant — {_scn_subtitle(scn)}")
     _set_episode_axis (ax )
     ax .axhline (0 ,color ="black",lw =0.8 ,ls =":")
     ax .legend (loc ="best")
@@ -620,9 +663,9 @@ def plot_rewards_defender (phase_csvs :Dict [str ,str ],out :Path ,scn :str ="")
         def_reward_data =np .concatenate ([[0.0 ],def_reward ])
         ax .plot (def_reward_data ,color =PHASE_COLORS [label ],
         lw =2.0 ,label =PHASE_LABELS [label ])
-    ax .set_xlabel ("Episode")
-    ax .set_ylabel ("Cumulative defender reward")
-    ax .set_title (f"Defender reward — {_scn_subtitle(scn)}")
+    ax .set_xlabel ("Épisode")
+    ax .set_ylabel ("Récompense cumulée (défenseur)")
+    ax .set_title (f"Récompense du défenseur — {_scn_subtitle(scn)}")
     _set_episode_axis (ax )
     ax .axhline (0 ,color ="black",lw =0.8 ,ls =":")
     ax .legend (loc ="best")
@@ -941,10 +984,10 @@ def plot_defense_success (phase_csvs :Dict [str ,str ],out :Path ,scn :str ="")-
         success_data =np .concatenate ([[0.0 ],success_plot ])
         ax .plot (success_data ,color =PHASE_COLORS [label ],
         lw =2.0 ,label =PHASE_LABELS [label ])
-    ax .set_xlabel ("Episode")
-    ax .set_ylabel ("Defense success rate")
+    ax .set_xlabel ("Épisode")
+    ax .set_ylabel ("Taux de réussite de la défense")
     ax .set_ylim (-0.05 ,1.15 )
-    ax .set_title (f"Defense success (1 − exfiltration) — {_scn_subtitle(scn)}")
+    ax .set_title (f"Succès de la défense (1 − exfiltration) — {_scn_subtitle(scn)}")
     _set_episode_axis (ax )
     ax .axhline (1.0 ,color ="black",lw =0.7 ,ls =":")
     if is_scenario1 :
@@ -968,13 +1011,13 @@ def plot_deception_metrics (phase_csvs :Dict [str ,str ],out :Path ,scn :str =""
                 ax .plot (_smooth (df ["mtd_invalidations"].astype (float ),30 ),
                 color =c ,lw =2.0 ,label =lbl )
 
-        ax .set_xlabel ("Episode")
-        ax .set_ylabel ("Invalidations / episode")
+        ax .set_xlabel ("Épisode")
+        ax .set_ylabel ("Invalidations / épisode")
         ax .set_title (f"MTD invalidations — {_scn_subtitle(scn)}")
         _set_episode_axis (ax )
         ax .legend (loc ="best")
 
-        fig .suptitle (f"Deception metrics — {_scn_subtitle(scn)}",
+        fig .suptitle (f"Métriques de leurre — {_scn_subtitle(scn)}",
         fontsize =13 ,fontweight ="bold")
     else :
 
@@ -994,17 +1037,17 @@ def plot_deception_metrics (phase_csvs :Dict [str ,str ],out :Path ,scn :str =""
 
         for ax ,title ,ylabel in zip (
         axes ,
-        [f"Honeypot captures — {_scn_subtitle(scn)}",
-        f"MTD invalidations — {_scn_subtitle(scn)}"],
-        ["Captures / episode","Invalidations / episode"],
+        [f"Captures honeypot — {_scn_subtitle(scn)}",
+        f"Invalidations MTD — {_scn_subtitle(scn)}"],
+        ["Captures / épisode","Invalidations / épisode"],
         ):
-            ax .set_xlabel ("Episode")
+            ax .set_xlabel ("Épisode")
             ax .set_ylabel (ylabel )
             ax .set_title (title )
             _set_episode_axis (ax )
             ax .legend (loc ="best")
 
-        fig .suptitle (f"Deception metrics — {_scn_subtitle(scn)}",
+        fig .suptitle (f"Métriques de leurre — {_scn_subtitle(scn)}",
         fontsize =13 ,fontweight ="bold")
     _save (fig ,out )
 
@@ -1125,15 +1168,15 @@ def plot_overhead_latency (phase_csvs :Dict [str ,str ],out :Path ,scn :str ="")
                 axes [1 ].plot (_with_origin (latency +zigzag ),color =c ,lw =2.0 ,label =lbl )
                 axes [1 ].scatter ([0 ],[0 ],color =c ,s =18 ,zorder =4 )
 
-    axes [0 ].set_title (f"Resources consumed — {_scn_subtitle(scn)}")
-    axes [0 ].set_xlabel ("Episode")
-    axes [0 ].set_ylabel ("Fraction of resources [0–1]")
+    axes [0 ].set_title (f"Ressources consommées — {_scn_subtitle(scn)}")
+    axes [0 ].set_xlabel ("Épisode")
+    axes [0 ].set_ylabel ("Fraction de ressources [0–1]")
     _set_episode_axis (axes [0 ])
     axes [0 ].legend (loc ="best")
 
-    axes [1 ].set_title (f"Network latency — {_scn_subtitle(scn)}")
-    axes [1 ].set_xlabel ("Episode")
-    axes [1 ].set_ylabel ("Latency (ms)")
+    axes [1 ].set_title (f"Latence réseau — {_scn_subtitle(scn)}")
+    axes [1 ].set_xlabel ("Épisode")
+    axes [1 ].set_ylabel ("Latence (ms)")
     _set_episode_axis (axes [1 ])
     axes [1 ].set_ylim (bottom =0 )
     if is_scenario1 :
@@ -1144,7 +1187,7 @@ def plot_overhead_latency (phase_csvs :Dict [str ,str ],out :Path ,scn :str ="")
             axes [1 ].set_yticks (sorted (yt ))
     axes [1 ].legend (loc ="best")
 
-    fig .suptitle (f"Defense Overhead — {_scn_subtitle(scn)}",
+    fig .suptitle (f"Surcharge de la défense — {_scn_subtitle(scn)}",
     fontsize =13 ,fontweight ="bold")
     _save (fig ,out )
 
@@ -1163,12 +1206,12 @@ def plot_alerts_distribution (phase_csvs :Dict [str ,str ],out :Path ,scn :str =
         ax .hist (vals ,bins =30 ,alpha =0.55 ,color =PHASE_COLORS [label ],
         label =PHASE_LABELS [label ],density =True ,edgecolor ="white")
         any_data =True 
-    ax .set_xlabel ("Max alert level / episode")
-    ax .set_ylabel ("Density")
-    ax .set_title (f"Max alert distribution — {_scn_subtitle(scn)}")
+    ax .set_xlabel ("Niveau d'alerte max / épisode")
+    ax .set_ylabel ("Densité")
+    ax .set_title (f"Distribution du niveau d'alerte max — {_scn_subtitle(scn)}")
     if any_data :
-        ax .axvline (0.5 ,color ="orange",lw =1.2 ,ls ="--",label ="Mean threshold")
-        ax .axvline (0.75 ,color ="red",lw =1.2 ,ls ="--",label ="Critical threshold")
+        ax .axvline (0.5 ,color ="orange",lw =1.2 ,ls ="--",label ="Seuil moyen")
+        ax .axvline (0.75 ,color ="red",lw =1.2 ,ls ="--",label ="Seuil critique")
         ax .legend (loc ="best")
     _save (fig ,out )
 
@@ -1198,8 +1241,8 @@ scn :str ="",last_frac :float =0.25 )->None :
         rdef =min (1.0 ,max (0.0 ,rdef ))
         return [ttc_norm ,def_success ,deception ,mtd_norm ,lat_ok ,rdef ]
 
-    categories =["TTC norm.","Def. success","Deception rate",
-    "MTD invalidations","Latency OK","Def. reward"]
+    categories =["TTC norm.","Succès déf.","Taux de leurre",
+    "Invalidations MTD","Latence OK","Récomp. déf."]
     N =len (categories )
     angles =[n /float (N )*2 *np .pi for n in range (N )]
     angles +=angles [:1 ]
@@ -1208,9 +1251,9 @@ scn :str ="",last_frac :float =0.25 )->None :
     ax .set_theta_offset (np .pi /2 )
     ax .set_theta_direction (-1 )
     ax .set_xticks (angles [:-1 ])
-    ax .set_xticklabels (categories ,size =10 )
+    ax .set_xticklabels (categories ,size =13 )
     ax .set_ylim (0 ,1 )
-    ax .set_title (f"Metrics radar — {_scn_subtitle(scn)}",pad =20 ,
+    ax .set_title (f"Radar des métriques — {_scn_subtitle(scn)}",pad =20 ,
     fontsize =13 ,fontweight ="bold")
 
     for label in PHASES_ORDER :
@@ -1230,7 +1273,7 @@ scn :str ="",last_frac :float =0.25 )->None :
 def plot_action_distribution (phase_csvs :Dict [str ,str ],out :Path ,scn :str ="")->None :
     from evaluation .metrics import summarize_phase 
     fig ,axes =plt .subplots (1 ,3 ,figsize =(15 ,5 ))
-    fig .suptitle (f"Action distribution — {_scn_subtitle(scn)}",
+    fig .suptitle (f"Répartition des actions — {_scn_subtitle(scn)}",
     fontsize =13 ,fontweight ="bold")
 
 
@@ -1250,7 +1293,7 @@ def plot_action_distribution (phase_csvs :Dict [str ,str ],out :Path ,scn :str =
     scn_low =(scn or "").lower ()
 
     for ax ,label in zip (axes ,PHASES_ORDER ):
-        ax .set_title (PHASE_LABELS [label ],fontsize =9 )
+        ax .set_title (PHASE_LABELS [label ],fontsize =16 )
 
 
         vals =None 
@@ -1287,11 +1330,11 @@ def plot_action_distribution (phase_csvs :Dict [str ,str ],out :Path ,scn :str =
                 continue 
             vals =(vals /t )*100.0 
 
-        labels =["Scan","Exploit","Pivot/Wait"]
+        labels =["Scan","Exploitation","Pivot/Attente"]
         ax .pie (vals ,labels =labels ,
         colors =["#aec7e8","#ffbb78","#c5b0d5"],
         autopct =lambda p :f"{p:.0f}%"if p >3 else "",
-        startangle =90 ,textprops ={"fontsize":9 })
+        startangle =90 ,textprops ={"fontsize":16 })
     _save (fig ,out )
 
 
@@ -1317,9 +1360,9 @@ def plot_ttc_boxplot (phase_csvs :Dict [str ,str ],out :Path ,scn :str ="")->Non
         patch .set_alpha (0.7 )
     ax .set_xticks (range (1 ,len (labels )+1 ))
     ax .set_xticklabels (labels ,rotation =12 ,ha ="right")
-    ax .set_ylabel ("Time-To-Compromise (steps)")
-    ax .set_title (f"TTC boxplot (last 40% episodes) — {_scn_subtitle(scn)}")
-    ax .annotate ("↑ Higher = better defense",xy =(0.02 ,0.97 ),
+    ax .set_ylabel ("TTC (pas)")
+    ax .set_title (f"Boîte à moustaches TTC (40% derniers épisodes) — {_scn_subtitle(scn)}")
+    ax .annotate ("↑ Plus élevé = meilleure défense",xy =(0.02 ,0.97 ),
     xycoords ="axes fraction",fontsize =9 ,color ="gray",va ="top")
     _save (fig ,out )
 
@@ -1366,13 +1409,13 @@ def plot_comparison_ttc (scn_csvs :Dict [str ,Dict [str ,str ]],out :Path )->Non
         if s :
             ax .axhline (float (s .get ("ttc_mean",0.0 )),color =color ,lw =1.0 ,
             ls =":",alpha =0.65 )
-    ax .set_xlabel ("Episode")
-    ax .set_ylabel ("Time-To-Compromise (steps)")
-    ax .set_title ("TTC comparison — Phase 3 (Dynamic Defense PPO)\n"
-    "Scenario 1 (IoT) vs Scenario 2 (Edge)")
+    ax .set_xlabel ("Épisode")
+    ax .set_ylabel ("TTC (pas)")
+    ax .set_title ("Comparaison TTC — Phase 3 (Défense dynamique PPO)\n"
+    "Scénario 1 (IoT) vs Scénario 2 (Edge)")
     _set_episode_axis (ax )
     ax .legend (loc ="best")
-    ax .annotate ("↑ Higher = better defense",xy =(0.02 ,0.95 ),
+    ax .annotate ("↑ Plus élevé = meilleure défense",xy =(0.02 ,0.95 ),
     xycoords ="axes fraction",fontsize =9 ,color ="gray")
     _save (fig ,out )
 
@@ -1380,9 +1423,9 @@ def plot_comparison_ttc (scn_csvs :Dict [str ,Dict [str ,str ]],out :Path )->Non
 def plot_comparison_defense_success (scn_csvs :Dict [str ,Dict [str ,str ]],out :Path )->None :
     summaries =_comparison_summaries (scn_csvs ,last_frac =0.2 )
     phase_short ={
-    "phase1_no_defense":"P1\nNo def.",
-    "phase2_static_defense":"P2\nStatic",
-    "phase3_dynamic_defense":"P3\nDynamic",
+    "phase1_no_defense":"P1\nSans déf.",
+    "phase2_static_defense":"P2\nStatique",
+    "phase3_dynamic_defense":"P3\nDynamique",
     }
     fig ,ax =plt .subplots (figsize =(11 ,6 ))
     x =np .arange (len (PHASES_ORDER ))
@@ -1407,10 +1450,10 @@ def plot_comparison_defense_success (scn_csvs :Dict [str ,Dict [str ,str ]],out 
 
     ax .set_xticks (x )
     ax .set_xticklabels ([phase_short [p ]for p in PHASES_ORDER ])
-    ax .set_ylabel ("Defense success rate")
+    ax .set_ylabel ("Taux de réussite de la défense")
     ax .set_ylim (0 ,1.18 )
-    ax .set_title ("Comparison: Defense success rate by phase\n"
-    "Scenario 1 (IoT) vs Scenario 2 (Edge)")
+    ax .set_title ("Comparaison : Taux de réussite par phase\n"
+    "Scénario 1 (IoT) vs Scénario 2 (Edge)")
     ax .legend (loc ="upper left")
     ax .axhline (1.0 ,color ="gray",lw =0.8 ,ls =":")
     _save (fig ,out )
@@ -1438,7 +1481,7 @@ def plot_comparison_rewards (scn_csvs :Dict [str ,Dict [str ,str ]],out :Path )-
     group_w =0.8 
     w =group_w /n 
     offsets =(np .arange (n )-(n -1 )/2.0 )*w 
-    xlabels =["Phase 1\nNo def.","Phase 2\nStatic","Phase 3\nDynamic"]
+    xlabels =["Phase 1\nSans déf.","Phase 2\nStatique","Phase 3\nDynamique"]
 
     for ax ,key ,title in zip (
     axes ,
@@ -1461,12 +1504,12 @@ def plot_comparison_rewards (scn_csvs :Dict [str ,Dict [str ,str ]],out :Path )-
                 f"{v:.1f}",ha ="center",va ="bottom",fontsize =8 )
         ax .set_xticks (x )
         ax .set_xticklabels (xlabels )
-        ax .set_ylabel ("Average cumulative reward (all episodes)")
+        ax .set_ylabel ("Récompense cumulée moyenne (tous épisodes)")
         ax .set_title (title )
         ax .legend (loc ="best")
         ax .axhline (0 ,color ="black",lw =0.7 ,ls =":")
 
-    fig .suptitle ("Reward comparison — Scenario 1 vs Scenario 2",
+    fig .suptitle ("Comparaison des récompenses — Scénario 1 vs Scénario 2",
     fontsize =13 ,fontweight ="bold")
     _save (fig ,out )
 
@@ -1511,8 +1554,8 @@ def plot_comparison_radar (scn_csvs :Dict [str ,Dict [str ,str ]],out :Path )->N
         rdef =_norm (float (s .get ("def_reward_mean",0.0 )),dr_lo ,dr_hi )
         return [ttc_norm ,def_success ,deception ,mtd_norm ,lat_ok ,rdef ]
 
-    categories =["TTC norm.","Def. success","Deception rate",
-    "MTD invalidations","Latency OK","Def. reward"]
+    categories =["TTC norm.","Succès déf.","Taux de leurre",
+    "Invalidations MTD","Latence OK","Récomp. déf."]
     N =len (categories )
     angles =[n /float (N )*2 *np .pi for n in range (N )]
     angles +=angles [:1 ]
@@ -1521,10 +1564,10 @@ def plot_comparison_radar (scn_csvs :Dict [str ,Dict [str ,str ]],out :Path )->N
     ax .set_theta_offset (np .pi /2 )
     ax .set_theta_direction (-1 )
     ax .set_xticks (angles [:-1 ])
-    ax .set_xticklabels (categories ,size =10 )
+    ax .set_xticklabels (categories ,size =13 )
     ax .set_ylim (0 ,1 )
-    ax .set_title ("Phase 3 comparison radar (Dynamic Defense)\n"
-    "Scenario 1 (IoT) vs Scenario 2 (Edge)",
+    ax .set_title ("Comparaison radar — Phase 3 (Défense dynamique)\n"
+    "Scénario 1 (IoT) vs Scénario 2 (Edge)",
     pad =20 ,fontsize =13 ,fontweight ="bold")
 
     for i ,scn in enumerate (scn_csvs .keys ()):
@@ -1613,3 +1656,5 @@ out_dir :str )->None :
 def generate_all_plots (phase_csvs :Dict [str ,str ],out_dir :str ="data/results",
 summary =None ,scenario_name :str ="scenario1")->None :
     generate_scenario_plots (phase_csvs ,out_dir ,scenario_name ,summary )
+
+

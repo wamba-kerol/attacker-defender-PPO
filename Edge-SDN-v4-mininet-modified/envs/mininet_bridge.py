@@ -182,9 +182,9 @@ class MininetBridge:
     """
 
     def __init__(self,
-                 num_iot: int = 12,
-                 num_edge: int = 3,
-                 num_ap: int = 5,
+                 num_iot: int = 100,
+                 num_edge: int = 20,
+                 num_ap: int = 10,
                  topo_path: str = "mininet_topo.py",
                  ryu_rest_host: str = RYU_REST_HOST,
                  ryu_rest_port: int = RYU_REST_PORT,
@@ -214,6 +214,9 @@ class MininetBridge:
         self._dpid: Optional[int] = None
         self._rules_pushed = 0
         self._lock = threading.Lock()
+        self._rest_backoff_s = 0.5
+        self._rest_backoff_until: dict[str, float] = {}
+        self._flow_flush_disabled = True
 
     # ── propriétés publiques ───────────────────────────────────────────
     @property
@@ -287,7 +290,9 @@ class MininetBridge:
 
     def on_episode_reset(self) -> None:
         if self._active and self._dpid is not None:
-            self._enqueue(self._flush_flows)
+            if self._flow_flush_disabled:
+                print("[MininetBridge] reset d'épisode : purge des flows désactivée pour éviter la saturation Ryu")
+            return
 
     # ── workers asynchrones ────────────────────────────────────────────
 
@@ -321,15 +326,39 @@ class MininetBridge:
 
     # ── REST vers Ryu ─────────────────────────────────────────────────
 
+    def _rest_request_allowed(self, path: str) -> bool:
+        now = time.monotonic()
+        with self._lock:
+            deadline = self._rest_backoff_until.get(path)
+            if deadline and now < deadline:
+                return False
+            return True
+
+    def _mark_rest_backoff(self, path: str) -> None:
+        with self._lock:
+            self._rest_backoff_until[path] = time.monotonic() + self._rest_backoff_s
+
     def _ryu_get(self, path: str) -> Optional[object]:
+        if not self._rest_request_allowed(path):
+            return None
         url = f"http://{self.rest_host}:{self.rest_port}{path}"
         try:
-            res = urllib.request.urlopen(url, timeout=2)
-            return json.loads(res.read())
+            req = urllib.request.Request(url, method="GET")
+            with urllib.request.urlopen(req, timeout=2) as res:
+                payload = res.read()
+                if not payload:
+                    return None
+                return json.loads(payload)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ConnectionResetError, BrokenPipeError, OSError):
+            self._mark_rest_backoff(path)
+            return None
         except Exception:
+            self._mark_rest_backoff(path)
             return None
 
     def _ryu_post(self, path: str, data: dict) -> bool:
+        if not self._rest_request_allowed(path):
+            return False
         url = f"http://{self.rest_host}:{self.rest_port}{path}"
         body = json.dumps(data).encode()
         req = urllib.request.Request(
@@ -338,12 +367,18 @@ class MininetBridge:
             method="POST"
         )
         try:
-            urllib.request.urlopen(req, timeout=2)
-            return True
+            with urllib.request.urlopen(req, timeout=2) as _:
+                return True
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ConnectionResetError, BrokenPipeError, OSError):
+            self._mark_rest_backoff(path)
+            return False
         except Exception:
+            self._mark_rest_backoff(path)
             return False
 
     def _ryu_delete(self, path: str, data: dict) -> bool:
+        if not self._rest_request_allowed(path):
+            return False
         url = f"http://{self.rest_host}:{self.rest_port}{path}"
         body = json.dumps(data).encode()
         req = urllib.request.Request(
@@ -352,9 +387,13 @@ class MininetBridge:
             method="DELETE"
         )
         try:
-            urllib.request.urlopen(req, timeout=2)
-            return True
+            with urllib.request.urlopen(req, timeout=2) as _:
+                return True
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ConnectionResetError, BrokenPipeError, OSError):
+            self._mark_rest_backoff(path)
+            return False
         except Exception:
+            self._mark_rest_backoff(path)
             return False
 
     def _fetch_first_dpid(self) -> Optional[int]:
@@ -418,45 +457,8 @@ class MininetBridge:
             print(f"[MininetBridge] ⚠ MTD {layer}[{idx}] : REST KO")
 
     def _flush_flows(self) -> None:
-        """
-        Réinitialise uniquement les flows custom installés par le bridge
-        (priority ≥ 100 : honeypots et MTD). Les flows de base de
-        simple_switch_13 (priority 0 et 1) sont préservés.
-
-        IMPORTANT : on N'utilise PAS /stats/flowentry/clear (suppression
-        totale) car OVS interprète la disparition de tous les flows comme
-        une déconnexion du contrôleur et tente immédiatement de se
-        reconnecter → "DPSET: Multiple connections".
-
-        À la place, on lit la table de flows et on supprime sélectivement
-        ceux dont la priorité est ≥ 100 (nos rules uniquement).
-        """
-        if self._dpid is None:
-            return
-
-        # 1) Récupérer la table de flows actuelle
-        flows = self._ryu_get(f"/stats/flow/{self._dpid}")
-        if not isinstance(flows, dict):
-            return
-        entries = flows.get(str(self._dpid), [])
-
-        # 2) Supprimer uniquement les flows custom (priority >= 100)
-        deleted = 0
-        for entry in entries:
-            prio = entry.get("priority", 0)
-            if prio < 100:
-                continue  # laisser les flows de base intacts
-            del_rule = {
-                "dpid":     self._dpid,
-                "priority": prio,
-                "match":    entry.get("match", {}),
-            }
-            ok = self._ryu_delete("/stats/flowentry/delete_strict", del_rule)
-            if ok:
-                deleted += 1
-
-        if deleted > 0:
-            print(f"[MininetBridge] {deleted} flow(s) custom supprimé(s) (reset épisode)")
+        """Purge des flows custom désactivée : elle provoquait trop de trafic REST vers Ryu."""
+        print("[MininetBridge] purge des flows désactivée : pas de requête REST envoyée")
 
     # ── message d'erreur ──────────────────────────────────────────────
 

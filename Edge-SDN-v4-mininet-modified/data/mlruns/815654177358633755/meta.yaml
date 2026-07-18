@@ -1,0 +1,8 @@
+artifact_location: file:///home/kerol/Images/attacker-defender-PPO/Edge-SDN-v4-mininet-modified/data/mlruns/815654177358633755
+creation_time: 1783187644887
+experiment_id: '815654177358633755'
+last_update_time: 1783187644887
+lifecycle_stage: active
+name: edge-sdn-ppo
+trace_location: null
+workspace: default

@@ -15,7 +15,7 @@ from envs.mininet_bridge import MininetBridge
 
 
 def main():
-    bridge = MininetBridge()
+    bridge = MininetBridge(num_iot=100, num_edge=20, num_ap=10)
     if not bridge.available():
         print("Mininet/Ryu non installés sur cette machine.")
         return
