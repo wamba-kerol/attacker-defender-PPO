@@ -1,0 +1,17 @@
+# Scénario 1 — intrusion dans le sous-réseau IoT (article §5.1.1, Fig. 2)
+# Le bot compromet un capteur puis pivote vers son serveur Edge de
+# rattachement pour exfiltrer (pivot IoT -> Edge réussi = succès).
+scenario:
+  name: scenario1_iot
+  target: iot
+  horizon_s: 50.0            # horizon d'épisode (le TTC est censuré à cette valeur)
+attack:
+  p_exploit_edge: 0.02       # Edge durcis : le chemin passe par l'IoT
+  p_pivot_edge: 0.02
+
+# Scénario 1 sans honeypot : seule la MTD reste disponible.
+defense:
+  levers: [mtd]
+
+static_defense:
+  honeypots: false

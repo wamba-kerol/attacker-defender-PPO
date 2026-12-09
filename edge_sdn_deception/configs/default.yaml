@@ -1,0 +1,162 @@
+# =====================================================================
+#  Configuration par défaut — commune aux deux scénarios.
+#  Les valeurs marquées [ART] viennent directement de l'article
+#  (Tables 3 et 4, Eq. 8 et 11, §6.4). Les valeurs marquées [CAL] sont
+#  des paramètres de modélisation de l'environnement (non donnés par
+#  l'article) ; elles sont documentées dans README.md (§ Calibration) et
+#  balayées par experiments/sensitivity.
+# =====================================================================
+
+network:
+  num_switches: 4            # Nsw    -> 4 + 4 + 4 + 20 = 32 nœuds  [ART §5.1.3]
+  num_edge_servers: 4        # NE
+  num_access_points: 4       # NAP
+  num_iot_nodes: 20          # NI
+  attacker_ap: 0             # point d'entrée de l'attaquant (ap1)
+  num_services: 4            # Nsvc
+  history_window: 5          # w (fenêtre glissante des actions)
+  layout_seed: 7             # vulnérabilités tirées UNE fois : topologie identique à chaque reset() [ART §5.1.3]
+  link_delays_ms:            # mêmes délais dans Mininet (TCLink) et dans le backend sim
+    core_agg: 1.0
+    agg_edge: 1.0
+    agg_ap: 2.0
+    ap_iot: 15.0             # lien sans-fil IoT [CAL]
+    ap_attacker: 2.0
+
+# Durée (s) de chaque primitive offensive : le TTC est exprimé en secondes
+# de temps d'épisode, indépendamment de la vitesse de la machine.  [CAL]
+action_duration_s:
+  scan: 1.0
+  exploit: 2.0
+  pivot: 2.0
+  wait: 1.0
+
+# Détection (§6.4) : tirage de Bernoulli dépendant du type d'action. [ART]
+detection:
+  p_scan: 0.10
+  p_exploit_iot: 0.45
+  p_exploit_edge: 0.65
+  p_pivot: 0.30
+  alert_increment: 0.40      # incrément du niveau d'alerte quand l'IDS lève une alerte [CAL]
+  alert_decay_per_s: 0.02    # décroissance en l'absence de détection [CAL]
+  false_positive_rate: 0.0   # alertes parasites par pas (Reviewer 2, Q8)
+  false_negative_scale: 1.0  # multiplicateur des p_* (1.0 = modèle de l'article)
+  flow_noise: 0.15           # bruit des statistiques f_flow en backend sim
+  stale_hit_alert: 0.20      # un paquet vers une adresse retirée (règle drop T_MTD) est un indicateur [CAL]
+
+# Seuils de la réponse graduée (Algorithme 1, Table 3) [ART : plages]
+thresholds:
+  tau_alert: 0.30            # dans [0.3, 0.5]
+  tau_crit: 0.60             # dans [0.6, 1.0]
+  # reflex : lecture littérale de l'Algorithme 1 (l. 9-13) — après l'action PPO, la réponse
+  #          graduée se déclenche au franchissement d'un seuil (honeypot à τalert, MTD à τcrit)
+  # mask   : variante où les seuils masquent les actions PPO
+  # none   : aucun seuil
+  mode: reflex
+
+# Récompenses (Eq. 8 et 11, Table 3) [ART]
+rewards:
+  alpha: 50.0                # récompense terminale attaquant
+  beta: 5.0                  # bonus de progression (nouvelle information)
+  delta: 1.0                 # pénalité temporelle par pas
+  # Événements qui comptent comme « nouvelle information » pour β.
+  #   foothold    : prise de pied (exploit / pivot réussi)            -> défaut
+  #   discovery   : premier scan positif d'un nœud (exploitable en « farming »)
+  #   rediscovery : re-cartographie d'un nœud muté
+  beta_events: [foothold]
+  def_breach_penalty: -20.0  # -20 · 1[attaque réussie]
+  def_step_gain: 1.0         # +1 · 1[attaque non réussie]
+  def_action_cost: 0.2       # c(a_t), coût plat par action défensive
+
+# Dynamique de l'attaque [CAL]
+attack:
+  p_scan_found: 0.95         # probabilité qu'un scan trouve un nœud jamais muté
+  p_rediscover: 0.35         # après une mutation MTD : il faut rebalayer l'espace d'adresses
+  p_session_drop: 0.85       # une mutation d'un nœud compromis coupe la session C2
+  vulnerable_fraction_iot: 0.60
+  p_exploit_iot: 0.55        # succès d'un exploit sur un IoT vulnérable
+  p_pivot_lateral: 0.45      # pivot IoT -> IoT
+  p_exfil: 0.50              # pivot IoT -> Edge de rattachement (= exfiltration, S1)
+  p_exploit_edge: 0.02       # serveurs Edge durcis en S1 (S2 surcharge)
+  p_pivot_edge: 0.02
+
+# Mécanismes de déception [CAL]
+defense:
+  honeypot_ttl_s: 20.0       # durée de vie d'un leurre déployé (règle avec hard_timeout)
+  mtd_active_s: 6.0          # fenêtre pendant laquelle m_mtd(i) = 1
+  p_capture: 0.85            # probabilité de rediriger un flux d'une source pas encore signalée
+  sticky_redirect: true      # une source signalée (capturée / au-dessus de τalert) est toujours redirigée
+  p_fingerprint: 0.90        # un scan d'un leurre révèle son empreinte
+  levers: [honeypot, mtd]    # ablation : [honeypot] | [mtd] | [honeypot, mtd]
+  resource_honeypot: 0.08    # fraction des ressources Edge par leurre actif
+  resource_mtd: 0.004        # par nœud muté actif (règles de réécriture)
+
+# Baseline statique (Phase 2) — §5.1.3 + §5.2.1
+static_defense:
+  honeypots: half_edge       # ⌊NE/2⌋ honeypots tirés au hasard à chaque reset()
+  periodic_mtd: true         # calendrier fixe de mutation (§5.2.1, Fig. 7)
+  mtd_period_s: 10.0
+  mtd_targets: all_iot       # all_iot | all_edge | all
+
+# Modèle de latence du backend simulé (le backend Ryu/Mininet MESURE la latence)
+latency_model:
+  controller_base_ms: 2.0
+  per_flowmod_ms: 0.35
+  per_rule_dataplane_ms: 0.08
+  jitter_ms: 1.5
+  max_acceptable_ms: 50.0
+
+# Backend réseau
+backend:
+  kind: sim                  # sim | ryu  (ryu = Mininet + Ryu dans la boucle)
+  ryu_rest: http://127.0.0.1:8080
+  mininet_rpc: 127.0.0.1:9091
+  probe_traffic: true        # l'attaquant émet de vrais paquets dans Mininet
+  probe_timeout_s: 0.25
+  legit_check_every: 10      # pas entre deux mesures du trafic légitime
+  request_timeout_s: 5.0
+  reset_timeout_s: 30.0      # reset Ryu: installation/suppression de règles sur tous les switches
+
+# PPO (Table 4) [ART] — Stable-Baselines3 / sb3-contrib MaskablePPO
+ppo:
+  attacker:
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.20
+    n_epochs: 10
+    batch_size: 256
+    learning_rate: 3.0e-4
+    ent_coef: 0.02
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+    n_steps: 256
+    net_arch: [128, 128]
+  defender:
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.10
+    n_epochs: 10
+    batch_size: 256
+    learning_rate: 3.0e-4
+    ent_coef: 0.01
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+    n_steps: 256
+    net_arch: [128, 128]
+
+self_play:
+  pool_size: 5               # [ART] cinq dernières versions de chaque politique
+  # mixed (défaut) : 50 % des épisodes courant/courant (les deux apprennent), 25 % / 25 %
+  #                  contre un adversaire tiré du pool ;
+  # alternate     : un épisode sur deux chaque agent apprend contre le pool ;
+  # simultaneous  : toujours courant/courant (Algorithme 1 l. 6-8 au pied de la lettre) ;
+  # defender_only : attaquant gelé — baseline « adversaire stationnaire ».
+  mode: mixed
+
+training:
+  episodes_per_phase: 1000   # phases 1 et 2
+  episodes_phase3: 1000      # valeur par défaut ; augmenter si une convergence plus longue est souhaitée
+  phases: [1, 2, 3]
+  seed: 0
+  steady_state_window: 200   # [ART §5.4] moyenne sur les 200 derniers épisodes
+  device: cpu

@@ -1,0 +1,9 @@
+# First tuning bundle after the 6,000-episode P3 run.
+# It changes the defender's discount, rollout length, batch size, learning rate, and value-loss weight.
+ppo:
+  defender:
+    gamma: 0.995
+    batch_size: 128
+    learning_rate: 1.0e-4
+    n_steps: 512
+    vf_coef: 0.75

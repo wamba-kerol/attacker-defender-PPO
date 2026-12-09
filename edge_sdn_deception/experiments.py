@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""
+Expériences demandées par les reviewers (Scientific Reports).
+
+  seeds        lance N graines indépendantes (R2-Q5)          python3 experiments.py seeds --scenario iot --n 10 --jobs 2
+  stats        IC 95 % + Wilcoxon / t appariés phase 2 vs 3 (R2-Q5)  python3 experiments.py stats "runs/seeds_iot/s*"
+  holdout      défenseur entraîné vs attaquants jamais vus (R2-Q7)
+               + baselines de la littérature réimplémentées (R1)  python3 experiments.py holdout runs/<run>
+  ablation     honeypot seul / MTD seul / les deux / réflexe seul (R2-Q6)
+  ids          détection imparfaite : faux positifs / faux négatifs (R2-Q8)
+  sensitivity  coût c(a), pénalité de brèche, δ, α, seuils (R2-Q3)
+  scaling      au-delà de 32 nœuds : espaces, inférence, pas, latence (R2-Q10)
+  latency      latence de reconfiguration RÉELLE (Ryu + Mininet requis) (R2-Q9)
+
+Toutes les expériences utilisent par défaut le backend sim (même jeu) ; `--backend ryu`
+les rejoue sur le vrai réseau.
+"""
+import argparse
+import glob
+import json
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from sdn_edge.backends import make_backend                       # noqa: E402
+from sdn_edge.config import load_config                          # noqa: E402
+from sdn_edge.game import DeceptionGame                          # noqa: E402
+from sdn_edge.policies import (PPOAttacker, PPODefender, make_attacker,  # noqa: E402
+                               make_defender, play_episode)
+
+METRICS = ["ttc", "defense_success", "atk_return", "def_return", "honeypot_captures",
+           "mtd_invalidations", "resources_mean", "latency_ms_mean", "reconfig_ms_mean"]
+
+
+def _load_policy(path):
+    from sb3_contrib import MaskablePPO
+    return MaskablePPO.load(str(path), device="cpu").policy
+
+
+def _run_cfg(run):
+    meta = json.loads((Path(run) / "run_meta.json").read_text())
+    return meta["config"]
+
+
+def evaluate(cfg, attacker, defender, episodes, seed=123):
+    g = DeceptionGame(cfg, make_backend(cfg, seed), seed=seed)
+    rows = [play_episode(g, attacker, defender) for _ in range(episodes)]
+    return pd.DataFrame(rows)
+
+
+def ci95(x):
+    from scipy import stats
+    x = np.asarray(pd.Series(x).dropna(), dtype=float)
+    if len(x) < 2:
+        return float("nan")
+    return float(stats.t.ppf(0.975, len(x) - 1) * x.std(ddof=1) / np.sqrt(len(x)))
+
+
+def fmt(d, keys=("ttc", "defense_success", "atk_return", "def_return", "resources_mean")):
+    out = {}
+    for k in keys:
+        out[k] = d[k].mean()
+        out[k + "_ci95"] = ci95(d[k])
+    return out
+
+
+# ----------------------------------------------------------------------
+def cmd_seeds(a):
+    out = Path(a.out or f"runs/seeds_{a.scenario}")
+    out.mkdir(parents=True, exist_ok=True)
+
+    def one(s):
+        rd = out / f"s{s}"
+        if (rd / "models" / "defender_phase3.zip").exists():
+            return s, 0
+        cmd = [sys.executable, str(ROOT / "train.py"), "--scenario", a.scenario, "--backend", a.backend,
+               "--seed", str(s), "--run-dir", str(rd), "-v", "1"] + sum([["--set", x] for x in a.set], [])
+        with open(out / f"s{s}.log", "w") as f:
+            return s, subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT)
+    if a.backend == "ryu":
+        a.jobs = 1                                # un seul réseau : graines en série
+    with ThreadPoolExecutor(a.jobs) as ex:
+        for s, rc in ex.map(one, range(a.start, a.start + a.n)):
+            print(f"graine {s} : {'OK' if rc == 0 else 'ÉCHEC rc=%d' % rc}", flush=True)
+
+
+def steady(run, phase, window):
+    d = pd.read_csv(Path(run) / "episodes.csv")
+    d = d[d.phase == phase].sort_values("episode").tail(window)
+    return {k: d[k].mean() for k in METRICS if k in d}
+
+
+def cmd_stats(a):
+    from scipy import stats
+    runs = sorted(p for g in a.runs for p in glob.glob(g) if (Path(p) / "episodes.csv").exists())
+    rows = []
+    for r in runs:
+        for ph in (1, 2, 3):
+            s = steady(r, ph, a.window)
+            if s:
+                s.update(run=r, phase=ph)
+                rows.append(s)
+    d = pd.DataFrame(rows)
+    print(f"{len(runs)} runs, régime établi = {a.window} derniers épisodes de chaque phase\n")
+    table = []
+    for ph, g in d.groupby("phase"):
+        row = {"phase": ph, "n": len(g)}
+        for k in ("ttc", "defense_success", "atk_return", "def_return", "resources_mean", "latency_ms_mean"):
+            row[k] = f"{g[k].mean():.3f} ± {ci95(g[k]):.3f}"
+        table.append(row)
+    t = pd.DataFrame(table)
+    print(t.to_string(index=False))
+    p2 = d[d.phase == 2].set_index("run")
+    p3 = d[d.phase == 3].set_index("run")
+    common = p2.index.intersection(p3.index)
+    tests = []
+    for k in ("ttc", "defense_success", "atk_return"):
+        x, y = p2.loc[common, k].values, p3.loc[common, k].values
+        if len(common) >= 2:
+            w = stats.wilcoxon(y, x, alternative="two-sided", zero_method="wilcox") if len(common) >= 6 else None
+            tt = stats.ttest_rel(y, x)
+            diff = y - x
+            dz = diff.mean() / (diff.std(ddof=1) or np.nan)
+            tests.append(dict(metric=k, n=len(common), mean_p2=x.mean(), mean_p3=y.mean(),
+                              wilcoxon_W=(w.statistic if w else np.nan),
+                              wilcoxon_p=(w.pvalue if w else np.nan),
+                              t=tt.statistic, t_p=tt.pvalue, cohen_dz=dz))
+    if tests:
+        print("\nTests appariés phase 3 vs phase 2 (par graine) :")
+        print(pd.DataFrame(tests).round(5).to_string(index=False))
+        if len(common) < 6:
+            print("(Wilcoxon nécessite >= 6 graines pour pouvoir atteindre p < 0.05)")
+    out = Path(a.out or "results")
+    out.mkdir(parents=True, exist_ok=True)
+    d.to_csv(out / "stats_per_seed.csv", index=False)
+    t.to_csv(out / "stats_summary.csv", index=False)
+    pd.DataFrame(tests).to_csv(out / "stats_tests.csv", index=False)
+    print(f"\n-> {out}/stats_*.csv")
+
+
+def cmd_holdout(a):
+    run = Path(a.run)
+    cfg = _run_cfg(run)
+    cfg["backend"]["kind"] = a.backend
+    m = run / "models"
+    defenders = {"PPO dynamique (ce travail)": lambda: PPODefender(_load_policy(m / "defender_phase3"), "ppo")}
+    for name, key in (("statique (phase 2)", "static"), ("MTD adaptative à seuils [8]", "rule_adaptive"),
+                      ("RHM périodique [12]", "rhm"), ("aucune", "none")):
+        defenders[name] = (lambda k=key: make_defender(k, cfg, 7))
+    if a.single_agent and Path(a.single_agent).exists():
+        defenders["PPO mono-agent, adversaire gelé [28,40]"] = \
+            lambda: PPODefender(_load_policy(a.single_agent), "ppo_static_adv")
+    attackers = {"co-évolué (fin phase 3)": lambda: PPOAttacker(_load_policy(m / "attacker_phase3")),
+                 "PPO gelé fin phase 2 (hors pool)": lambda: PPOAttacker(_load_policy(m / "attacker_phase2")),
+                 "PPO gelé fin phase 1 (hors pool)": lambda: PPOAttacker(_load_policy(m / "attacker_phase1")),
+                 "scripté oracle": lambda: make_attacker("oracle", 3),
+                 "scripté glouton": lambda: make_attacker("greedy", 3),
+                 "scripté furtif": lambda: make_attacker("stealthy", 3),
+                 "aléatoire": lambda: make_attacker("random", 3)}
+    rows = []
+    for dn, df in defenders.items():
+        for an, af in attackers.items():
+            d = evaluate(cfg, af(), df(), a.episodes)
+            r = dict(defender=dn, attacker=an)
+            r.update(fmt(d))
+            rows.append(r)
+            print(f"{dn:42s} vs {an:34s} DSR {r['defense_success']:.2f}±{r['defense_success_ci95']:.2f}  "
+                  f"TTC {r['ttc']:5.1f}  res {r['resources_mean']:.3f}", flush=True)
+    out = Path(a.out or run / "eval")
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(out / "holdout.csv", index=False)
+    piv = pd.DataFrame(rows).pivot(index="defender", columns="attacker", values="defense_success")
+    print("\nTaux de succès défensif (lignes : défenseurs, colonnes : attaquants)\n")
+    print(piv.round(2).to_string())
+    print(f"\n-> {out}/holdout.csv")
+
+
+def _phase3_variant(a, name, overrides):
+    rd = Path(a.out) / name
+    if (rd / "models" / "defender_phase3.zip").exists():
+        return rd
+    cmd = [sys.executable, str(ROOT / "train.py"), "--scenario", a.scenario, "--phases", "3",
+           "--backend", "sim", "--seed", str(a.seed), "--run-dir", str(rd), "-v", "0",
+           "--init-attacker", a.init_attacker] + sum([["--set", o] for o in overrides], [])
+    if a.episodes3:
+        cmd += ["--set", f"training.episodes_phase3={a.episodes3}"]
+    subprocess.check_call(cmd)
+    return rd
+
+
+def _variants(a, variants):
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(a.jobs) as ex:
+        rds = list(ex.map(lambda kv: (kv[0], _phase3_variant(a, kv[0], kv[1])), variants.items()))
+    rows = []
+    for name, rd in rds:
+        s = steady(rd, 3, a.window)
+        s["variant"] = name
+        rows.append(s)
+    d = pd.DataFrame(rows).set_index("variant")
+    print(d[["ttc", "defense_success", "atk_return", "def_return", "honeypot_captures",
+             "mtd_invalidations", "resources_mean"]].round(3).to_string())
+    d.to_csv(Path(a.out) / "summary.csv")
+    return d
+
+
+def cmd_ablation(a):
+    a.out = a.out or f"runs/ablation_{a.scenario}"
+    _variants(a, {"honeypot+mtd": ["defense.levers=[honeypot,mtd]"],
+                  "honeypot_seul": ["defense.levers=[honeypot]"],
+                  "mtd_seul": ["defense.levers=[mtd]"],
+                  "sans_reflexe_seuils": ["thresholds.mode=none"],
+                  "seuils_en_masque": ["thresholds.mode=mask"]})
+    # réflexe seul (aucune politique apprise), évalué contre le même attaquant
+    cfg = load_config(a.scenario)
+    d = evaluate(cfg, PPOAttacker(_load_policy(a.init_attacker)), make_defender("rule_adaptive", cfg), 300)
+    print(f"\nréflexe seul (Algorithme 1 sans PPO) vs attaquant initial : DSR {d.defense_success.mean():.3f}, "
+          f"TTC {d.ttc.mean():.1f}")
+
+
+def cmd_sensitivity(a):
+    a.out = a.out or f"runs/sensitivity_{a.scenario}"
+    v = {"reference": []}
+    for c in (0.05, 0.4, 1.0):
+        v[f"cost_{c}"] = [f"rewards.def_action_cost={c}"]
+    for b in (-10, -40):
+        v[f"breach_{b}"] = [f"rewards.def_breach_penalty={b}"]
+    for dl in (0.5, 2.0):
+        v[f"delta_{dl}"] = [f"rewards.delta={dl}"]
+    for al in (25, 100):
+        v[f"alpha_{al}"] = [f"rewards.alpha={al}"]
+    v["tau_0.5_1.0"] = ["thresholds.tau_alert=0.5", "thresholds.tau_crit=1.0"]
+    v["tau_0.4_0.8"] = ["thresholds.tau_alert=0.4", "thresholds.tau_crit=0.8"]
+    _variants(a, v)
+
+
+def cmd_ids(a):
+    run = Path(a.run)
+    base = _run_cfg(run)
+    dpol = _load_policy(run / "models" / "defender_phase3")
+    apol = _load_policy(run / "models" / "attacker_phase3")
+    rows = []
+    for fp in (0.0, 0.02, 0.05, 0.10, 0.20):
+        for fn in (1.0, 0.75, 0.5):
+            cfg = json.loads(json.dumps(base))
+            cfg["detection"]["false_positive_rate"] = fp
+            cfg["detection"]["false_negative_scale"] = fn
+            d = evaluate(cfg, PPOAttacker(apol), PPODefender(dpol), a.episodes)
+            r = dict(false_positive_rate=fp, detection_scale=fn)
+            r.update(fmt(d))
+            r["false_positives"] = d.false_positives.mean()
+            rows.append(r)
+            print(f"FP/pas={fp:.2f}  détection×{fn:.2f}  DSR {r['defense_success']:.2f}  TTC {r['ttc']:.1f}  "
+                  f"res {r['resources_mean']:.3f}", flush=True)
+    out = Path(a.out or run / "eval")
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(out / "ids_robustness.csv", index=False)
+
+
+def cmd_scaling(a):
+    import torch as th
+    from sb3_contrib import MaskablePPO
+    from sdn_edge.envs import AttackerEnv, DefenderEnv
+    rows = []
+    for (ns, ne, na, ni) in [(4, 4, 4, 20), (6, 8, 8, 50), (10, 16, 16, 120), (16, 32, 32, 240)]:
+        cfg = load_config(a.scenario, [f"network.num_switches={ns}", f"network.num_edge_servers={ne}",
+                                       f"network.num_access_points={na}", f"network.num_iot_nodes={ni}"])
+        g = DeceptionGame(cfg, make_backend(cfg), seed=0)
+        dm = MaskablePPO("MlpPolicy", DefenderEnv(g), n_steps=256, device="cpu")
+        t0 = time.perf_counter()
+        n = 0
+        att = make_attacker("oracle", 0)
+        while n < 300:
+            g.reset()
+            while not g.done and n < 300:
+                g.attacker_act(att.act(g))
+                a_def, _ = dm.policy.predict(g.def_obs(), action_masks=g.def_mask())
+                g.defender_act([int(a_def)])
+                g.reflex_step()
+                n += 1
+                g.end_step()
+        dt = (time.perf_counter() - t0) / n * 1000
+        t0 = time.perf_counter()
+        for _ in range(200):
+            dm.policy.predict(g.def_obs(), action_masks=g.def_mask())
+        inf = (time.perf_counter() - t0) / 200 * 1000
+        rows.append(dict(total_nodes=g.spec.total_nodes, N_targets=g.N, datapaths=g.Ndp,
+                         atk_actions=g.n_atk_actions, def_actions=g.n_def_actions,
+                         atk_obs=g.atk_obs_dim, def_obs=g.def_obs_dim,
+                         defender_inference_ms=round(inf, 3), step_ms=round(dt, 3),
+                         flowmods_per_mtd=4 * g.Ndp, rules_installed=2 * g.N * g.Ndp))
+        print(rows[-1], flush=True)
+    out = Path(a.out or "results")
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(out / f"scaling_{a.scenario}.csv", index=False)
+
+
+def cmd_latency(a):
+    """Latence de reconfiguration réelle : contrôleur (jusqu'aux BarrierReply) et bout en bout."""
+    cfg = load_config(a.scenario, ["backend.kind=ryu"])
+    be = make_backend(cfg)
+    g = DeceptionGame(cfg, be, seed=0)
+    be.check(g)
+    rows = []
+    rng = np.random.default_rng(0)
+    for k in range(a.n):
+        node = int(rng.integers(0, g.N))
+        old = g.vips[node]
+        g.version[node] += 1
+        from sdn_edge.topology import vip_for
+        g.vips[node] = vip_for(node, int(rng.integers(0, 250)))
+        r = be.mtd(g, node, old, g.vips[node])
+        rows.append(dict(action="mtd", **r))
+        e = int(rng.choice(g.spec.edge_ids()))
+        r = be.honeypot(g, e, 20)
+        rows.append(dict(action="honeypot", **r))
+    d = pd.DataFrame(rows)
+    print(d.groupby("action")[["controller_ms", "e2e_ms"]].describe(percentiles=[.5, .95]).round(2).T)
+    out = Path(a.out or "results")
+    out.mkdir(parents=True, exist_ok=True)
+    d.to_csv(out / "reconfig_latency_real.csv", index=False)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    p = sp.add_parser("seeds"); p.add_argument("--scenario", default="iot"); p.add_argument("--n", type=int, default=10)
+    p.add_argument("--start", type=int, default=0); p.add_argument("--jobs", type=int, default=2)
+    p.add_argument("--backend", default="sim"); p.add_argument("--set", action="append", default=[]); p.add_argument("--out")
+    p = sp.add_parser("stats"); p.add_argument("runs", nargs="+"); p.add_argument("--window", type=int, default=200); p.add_argument("--out")
+    p = sp.add_parser("holdout"); p.add_argument("run"); p.add_argument("--episodes", type=int, default=300)
+    p.add_argument("--backend", default="sim"); p.add_argument("--single-agent", default=None,
+                                                               help="defender_phase3.zip d'un run mode=defender_only"); p.add_argument("--out")
+    for name in ("ablation", "sensitivity"):
+        p = sp.add_parser(name); p.add_argument("--scenario", default="iot")
+        p.add_argument("--init-attacker", required=True, help="attacker_phase2.zip d'un run de référence")
+        p.add_argument("--seed", type=int, default=0); p.add_argument("--jobs", type=int, default=2)
+        p.add_argument("--episodes3", type=int, default=None); p.add_argument("--window", type=int, default=200); p.add_argument("--out")
+    p = sp.add_parser("ids"); p.add_argument("run"); p.add_argument("--episodes", type=int, default=300); p.add_argument("--out")
+    p = sp.add_parser("scaling"); p.add_argument("--scenario", default="iot"); p.add_argument("--out")
+    p = sp.add_parser("latency"); p.add_argument("--scenario", default="iot"); p.add_argument("--n", type=int, default=100); p.add_argument("--out")
+    a = ap.parse_args()
+    globals()["cmd_" + a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

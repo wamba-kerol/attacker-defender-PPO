@@ -1,0 +1,5 @@
+total_nodes,N_targets,datapaths,atk_actions,def_actions,atk_obs,def_obs,defender_inference_ms,step_ms,flowmods_per_mtd,rules_installed
+32,24,8,325,29,218,221,0.281,0.791,32,384
+72,58,14,1770,67,490,487,7.448,6.99,56,1624
+162,136,26,9453,153,1114,1089,1.233,20.158,104,7072
+320,272,48,37401,305,2202,2145,4.951,40.645,192,26112
