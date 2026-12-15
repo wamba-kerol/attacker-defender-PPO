@@ -1,3 +1,4 @@
+
 # Déception adaptative par auto-jeu adversarial — SDN / Edge / IoT (Ryu + Mininet)
 
 
@@ -66,9 +67,8 @@ python3 train.py --scenario iot  --backend ryu --seed 0
 python3 train.py --scenario edge --backend ryu --seed 0
 ```
 
-Le scénario 1 IoT désactive entièrement les actions et redirections honeypot; seule la
-MTD reste disponible. Le
-scénario 2 Edge conserve les honeypots.
+Les deux scénarios disposent des deux leviers (honeypot + MTD). L'ablation « MTD seule »
+s'obtient avec `--set scenario.mtd_only=true` (voir REVISION.md, §1.1).
 
 Pour relancer les trois phases à partir des deux agents déjà entraînés en phase 3 (poids et état PPO),
 en reprenant automatiquement la configuration du run et en enregistrant les nouveaux résultats
@@ -156,9 +156,8 @@ Pour réunir les fragments d'un run interrompu/repris, les passer dans l'ordre a
    h est encodé (type + cible) au lieu de w·|A| one-hot (5·325 = 1625 dimensions).
 5. **Masquage d'actions** (MaskablePPO) : c'est PPO, avec les actions invalides masquées
    (exploit d'un nœud non cartographié, pivot sans session…), indispensable avec 325 actions.
-6. **Budget d'entraînement** : chaque phase dure 1 000 épisodes par défaut (3 000 au total).
-   PPO partant de zéro peut avoir besoin de ~2 000 épisodes pour converger en phase 3 ; pour
-   prolonger l'entraînement, utiliser `--episodes 2000` ou plus. La durée des trois phases
+6. **Budget d'entraînement** : chaque phase dure 5 000 épisodes par défaut (15 000 au total), en simulation comme en émulation Ryu + Mininet.
+   PPO partant de zéro peut avoir besoin de ~2 000 épisodes pour converger en phase 3. La durée des trois phases
    est surchargeable avec `--episodes N` ; sinon, `training.episodes_per_phase` règle les phases
    1-2 et `training.episodes_phase3` la phase 3. Mode d'auto-jeu `mixed` : 50 % des épisodes courant/courant, 25 %/25 %
    contre un adversaire du pool des 5 dernières versions.

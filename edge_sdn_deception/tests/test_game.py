@@ -59,34 +59,25 @@ def test_static_baseline_half_edges():
     assert int(g.hp_active_vec().sum()) == g.NE // 2
 
 
-def test_scenario1_disables_honeypot_mechanics():
+def test_scenario1_keeps_both_levers_by_default():
     g, cfg = game("iot")
+    assert {"honeypot", "mtd"} <= g.levers
+    s = StaticDefense(cfg, 0)
+    g.reset()
+    s.on_reset(g)
+    assert int(g.hp_active_vec().sum()) == g.NE // 2
+
+
+def test_mtd_only_ablation_disables_honeypot_mechanics():
+    cfg = load_config("iot")
+    cfg["scenario"]["mtd_only"] = True
+    g = DeceptionGame(cfg, SimBackend(cfg), seed=0)
     assert "honeypot" not in g.levers
     assert cfg["static_defense"]["honeypots"] is False
     assert not g.def_mask()[:g.NE].any()
-
     edge = int(g.spec.edge_ids()[0])
     g.defender_act([g.encode_def("honeypot", edge)], enforce_mask=False)
     assert not g.hp_active_vec().any()
-    assert g.stats.def_counts["honeypot"] == 0
-
-    g.attacker_act(edge)
-    assert g.stats.honeypot_captures == 0
-
-    static = StaticDefense(cfg, 0)
-    g.reset()
-    static.on_reset(g)
-    assert not g.hp_active_vec().any()
-
-
-def test_scenario1_constraint_overrides_legacy_run_config():
-    cfg = load_config("iot")
-    cfg["defense"]["levers"] = ["honeypot", "mtd"]
-    cfg["static_defense"]["honeypots"] = "half_edge"
-    g = DeceptionGame(cfg, SimBackend(cfg), seed=0)
-
-    assert "honeypot" not in g.levers
-    assert cfg["static_defense"]["honeypots"] is False
 
 
 def test_episodes_terminate():

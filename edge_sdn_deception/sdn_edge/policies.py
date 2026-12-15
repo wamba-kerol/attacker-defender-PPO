@@ -112,6 +112,24 @@ class RandomHostMutation(DefenderController):
         return []
 
 
+class OmniscientDefense(DefenderController):
+    """Borne supérieure NON déployable : observe les compromissions réelles (game.comp),
+    mute aussitôt le nœud IoT compromis, sinon maintient les leurres actifs.
+    Sert uniquement à situer le plafond imposé par la dynamique du jeu."""
+    name = "omniscient"
+    enforce_mask = False
+
+    def act(self, game) -> List[int]:
+        comp = np.flatnonzero(game.comp & ~game.is_edge)
+        if len(comp) and "mtd" in game.levers:
+            return [game.encode_def("mtd", int(comp[0]))]
+        if "honeypot" in game.levers:
+            for e in game.spec.edge_ids():
+                if not game.hp_active(e):
+                    return [game.encode_def("honeypot", int(e))]
+        return []
+
+
 class PPODefender(DefenderController):
     learned = True
     enforce_mask = True
@@ -237,7 +255,8 @@ class PPOAttacker(AttackerController):
 def make_defender(name: str, cfg, seed: int = 0) -> DefenderController:
     return {"none": lambda: NoDefense(), "static": lambda: StaticDefense(cfg, seed),
             "rule_adaptive": lambda: ThresholdMTDDefense(),
-            "rhm": lambda: RandomHostMutation(cfg, seed)}[name]()
+            "rhm": lambda: RandomHostMutation(cfg, seed),
+            "omniscient": lambda: OmniscientDefense()}[name]()
 
 
 def make_attacker(name: str, seed: int = 0) -> AttackerController:

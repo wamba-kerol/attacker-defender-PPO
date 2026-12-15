@@ -1,0 +1,1339 @@
+/home/kerol/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+Run : runs/seeds_iot/s8   (scénario scenario1_iot, backend sim, graine 8)
+
+=== Phase 1 — attaquant PPO vs aucune défense (1000 épisodes) ===
+   ↻ PPO attacker update #  10 | pol_loss -0.0286 | val_loss 200.561 | entropie 3.631 | KL 0.0022 | clip 0.000 | var.expl 0.009
+   ↻ PPO attacker update #  20 | pol_loss -0.0131 | val_loss 323.116 | entropie 3.688 | KL 0.0009 | clip 0.000 | var.expl 0.027
+   ↻ PPO attacker update #  30 | pol_loss -0.0168 | val_loss 223.526 | entropie 3.606 | KL 0.0015 | clip 0.000 | var.expl 0.011
+── P1 ep   25 | moy. 25 derniers épisodes | TTC  46.1s | succès défense 0.68 | R_atk    -6.4 | R_def    28.3 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.64 expl 0.19 |   0.5 min
+   ↻ PPO attacker update #  40 | pol_loss -0.0137 | val_loss 143.849 | entropie 3.644 | KL 0.0012 | clip 0.000 | var.expl 0.041
+   ↻ PPO attacker update #  50 | pol_loss -0.0160 | val_loss 166.704 | entropie 3.690 | KL 0.0018 | clip 0.000 | var.expl 0.071
+   ↻ PPO attacker update #  60 | pol_loss -0.0178 | val_loss 168.803 | entropie 3.668 | KL 0.0021 | clip 0.000 | var.expl 0.019
+── P1 ep   50 | moy. 25 derniers épisodes | TTC  45.4s | succès défense 0.68 | R_atk     0.3 | R_def    27.4 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.63 expl 0.16 |   0.9 min
+   ↻ PPO attacker update #  70 | pol_loss -0.0138 | val_loss 234.467 | entropie 3.694 | KL 0.0016 | clip 0.000 | var.expl 0.054
+   ↻ PPO attacker update #  80 | pol_loss -0.0109 | val_loss 254.042 | entropie 3.622 | KL 0.0009 | clip 0.000 | var.expl -0.004
+   ↻ PPO attacker update #  90 | pol_loss -0.0222 | val_loss 167.697 | entropie 3.623 | KL 0.0027 | clip 0.003 | var.expl -0.035
+── P1 ep   75 | moy. 25 derniers épisodes | TTC  43.9s | succès défense 0.68 | R_atk     1.8 | R_def    25.1 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.59 expl 0.20 |   1.2 min
+   ↻ PPO attacker update # 100 | pol_loss -0.0186 | val_loss 208.170 | entropie 3.683 | KL 0.0028 | clip 0.003 | var.expl 0.059
+   ↻ PPO attacker update # 110 | pol_loss -0.0065 | val_loss 325.810 | entropie 3.576 | KL 0.0011 | clip 0.000 | var.expl 0.072
+   ↻ PPO attacker update # 120 | pol_loss -0.0250 | val_loss 154.250 | entropie 3.617 | KL 0.0039 | clip 0.007 | var.expl 0.005
+── P1 ep  100 | moy. 25 derniers épisodes | TTC  42.6s | succès défense 0.48 | R_atk    13.2 | R_def    19.8 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.59 expl 0.19 |   1.5 min
+   ↻ PPO attacker update # 130 | pol_loss -0.0165 | val_loss 260.405 | entropie 3.671 | KL 0.0031 | clip 0.001 | var.expl 0.073
+   ↻ PPO attacker update # 140 | pol_loss -0.0269 | val_loss 193.183 | entropie 3.529 | KL 0.0066 | clip 0.013 | var.expl 0.038
+   ↻ PPO attacker update # 150 | pol_loss -0.0062 | val_loss 299.945 | entropie 3.550 | KL 0.0030 | clip 0.000 | var.expl 0.073
+── P1 ep  125 | moy. 25 derniers épisodes | TTC  38.9s | succès défense 0.40 | R_atk    16.8 | R_def    15.8 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.60 expl 0.22 |   1.8 min
+   ↻ PPO attacker update # 160 | pol_loss -0.0060 | val_loss 383.961 | entropie 3.515 | KL 0.0008 | clip 0.000 | var.expl 0.080
+   ↻ PPO attacker update # 170 | pol_loss -0.0087 | val_loss 273.536 | entropie 3.504 | KL 0.0007 | clip 0.000 | var.expl 0.036
+   ↻ PPO attacker update # 180 | pol_loss -0.0123 | val_loss 274.871 | entropie 3.452 | KL 0.0016 | clip 0.005 | var.expl 0.055
+── P1 ep  150 | moy. 25 derniers épisodes | TTC  37.8s | succès défense 0.32 | R_atk    19.9 | R_def    13.6 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.64 expl 0.19 |   2.1 min
+   ↻ PPO attacker update # 190 | pol_loss -0.0078 | val_loss 347.763 | entropie 3.442 | KL 0.0013 | clip 0.001 | var.expl 0.067
+   ↻ PPO attacker update # 200 | pol_loss -0.0080 | val_loss 294.381 | entropie 3.467 | KL 0.0007 | clip 0.000 | var.expl 0.034
+── P1 ep  175 | moy. 25 derniers épisodes | TTC  36.0s | succès défense 0.24 | R_atk    29.1 | R_def     9.4 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.58 expl 0.20 |   2.4 min
+   ↻ PPO attacker update # 210 | pol_loss -0.0169 | val_loss 272.733 | entropie 3.425 | KL 0.0026 | clip 0.001 | var.expl 0.038
+   ↻ PPO attacker update # 220 | pol_loss -0.0106 | val_loss 321.691 | entropie 3.375 | KL 0.0020 | clip 0.000 | var.expl 0.074
+   ↻ PPO attacker update # 230 | pol_loss -0.0101 | val_loss 316.693 | entropie 3.455 | KL 0.0013 | clip 0.000 | var.expl 0.018
+── P1 ep  200 | moy. 25 derniers épisodes | TTC  34.3s | succès défense 0.20 | R_atk    28.2 | R_def     8.4 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.61 expl 0.19 |   2.6 min
+   ↻ PPO attacker update # 240 | pol_loss -0.0109 | val_loss 291.366 | entropie 3.425 | KL 0.0014 | clip 0.000 | var.expl 0.034
+   ↻ PPO attacker update # 250 | pol_loss -0.0153 | val_loss 304.491 | entropie 3.434 | KL 0.0022 | clip 0.002 | var.expl 0.008
+── P1 ep  225 | moy. 25 derniers épisodes | TTC  33.7s | succès défense 0.24 | R_atk    28.8 | R_def     7.7 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.57 expl 0.19 |   2.9 min
+   ↻ PPO attacker update # 260 | pol_loss -0.0141 | val_loss 247.463 | entropie 3.393 | KL 0.0026 | clip 0.006 | var.expl 0.016
+   ↻ PPO attacker update # 270 | pol_loss -0.0082 | val_loss 346.347 | entropie 3.284 | KL 0.0013 | clip 0.000 | var.expl 0.054
+── P1 ep  250 | moy. 25 derniers épisodes | TTC  32.7s | succès défense 0.20 | R_atk    29.0 | R_def     6.6 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.60 expl 0.19 |   3.1 min
+   ↻ PPO attacker update # 280 | pol_loss -0.0176 | val_loss 278.822 | entropie 3.284 | KL 0.0052 | clip 0.010 | var.expl -0.011
+   ↻ PPO attacker update # 290 | pol_loss -0.0121 | val_loss 267.267 | entropie 3.345 | KL 0.0024 | clip 0.001 | var.expl 0.030
+── P1 ep  275 | moy. 25 derniers épisodes | TTC  27.7s | succès défense 0.12 | R_atk    37.4 | R_def     0.9 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.59 expl 0.18 |   3.3 min
+   ↻ PPO attacker update # 300 | pol_loss -0.0069 | val_loss 384.986 | entropie 3.186 | KL 0.0009 | clip 0.000 | var.expl 0.044
+   ↻ PPO attacker update # 310 | pol_loss -0.0086 | val_loss 300.075 | entropie 3.184 | KL 0.0012 | clip 0.000 | var.expl 0.040
+── P1 ep  300 | moy. 25 derniers épisodes | TTC  26.2s | succès défense 0.04 | R_atk    39.8 | R_def    -0.7 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.61 expl 0.16 |   3.6 min
+   ↻ PPO attacker update # 320 | pol_loss -0.0089 | val_loss 334.386 | entropie 3.136 | KL 0.0013 | clip 0.000 | var.expl 0.113
+   ↻ PPO attacker update # 330 | pol_loss -0.0121 | val_loss 376.052 | entropie 3.060 | KL 0.0021 | clip 0.000 | var.expl 0.010
+── P1 ep  325 | moy. 25 derniers épisodes | TTC  21.9s | succès défense 0.08 | R_atk    40.8 | R_def    -4.0 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.56 expl 0.22 |   3.7 min
+   ↻ PPO attacker update # 340 | pol_loss -0.0079 | val_loss 331.627 | entropie 3.076 | KL 0.0014 | clip 0.000 | var.expl 0.126
+── P1 ep  350 | moy. 25 derniers épisodes | TTC  21.8s | succès défense 0.00 | R_atk    43.8 | R_def    -5.2 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.61 expl 0.19 |   3.9 min
+   ↻ PPO attacker update # 350 | pol_loss -0.0048 | val_loss 372.953 | entropie 3.030 | KL 0.0007 | clip 0.000 | var.expl 0.191
+   ↻ PPO attacker update # 360 | pol_loss -0.0048 | val_loss 363.045 | entropie 3.037 | KL 0.0006 | clip 0.000 | var.expl 0.177
+── P1 ep  375 | moy. 25 derniers épisodes | TTC  20.2s | succès défense 0.00 | R_atk    44.4 | R_def    -6.6 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.58 expl 0.23 |   4.1 min
+   ↻ PPO attacker update # 370 | pol_loss -0.0057 | val_loss 322.288 | entropie 2.957 | KL 0.0007 | clip 0.000 | var.expl 0.099
+── P1 ep  400 | moy. 25 derniers épisodes | TTC  24.4s | succès défense 0.04 | R_atk    40.8 | R_def    -2.8 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.61 expl 0.21 |   4.2 min
+   ↻ PPO attacker update # 380 | pol_loss -0.0112 | val_loss 302.466 | entropie 2.926 | KL 0.0016 | clip 0.002 | var.expl 0.033
+   ↻ PPO attacker update # 390 | pol_loss -0.0058 | val_loss 342.317 | entropie 2.925 | KL 0.0013 | clip 0.001 | var.expl 0.102
+── P1 ep  425 | moy. 25 derniers épisodes | TTC  19.0s | succès défense 0.00 | R_atk    44.9 | R_def    -7.3 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.59 expl 0.21 |   4.3 min
+   ↻ PPO attacker update # 400 | pol_loss -0.0086 | val_loss 314.962 | entropie 2.880 | KL 0.0013 | clip 0.000 | var.expl 0.156
+── P1 ep  450 | moy. 25 derniers épisodes | TTC  18.7s | succès défense 0.00 | R_atk    44.6 | R_def    -7.8 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.56 expl 0.21 |   4.4 min
+   ↻ PPO attacker update # 410 | pol_loss -0.0079 | val_loss 341.406 | entropie 2.825 | KL 0.0018 | clip 0.000 | var.expl 0.015
+── P1 ep  475 | moy. 25 derniers épisodes | TTC  16.4s | succès défense 0.04 | R_atk    43.8 | R_def    -8.5 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.56 expl 0.20 |   4.5 min
+   ↻ PPO attacker update # 420 | pol_loss -0.0099 | val_loss 334.831 | entropie 2.888 | KL 0.0015 | clip 0.000 | var.expl 0.032
+── P1 ep  500 | moy. 25 derniers épisodes | TTC  16.1s | succès défense 0.04 | R_atk    44.8 | R_def    -8.9 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.54 expl 0.22 |   4.6 min
+   ↻ PPO attacker update # 430 | pol_loss -0.0086 | val_loss 323.206 | entropie 2.818 | KL 0.0015 | clip 0.000 | var.expl 0.058
+── P1 ep  525 | moy. 25 derniers épisodes | TTC  17.6s | succès défense 0.00 | R_atk    45.8 | R_def    -9.0 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.54 expl 0.24 |   4.7 min
+   ↻ PPO attacker update # 440 | pol_loss -0.0072 | val_loss 322.437 | entropie 2.735 | KL 0.0013 | clip 0.000 | var.expl 0.044
+   ↻ PPO attacker update # 450 | pol_loss -0.0060 | val_loss 293.647 | entropie 2.714 | KL 0.0011 | clip 0.000 | var.expl 0.084
+── P1 ep  550 | moy. 25 derniers épisodes | TTC  17.0s | succès défense 0.00 | R_atk    45.9 | R_def    -9.1 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.55 expl 0.21 |   4.8 min
+── P1 ep  575 | moy. 25 derniers épisodes | TTC  14.3s | succès défense 0.00 | R_atk    47.2 | R_def   -11.2 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.53 expl 0.27 |   4.9 min
+   ↻ PPO attacker update # 460 | pol_loss -0.0093 | val_loss 336.155 | entropie 2.552 | KL 0.0018 | clip 0.000 | var.expl 0.117
+   ↻ PPO attacker update # 470 | pol_loss -0.0065 | val_loss 282.670 | entropie 2.570 | KL 0.0014 | clip 0.000 | var.expl 0.062
+── P1 ep  600 | moy. 25 derniers épisodes | TTC  16.4s | succès défense 0.00 | R_atk    47.0 | R_def   -10.0 | capt  0.0 | inval  0.0 | lat 40.9 ms | reconf   -   ms | res 0.000 | scan 0.51 expl 0.26 |   5.0 min
+   ↻ PPO attacker update # 480 | pol_loss -0.0087 | val_loss 261.612 | entropie 2.570 | KL 0.0017 | clip 0.000 | var.expl 0.082
+── P1 ep  625 | moy. 25 derniers épisodes | TTC  18.0s | succès défense 0.00 | R_atk    45.7 | R_def    -8.9 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.50 expl 0.27 |   5.1 min
+   ↻ PPO attacker update # 490 | pol_loss -0.0097 | val_loss 235.233 | entropie 2.403 | KL 0.0026 | clip 0.003 | var.expl 0.102
+── P1 ep  650 | moy. 25 derniers épisodes | TTC  15.9s | succès défense 0.00 | R_atk    46.5 | R_def   -10.3 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.50 expl 0.25 |   5.2 min
+   ↻ PPO attacker update # 500 | pol_loss -0.0087 | val_loss 294.192 | entropie 2.390 | KL 0.0023 | clip 0.001 | var.expl 0.172
+── P1 ep  675 | moy. 25 derniers épisodes | TTC  15.6s | succès défense 0.00 | R_atk    46.1 | R_def   -10.3 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.53 expl 0.23 |   5.2 min
+   ↻ PPO attacker update # 510 | pol_loss -0.0127 | val_loss 214.933 | entropie 2.386 | KL 0.0035 | clip 0.004 | var.expl 0.087
+── P1 ep  700 | moy. 25 derniers épisodes | TTC  15.5s | succès défense 0.00 | R_atk    46.6 | R_def   -10.6 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.51 expl 0.27 |   5.3 min
+   ↻ PPO attacker update # 520 | pol_loss -0.0071 | val_loss 253.303 | entropie 2.307 | KL 0.0025 | clip 0.000 | var.expl 0.100
+── P1 ep  725 | moy. 25 derniers épisodes | TTC  13.6s | succès défense 0.00 | R_atk    46.8 | R_def   -11.8 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.52 expl 0.25 |   5.4 min
+   ↻ PPO attacker update # 530 | pol_loss -0.0036 | val_loss 232.300 | entropie 2.227 | KL 0.0012 | clip 0.000 | var.expl 0.040
+── P1 ep  750 | moy. 25 derniers épisodes | TTC  15.9s | succès défense 0.00 | R_atk    47.5 | R_def   -10.5 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.50 expl 0.27 |   5.5 min
+   ↻ PPO attacker update # 540 | pol_loss -0.0084 | val_loss 276.579 | entropie 2.206 | KL 0.0017 | clip 0.000 | var.expl 0.149
+── P1 ep  775 | moy. 25 derniers épisodes | TTC  11.6s | succès défense 0.00 | R_atk    48.8 | R_def   -13.2 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.49 expl 0.25 |   5.5 min
+── P1 ep  800 | moy. 25 derniers épisodes | TTC  12.0s | succès défense 0.00 | R_atk    48.6 | R_def   -13.0 | capt  0.0 | inval  0.0 | lat 40.9 ms | reconf   -   ms | res 0.000 | scan 0.48 expl 0.28 |   5.6 min
+   ↻ PPO attacker update # 550 | pol_loss -0.0120 | val_loss 270.335 | entropie 2.158 | KL 0.0047 | clip 0.009 | var.expl 0.115
+── P1 ep  825 | moy. 25 derniers épisodes | TTC  12.2s | succès défense 0.00 | R_atk    47.9 | R_def   -13.1 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.45 expl 0.27 |   5.7 min
+   ↻ PPO attacker update # 560 | pol_loss -0.0099 | val_loss 225.399 | entropie 2.057 | KL 0.0034 | clip 0.002 | var.expl 0.051
+── P1 ep  850 | moy. 25 derniers épisodes | TTC  12.2s | succès défense 0.00 | R_atk    47.8 | R_def   -13.0 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.46 expl 0.30 |   5.7 min
+   ↻ PPO attacker update # 570 | pol_loss -0.0063 | val_loss 242.978 | entropie 1.998 | KL 0.0016 | clip 0.000 | var.expl 0.103
+── P1 ep  875 | moy. 25 derniers épisodes | TTC  12.8s | succès défense 0.00 | R_atk    47.7 | R_def   -12.7 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.47 expl 0.26 |   5.8 min
+── P1 ep  900 | moy. 25 derniers épisodes | TTC  12.9s | succès défense 0.00 | R_atk    48.6 | R_def   -13.0 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.38 expl 0.30 |   5.9 min
+   ↻ PPO attacker update # 580 | pol_loss -0.0108 | val_loss 225.722 | entropie 1.942 | KL 0.0020 | clip 0.001 | var.expl 0.063
+── P1 ep  925 | moy. 25 derniers épisodes | TTC  11.6s | succès défense 0.00 | R_atk    49.1 | R_def   -13.9 | capt  0.0 | inval  0.0 | lat 40.9 ms | reconf   -   ms | res 0.000 | scan 0.37 expl 0.30 |   6.0 min
+   ↻ PPO attacker update # 590 | pol_loss -0.0081 | val_loss 244.952 | entropie 1.893 | KL 0.0022 | clip 0.000 | var.expl 0.084
+── P1 ep  950 | moy. 25 derniers épisodes | TTC  12.0s | succès défense 0.00 | R_atk    49.0 | R_def   -13.2 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.48 expl 0.26 |   6.0 min
+   ↻ PPO attacker update # 600 | pol_loss -0.0053 | val_loss 192.870 | entropie 1.911 | KL 0.0013 | clip 0.000 | var.expl 0.064
+── P1 ep  975 | moy. 25 derniers épisodes | TTC  12.8s | succès défense 0.00 | R_atk    47.6 | R_def   -12.8 | capt  0.0 | inval  0.0 | lat 41.1 ms | reconf   -   ms | res 0.000 | scan 0.44 expl 0.27 |   6.1 min
+── P1 ep 1000 | moy. 25 derniers épisodes | TTC  12.5s | succès défense 0.00 | R_atk    47.6 | R_def   -13.0 | capt  0.0 | inval  0.0 | lat 41.0 ms | reconf   -   ms | res 0.000 | scan 0.43 expl 0.27 |   6.2 min
+
+=== Phase 2 — attaquant PPO vs défense statique (1000 épisodes) ===
+   ↻ PPO attacker update # 610 | pol_loss -0.0064 | val_loss 178.276 | entropie 1.758 | KL 0.0016 | clip 0.000 | var.expl 0.065
+   ↻ PPO attacker update # 620 | pol_loss -0.0040 | val_loss 400.809 | entropie 2.121 | KL 0.0012 | clip 0.001 | var.expl -0.010
+   ↻ PPO attacker update # 630 | pol_loss -0.0087 | val_loss 314.354 | entropie 1.921 | KL 0.0046 | clip 0.019 | var.expl -0.014
+── P2 ep   25 | moy. 25 derniers épisodes | TTC  32.1s | succès défense 0.40 | R_atk    19.8 | R_def    -2.6 | capt  2.8 | inval  2.5 | lat 42.0 ms | reconf 12.06 ms | res 0.189 | scan 0.51 expl 0.27 |   6.3 min
+   ↻ PPO attacker update # 640 | pol_loss -0.0028 | val_loss 328.020 | entropie 1.906 | KL 0.0015 | clip 0.001 | var.expl -0.006
+   ↻ PPO attacker update # 650 | pol_loss -0.0051 | val_loss 354.988 | entropie 2.070 | KL 0.0012 | clip 0.000 | var.expl -0.011
+── P2 ep   50 | moy. 25 derniers épisodes | TTC  31.8s | succès défense 0.28 | R_atk    25.3 | R_def    -5.3 | capt  2.4 | inval  2.3 | lat 41.9 ms | reconf 12.04 ms | res 0.189 | scan 0.45 expl 0.29 |   6.5 min
+   ↻ PPO attacker update # 660 | pol_loss -0.0123 | val_loss 248.789 | entropie 1.954 | KL 0.0090 | clip 0.043 | var.expl -0.003
+   ↻ PPO attacker update # 670 | pol_loss -0.0043 | val_loss 378.663 | entropie 1.836 | KL 0.0036 | clip 0.006 | var.expl -0.009
+── P2 ep   75 | moy. 25 derniers épisodes | TTC  34.4s | succès défense 0.36 | R_atk    21.0 | R_def    -3.5 | capt  3.6 | inval  2.8 | lat 42.0 ms | reconf 12.68 ms | res 0.193 | scan 0.45 expl 0.30 |   6.7 min
+   ↻ PPO attacker update # 680 | pol_loss -0.0140 | val_loss 287.049 | entropie 1.819 | KL 0.0080 | clip 0.032 | var.expl -0.007
+   ↻ PPO attacker update # 690 | pol_loss -0.0043 | val_loss 395.198 | entropie 1.770 | KL 0.0037 | clip 0.004 | var.expl -0.011
+── P2 ep  100 | moy. 25 derniers épisodes | TTC  33.2s | succès défense 0.48 | R_atk    15.2 | R_def    -0.9 | capt  3.3 | inval  2.7 | lat 41.9 ms | reconf 12.07 ms | res 0.188 | scan 0.46 expl 0.26 |   6.8 min
+   ↻ PPO attacker update # 700 | pol_loss -0.0074 | val_loss 375.664 | entropie 1.839 | KL 0.0040 | clip 0.004 | var.expl -0.017
+   ↻ PPO attacker update # 710 | pol_loss -0.0044 | val_loss 348.186 | entropie 1.732 | KL 0.0027 | clip 0.002 | var.expl -0.010
+── P2 ep  125 | moy. 25 derniers épisodes | TTC  27.4s | succès défense 0.28 | R_atk    27.6 | R_def    -6.9 | capt  1.7 | inval  2.2 | lat 41.9 ms | reconf 11.85 ms | res 0.185 | scan 0.47 expl 0.31 |   7.0 min
+   ↻ PPO attacker update # 720 | pol_loss -0.0033 | val_loss 349.986 | entropie 1.709 | KL 0.0021 | clip 0.000 | var.expl -0.011
+   ↻ PPO attacker update # 730 | pol_loss -0.0027 | val_loss 336.771 | entropie 1.611 | KL 0.0010 | clip 0.000 | var.expl -0.006
+── P2 ep  150 | moy. 25 derniers épisodes | TTC  31.8s | succès défense 0.40 | R_atk    20.0 | R_def    -4.1 | capt  3.7 | inval  2.5 | lat 42.0 ms | reconf 12.08 ms | res 0.190 | scan 0.41 expl 0.28 |   7.1 min
+   ↻ PPO attacker update # 740 | pol_loss -0.0075 | val_loss 333.888 | entropie 1.558 | KL 0.0039 | clip 0.002 | var.expl -0.016
+   ↻ PPO attacker update # 750 | pol_loss -0.0065 | val_loss 307.919 | entropie 1.715 | KL 0.0042 | clip 0.010 | var.expl -0.010
+── P2 ep  175 | moy. 25 derniers épisodes | TTC  25.8s | succès défense 0.32 | R_atk    26.2 | R_def    -5.9 | capt  2.2 | inval  1.9 | lat 41.9 ms | reconf 10.96 ms | res 0.180 | scan 0.48 expl 0.26 |   7.3 min
+   ↻ PPO attacker update # 760 | pol_loss -0.0110 | val_loss 298.970 | entropie 1.544 | KL 0.0094 | clip 0.036 | var.expl -0.006
+   ↻ PPO attacker update # 770 | pol_loss -0.0126 | val_loss 273.774 | entropie 1.688 | KL 0.0093 | clip 0.034 | var.expl -0.007
+── P2 ep  200 | moy. 25 derniers épisodes | TTC  32.9s | succès défense 0.40 | R_atk    20.1 | R_def    -3.4 | capt  3.8 | inval  2.5 | lat 41.9 ms | reconf 12.26 ms | res 0.189 | scan 0.43 expl 0.28 |   7.5 min
+   ↻ PPO attacker update # 780 | pol_loss -0.0037 | val_loss 294.369 | entropie 1.708 | KL 0.0040 | clip 0.020 | var.expl -0.005
+   ↻ PPO attacker update # 790 | pol_loss -0.0160 | val_loss 334.007 | entropie 1.567 | KL 0.0117 | clip 0.056 | var.expl -0.007
+── P2 ep  225 | moy. 25 derniers épisodes | TTC  28.1s | succès défense 0.28 | R_atk    26.7 | R_def    -6.9 | capt  2.9 | inval  1.9 | lat 41.9 ms | reconf 12.03 ms | res 0.186 | scan 0.43 expl 0.28 |   7.7 min
+   ↻ PPO attacker update # 800 | pol_loss -0.0243 | val_loss 285.325 | entropie 1.535 | KL 0.0227 | clip 0.176 | var.expl -0.002
+   ↻ PPO attacker update # 810 | pol_loss -0.0006 | val_loss 316.248 | entropie 1.592 | KL 0.0151 | clip 0.101 | var.expl -0.017
+── P2 ep  250 | moy. 25 derniers épisodes | TTC  32.1s | succès défense 0.40 | R_atk    22.1 | R_def    -3.6 | capt  3.6 | inval  2.4 | lat 42.0 ms | reconf 12.46 ms | res 0.191 | scan 0.42 expl 0.28 |   7.8 min
+   ↻ PPO attacker update # 820 | pol_loss -0.0263 | val_loss 306.516 | entropie 1.641 | KL 0.0280 | clip 0.159 | var.expl 0.008
+── P2 ep  275 | moy. 25 derniers épisodes | TTC  26.9s | succès défense 0.24 | R_atk    30.6 | R_def    -8.0 | capt  2.0 | inval  1.8 | lat 41.9 ms | reconf 12.20 ms | res 0.186 | scan 0.42 expl 0.31 |   7.9 min
+   ↻ PPO attacker update # 830 | pol_loss -0.0085 | val_loss 278.473 | entropie 1.703 | KL 0.0183 | clip 0.122 | var.expl 0.028
+   ↻ PPO attacker update # 840 | pol_loss -0.0010 | val_loss 275.402 | entropie 1.717 | KL 0.0023 | clip 0.002 | var.expl -0.185
+── P2 ep  300 | moy. 25 derniers épisodes | TTC  29.5s | succès défense 0.44 | R_atk    19.4 | R_def    -3.1 | capt  1.8 | inval  1.9 | lat 41.9 ms | reconf 11.89 ms | res 0.185 | scan 0.46 expl 0.30 |   8.1 min
+   ↻ PPO attacker update # 850 | pol_loss -0.0070 | val_loss 321.919 | entropie 1.682 | KL 0.0032 | clip 0.002 | var.expl 0.150
+   ↻ PPO attacker update # 860 | pol_loss -0.0073 | val_loss 218.466 | entropie 1.567 | KL 0.0059 | clip 0.023 | var.expl 0.173
+── P2 ep  325 | moy. 25 derniers épisodes | TTC  30.4s | succès défense 0.40 | R_atk    20.3 | R_def    -3.6 | capt  3.0 | inval  2.2 | lat 41.9 ms | reconf 12.06 ms | res 0.188 | scan 0.46 expl 0.26 |   8.2 min
+   ↻ PPO attacker update # 870 | pol_loss -0.0059 | val_loss 357.772 | entropie 1.544 | KL 0.0036 | clip 0.005 | var.expl 0.000
+   ↻ PPO attacker update # 880 | pol_loss -0.0052 | val_loss 385.882 | entropie 1.576 | KL 0.0032 | clip 0.008 | var.expl 0.176
+── P2 ep  350 | moy. 25 derniers épisodes | TTC  28.9s | succès défense 0.36 | R_atk    24.1 | R_def    -4.6 | capt  3.6 | inval  1.8 | lat 41.9 ms | reconf 11.84 ms | res 0.186 | scan 0.47 expl 0.25 |   8.4 min
+   ↻ PPO attacker update # 890 | pol_loss -0.0115 | val_loss 319.697 | entropie 1.585 | KL 0.0059 | clip 0.010 | var.expl 0.133
+   ↻ PPO attacker update # 900 | pol_loss -0.0094 | val_loss 257.760 | entropie 1.479 | KL 0.0065 | clip 0.026 | var.expl 0.068
+── P2 ep  375 | moy. 25 derniers épisodes | TTC  32.6s | succès défense 0.40 | R_atk    21.9 | R_def    -3.2 | capt  4.0 | inval  2.1 | lat 41.9 ms | reconf 12.26 ms | res 0.190 | scan 0.43 expl 0.24 |   8.5 min
+   ↻ PPO attacker update # 910 | pol_loss -0.0123 | val_loss 279.822 | entropie 1.459 | KL 0.0085 | clip 0.057 | var.expl 0.149
+── P2 ep  400 | moy. 25 derniers épisodes | TTC  17.8s | succès défense 0.08 | R_atk    41.6 | R_def   -13.3 | capt  1.8 | inval  0.8 | lat 41.7 ms | reconf 10.88 ms | res 0.176 | scan 0.42 expl 0.30 |   8.6 min
+   ↻ PPO attacker update # 920 | pol_loss -0.0023 | val_loss 526.908 | entropie 1.534 | KL 0.0029 | clip 0.011 | var.expl 0.038
+   ↻ PPO attacker update # 930 | pol_loss -0.0115 | val_loss 282.365 | entropie 1.521 | KL 0.0063 | clip 0.024 | var.expl 0.068
+   ↻ PPO attacker update # 940 | pol_loss -0.0088 | val_loss 301.846 | entropie 1.403 | KL 0.0061 | clip 0.020 | var.expl 0.099
+── P2 ep  425 | moy. 25 derniers épisodes | TTC  32.2s | succès défense 0.32 | R_atk    27.8 | R_def    -5.3 | capt  2.4 | inval  2.6 | lat 42.0 ms | reconf 12.50 ms | res 0.192 | scan 0.42 expl 0.28 |   8.8 min
+   ↻ PPO attacker update # 950 | pol_loss 0.0002 | val_loss 247.295 | entropie 1.473 | KL 0.0019 | clip 0.002 | var.expl 0.202
+   ↻ PPO attacker update # 960 | pol_loss -0.0090 | val_loss 294.860 | entropie 1.441 | KL 0.0041 | clip 0.009 | var.expl 0.140
+── P2 ep  450 | moy. 25 derniers épisodes | TTC  32.6s | succès défense 0.36 | R_atk    22.9 | R_def    -3.8 | capt  3.0 | inval  2.6 | lat 42.0 ms | reconf 12.26 ms | res 0.191 | scan 0.45 expl 0.31 |   9.0 min
+   ↻ PPO attacker update # 970 | pol_loss -0.0046 | val_loss 331.276 | entropie 1.336 | KL 0.0027 | clip 0.003 | var.expl 0.077
+── P2 ep  475 | moy. 25 derniers épisodes | TTC  28.6s | succès défense 0.36 | R_atk    26.0 | R_def    -6.0 | capt  3.6 | inval  2.1 | lat 41.9 ms | reconf 12.23 ms | res 0.186 | scan 0.41 expl 0.26 |   9.1 min
+   ↻ PPO attacker update # 980 | pol_loss -0.0075 | val_loss 298.289 | entropie 1.181 | KL 0.0040 | clip 0.009 | var.expl 0.208
+   ↻ PPO attacker update # 990 | pol_loss -0.0099 | val_loss 232.385 | entropie 1.339 | KL 0.0101 | clip 0.051 | var.expl 0.061
+   ↻ PPO attacker update #1000 | pol_loss -0.0115 | val_loss 268.312 | entropie 1.289 | KL 0.0081 | clip 0.044 | var.expl 0.277
+── P2 ep  500 | moy. 25 derniers épisodes | TTC  35.3s | succès défense 0.52 | R_atk    13.2 | R_def    -0.1 | capt  4.4 | inval  2.3 | lat 42.0 ms | reconf 12.34 ms | res 0.192 | scan 0.46 expl 0.25 |   9.3 min
+   ↻ PPO attacker update #1010 | pol_loss -0.0033 | val_loss 412.219 | entropie 1.373 | KL 0.0024 | clip 0.001 | var.expl 0.129
+── P2 ep  525 | moy. 25 derniers épisodes | TTC  27.3s | succès défense 0.28 | R_atk    29.0 | R_def    -7.5 | capt  3.2 | inval  1.8 | lat 41.8 ms | reconf 11.39 ms | res 0.184 | scan 0.41 expl 0.31 |   9.4 min
+   ↻ PPO attacker update #1020 | pol_loss -0.0096 | val_loss 276.319 | entropie 1.250 | KL 0.0057 | clip 0.013 | var.expl 0.060
+   ↻ PPO attacker update #1030 | pol_loss -0.0016 | val_loss 253.583 | entropie 1.262 | KL 0.0029 | clip 0.007 | var.expl 0.341
+── P2 ep  550 | moy. 25 derniers épisodes | TTC  32.3s | succès défense 0.40 | R_atk    21.7 | R_def    -3.8 | capt  3.3 | inval  2.4 | lat 42.0 ms | reconf 11.87 ms | res 0.189 | scan 0.40 expl 0.29 |   9.6 min
+   ↻ PPO attacker update #1040 | pol_loss -0.0043 | val_loss 284.400 | entropie 1.182 | KL 0.0011 | clip 0.000 | var.expl -0.296
+   ↻ PPO attacker update #1050 | pol_loss -0.0041 | val_loss 419.189 | entropie 1.248 | KL 0.0010 | clip 0.000 | var.expl 0.074
+── P2 ep  575 | moy. 25 derniers épisodes | TTC  24.7s | succès défense 0.24 | R_atk    32.6 | R_def    -8.5 | capt  3.2 | inval  1.5 | lat 41.9 ms | reconf 11.41 ms | res 0.184 | scan 0.39 expl 0.27 |   9.7 min
+   ↻ PPO attacker update #1060 | pol_loss -0.0055 | val_loss 277.483 | entropie 1.221 | KL 0.0022 | clip 0.007 | var.expl 0.346
+   ↻ PPO attacker update #1070 | pol_loss -0.0036 | val_loss 298.228 | entropie 1.304 | KL 0.0023 | clip 0.002 | var.expl 0.311
+── P2 ep  600 | moy. 25 derniers épisodes | TTC  25.6s | succès défense 0.28 | R_atk    30.2 | R_def    -7.8 | capt  1.8 | inval  1.6 | lat 41.9 ms | reconf 12.23 ms | res 0.188 | scan 0.41 expl 0.32 |   9.9 min
+   ↻ PPO attacker update #1080 | pol_loss -0.0066 | val_loss 318.272 | entropie 1.275 | KL 0.0024 | clip 0.009 | var.expl 0.278
+── P2 ep  625 | moy. 25 derniers épisodes | TTC  27.8s | succès défense 0.32 | R_atk    25.9 | R_def    -6.4 | capt  2.7 | inval  1.8 | lat 42.0 ms | reconf 12.06 ms | res 0.187 | scan 0.44 expl 0.26 |  10.0 min
+   ↻ PPO attacker update #1090 | pol_loss -0.0033 | val_loss 399.700 | entropie 1.333 | KL 0.0013 | clip 0.000 | var.expl 0.113
+   ↻ PPO attacker update #1100 | pol_loss -0.0063 | val_loss 305.997 | entropie 1.229 | KL 0.0019 | clip 0.002 | var.expl 0.313
+── P2 ep  650 | moy. 25 derniers épisodes | TTC  25.0s | succès défense 0.28 | R_atk    31.1 | R_def    -8.2 | capt  2.0 | inval  1.7 | lat 41.8 ms | reconf 11.79 ms | res 0.184 | scan 0.39 expl 0.34 |  10.1 min
+   ↻ PPO attacker update #1110 | pol_loss -0.0017 | val_loss 384.309 | entropie 1.152 | KL 0.0005 | clip 0.000 | var.expl 0.125
+── P2 ep  675 | moy. 25 derniers épisodes | TTC  23.3s | succès défense 0.20 | R_atk    35.6 | R_def   -10.3 | capt  1.5 | inval  1.5 | lat 41.8 ms | reconf 11.37 ms | res 0.183 | scan 0.36 expl 0.34 |  10.3 min
+   ↻ PPO attacker update #1120 | pol_loss -0.0035 | val_loss 256.462 | entropie 1.119 | KL 0.0010 | clip 0.000 | var.expl 0.232
+   ↻ PPO attacker update #1130 | pol_loss -0.0071 | val_loss 277.258 | entropie 1.167 | KL 0.0019 | clip 0.005 | var.expl 0.052
+── P2 ep  700 | moy. 25 derniers épisodes | TTC  28.7s | succès défense 0.36 | R_atk    26.0 | R_def    -5.4 | capt  3.2 | inval  1.9 | lat 42.0 ms | reconf 11.82 ms | res 0.187 | scan 0.39 expl 0.27 |  10.4 min
+   ↻ PPO attacker update #1140 | pol_loss -0.0039 | val_loss 264.583 | entropie 1.181 | KL 0.0010 | clip 0.002 | var.expl 0.200
+   ↻ PPO attacker update #1150 | pol_loss -0.0030 | val_loss 470.030 | entropie 1.120 | KL 0.0008 | clip 0.000 | var.expl 0.047
+── P2 ep  725 | moy. 25 derniers épisodes | TTC  22.7s | succès défense 0.16 | R_atk    37.0 | R_def   -11.0 | capt  1.8 | inval  1.5 | lat 41.8 ms | reconf 11.78 ms | res 0.182 | scan 0.39 expl 0.33 |  10.5 min
+   ↻ PPO attacker update #1160 | pol_loss -0.0018 | val_loss 332.211 | entropie 1.211 | KL 0.0003 | clip 0.000 | var.expl -0.037
+   ↻ PPO attacker update #1170 | pol_loss -0.0130 | val_loss 274.670 | entropie 1.182 | KL 0.0109 | clip 0.042 | var.expl 0.045
+── P2 ep  750 | moy. 25 derniers épisodes | TTC  33.9s | succès défense 0.32 | R_atk    25.0 | R_def    -4.8 | capt  2.7 | inval  2.4 | lat 42.1 ms | reconf 12.53 ms | res 0.194 | scan 0.45 expl 0.27 |  10.7 min
+   ↻ PPO attacker update #1180 | pol_loss -0.0020 | val_loss 362.606 | entropie 1.224 | KL 0.0036 | clip 0.004 | var.expl 0.158
+   ↻ PPO attacker update #1190 | pol_loss -0.0022 | val_loss 261.632 | entropie 1.586 | KL 0.0011 | clip 0.000 | var.expl -0.057
+── P2 ep  775 | moy. 25 derniers épisodes | TTC  31.5s | succès défense 0.36 | R_atk    22.1 | R_def    -4.3 | capt  3.2 | inval  1.9 | lat 41.9 ms | reconf 12.07 ms | res 0.189 | scan 0.43 expl 0.28 |  10.8 min
+   ↻ PPO attacker update #1200 | pol_loss -0.0029 | val_loss 266.474 | entropie 1.362 | KL 0.0012 | clip 0.001 | var.expl 0.334
+   ↻ PPO attacker update #1210 | pol_loss -0.0064 | val_loss 250.209 | entropie 1.387 | KL 0.0036 | clip 0.014 | var.expl 0.020
+── P2 ep  800 | moy. 25 derniers épisodes | TTC  33.6s | succès défense 0.48 | R_atk    16.6 | R_def    -1.6 | capt  3.4 | inval  2.6 | lat 42.0 ms | reconf 12.10 ms | res 0.191 | scan 0.44 expl 0.26 |  11.0 min
+   ↻ PPO attacker update #1220 | pol_loss -0.0032 | val_loss 251.467 | entropie 1.329 | KL 0.0029 | clip 0.005 | var.expl -0.124
+   ↻ PPO attacker update #1230 | pol_loss -0.0034 | val_loss 393.400 | entropie 1.159 | KL 0.0013 | clip 0.003 | var.expl 0.116
+── P2 ep  825 | moy. 25 derniers épisodes | TTC  26.6s | succès défense 0.24 | R_atk    31.9 | R_def    -8.8 | capt  2.8 | inval  1.7 | lat 42.0 ms | reconf 11.38 ms | res 0.186 | scan 0.35 expl 0.30 |  11.1 min
+   ↻ PPO attacker update #1240 | pol_loss -0.0048 | val_loss 384.481 | entropie 1.165 | KL 0.0011 | clip 0.000 | var.expl 0.191
+── P2 ep  850 | moy. 25 derniers épisodes | TTC  25.8s | succès défense 0.28 | R_atk    30.9 | R_def    -8.0 | capt  2.4 | inval  1.7 | lat 41.9 ms | reconf 11.18 ms | res 0.183 | scan 0.38 expl 0.33 |  11.2 min
+   ↻ PPO attacker update #1250 | pol_loss -0.0065 | val_loss 229.087 | entropie 1.262 | KL 0.0036 | clip 0.009 | var.expl 0.242
+   ↻ PPO attacker update #1260 | pol_loss -0.0051 | val_loss 373.309 | entropie 1.149 | KL 0.0024 | clip 0.011 | var.expl 0.155
+── P2 ep  875 | moy. 25 derniers épisodes | TTC  25.9s | succès défense 0.28 | R_atk    29.4 | R_def    -7.5 | capt  2.0 | inval  1.6 | lat 41.9 ms | reconf 11.37 ms | res 0.183 | scan 0.39 expl 0.32 |  11.4 min
+   ↻ PPO attacker update #1270 | pol_loss -0.0063 | val_loss 301.846 | entropie 1.292 | KL 0.0037 | clip 0.010 | var.expl 0.092
+   ↻ PPO attacker update #1280 | pol_loss -0.0002 | val_loss 379.660 | entropie 1.085 | KL 0.0014 | clip 0.000 | var.expl 0.083
+── P2 ep  900 | moy. 25 derniers épisodes | TTC  27.7s | succès défense 0.20 | R_atk    33.7 | R_def    -9.2 | capt  3.0 | inval  1.8 | lat 41.9 ms | reconf 12.26 ms | res 0.189 | scan 0.37 expl 0.29 |  11.5 min
+   ↻ PPO attacker update #1290 | pol_loss -0.0105 | val_loss 301.707 | entropie 1.204 | KL 0.0065 | clip 0.025 | var.expl 0.061
+── P2 ep  925 | moy. 25 derniers épisodes | TTC  23.2s | succès défense 0.24 | R_atk    33.8 | R_def    -9.5 | capt  1.5 | inval  1.4 | lat 41.9 ms | reconf 11.16 ms | res 0.182 | scan 0.38 expl 0.31 |  11.6 min
+   ↻ PPO attacker update #1300 | pol_loss -0.0074 | val_loss 301.055 | entropie 1.085 | KL 0.0068 | clip 0.042 | var.expl 0.042
+── P2 ep  950 | moy. 25 derniers épisodes | TTC  22.0s | succès défense 0.12 | R_atk    40.9 | R_def   -12.6 | capt  2.4 | inval  1.3 | lat 41.8 ms | reconf 11.21 ms | res 0.182 | scan 0.32 expl 0.31 |  11.7 min
+   ↻ PPO attacker update #1310 | pol_loss -0.0028 | val_loss 359.286 | entropie 1.095 | KL 0.0011 | clip 0.004 | var.expl 0.101
+   ↻ PPO attacker update #1320 | pol_loss -0.0030 | val_loss 350.047 | entropie 1.035 | KL 0.0007 | clip 0.000 | var.expl -0.102
+── P2 ep  975 | moy. 25 derniers épisodes | TTC  32.2s | succès défense 0.28 | R_atk    27.6 | R_def    -6.4 | capt  3.7 | inval  2.2 | lat 41.9 ms | reconf 12.08 ms | res 0.191 | scan 0.39 expl 0.31 |  11.9 min
+   ↻ PPO attacker update #1330 | pol_loss -0.0030 | val_loss 267.961 | entropie 1.200 | KL 0.0012 | clip 0.001 | var.expl 0.163
+   ↻ PPO attacker update #1340 | pol_loss -0.0061 | val_loss 339.217 | entropie 1.163 | KL 0.0030 | clip 0.004 | var.expl 0.148
+   ↻ PPO attacker update #1350 | pol_loss -0.0039 | val_loss 243.349 | entropie 1.090 | KL 0.0046 | clip 0.012 | var.expl 0.039
+── P2 ep 1000 | moy. 25 derniers épisodes | TTC  34.1s | succès défense 0.36 | R_atk    22.3 | R_def    -3.7 | capt  3.0 | inval  2.4 | lat 42.1 ms | reconf 12.32 ms | res 0.192 | scan 0.42 expl 0.31 |  12.1 min
+
+=== Phase 3 — auto-jeu adversarial PPO/PPO (6000 épisodes, mode=mixed, pool=5) ===
+   ↻ PPO attacker update #1360 | pol_loss -0.0020 | val_loss 334.020 | entropie 1.003 | KL 0.0030 | clip 0.006 | var.expl -0.011
+   ↻ PPO defender update #  10 | pol_loss -0.0169 | val_loss 93.613 | entropie 3.366 | KL 0.0030 | clip 0.033 | var.expl -0.017
+── P3 ep   25 | moy. 25 derniers épisodes | TTC  25.5s | succès défense 0.12 | R_atk    38.6 | R_def    -6.7 | capt  3.3 | inval  1.4 | lat 41.5 ms | reconf 12.61 ms | res 0.119 | scan 0.33 expl 0.30 |  12.2 min
+   ↻ PPO attacker update #1370 | pol_loss -0.0042 | val_loss 337.989 | entropie 0.958 | KL 0.0024 | clip 0.011 | var.expl 0.134
+   ↻ PPO defender update #  20 | pol_loss -0.0111 | val_loss 85.742 | entropie 3.362 | KL 0.0022 | clip 0.017 | var.expl -0.002
+── P3 ep   50 | moy. 25 derniers épisodes | TTC  30.8s | succès défense 0.16 | R_atk    36.3 | R_def    -3.2 | capt  3.4 | inval  2.0 | lat 41.6 ms | reconf 12.73 ms | res 0.127 | scan 0.36 expl 0.31 |  12.4 min
+   ↻ PPO attacker update #1380 | pol_loss -0.0018 | val_loss 361.131 | entropie 1.108 | KL 0.0006 | clip 0.000 | var.expl -0.085
+   ↻ PPO defender update #  30 | pol_loss -0.0069 | val_loss 69.389 | entropie 3.355 | KL 0.0021 | clip 0.010 | var.expl 0.020
+   ↻ PPO attacker update #1390 | pol_loss -0.0059 | val_loss 283.220 | entropie 1.031 | KL 0.0046 | clip 0.013 | var.expl 0.032
+   ↻ PPO defender update #  40 | pol_loss -0.0090 | val_loss 74.018 | entropie 3.346 | KL 0.0024 | clip 0.020 | var.expl 0.008
+── P3 ep   75 | moy. 25 derniers épisodes | TTC  30.2s | succès défense 0.16 | R_atk    36.6 | R_def    -3.4 | capt  3.0 | inval  2.0 | lat 41.5 ms | reconf 12.47 ms | res 0.133 | scan 0.36 expl 0.31 |  12.7 min
+   ↻ PPO defender update #  50 | pol_loss -0.0124 | val_loss 78.756 | entropie 3.333 | KL 0.0038 | clip 0.070 | var.expl 0.008
+   ↻ PPO attacker update #1400 | pol_loss -0.0046 | val_loss 289.783 | entropie 1.005 | KL 0.0029 | clip 0.008 | var.expl 0.016
+── P3 ep  100 | moy. 25 derniers épisodes | TTC  24.3s | succès défense 0.12 | R_atk    41.6 | R_def    -7.2 | capt  2.2 | inval  2.0 | lat 41.5 ms | reconf 12.51 ms | res 0.119 | scan 0.35 expl 0.31 |  12.8 min
+   ↻ PPO attacker update #1410 | pol_loss -0.0063 | val_loss 253.537 | entropie 0.996 | KL 0.0038 | clip 0.010 | var.expl -0.087
+   ↻ PPO defender update #  60 | pol_loss -0.0089 | val_loss 84.030 | entropie 3.317 | KL 0.0029 | clip 0.049 | var.expl 0.006
+   ↻ PPO attacker update #1420 | pol_loss -0.0010 | val_loss 308.952 | entropie 0.899 | KL 0.0016 | clip 0.001 | var.expl 0.050
+── P3 ep  125 | moy. 25 derniers épisodes | TTC  30.7s | succès défense 0.36 | R_atk    25.9 | R_def     0.7 | capt  4.1 | inval  1.8 | lat 41.4 ms | reconf 12.23 ms | res 0.141 | scan 0.33 expl 0.31 |  13.1 min
+   ↻ PPO defender update #  70 | pol_loss -0.0071 | val_loss 72.551 | entropie 3.315 | KL 0.0020 | clip 0.020 | var.expl 0.016
+   ↻ PPO defender update #  80 | pol_loss -0.0124 | val_loss 68.992 | entropie 3.307 | KL 0.0051 | clip 0.133 | var.expl -0.001
+   ↻ PPO attacker update #1430 | pol_loss -0.0088 | val_loss 225.777 | entropie 0.928 | KL 0.0077 | clip 0.034 | var.expl 0.066
+── P3 ep  150 | moy. 25 derniers épisodes | TTC  38.3s | succès défense 0.40 | R_atk    22.7 | R_def     4.6 | capt  5.9 | inval  2.6 | lat 41.6 ms | reconf 12.27 ms | res 0.172 | scan 0.30 expl 0.29 |  13.3 min
+   ↻ PPO defender update #  90 | pol_loss -0.0157 | val_loss 88.992 | entropie 3.304 | KL 0.0061 | clip 0.177 | var.expl 0.004
+   ↻ PPO attacker update #1440 | pol_loss -0.0016 | val_loss 232.072 | entropie 0.904 | KL 0.0028 | clip 0.006 | var.expl -0.014
+── P3 ep  175 | moy. 25 derniers épisodes | TTC  28.0s | succès défense 0.08 | R_atk    40.6 | R_def    -6.4 | capt  2.8 | inval  1.8 | lat 41.5 ms | reconf 12.17 ms | res 0.160 | scan 0.34 expl 0.31 |  13.5 min
+   ↻ PPO defender update # 100 | pol_loss -0.0081 | val_loss 87.761 | entropie 3.303 | KL 0.0023 | clip 0.016 | var.expl 0.011
+   ↻ PPO attacker update #1450 | pol_loss -0.0039 | val_loss 266.180 | entropie 0.897 | KL 0.0037 | clip 0.018 | var.expl -0.062
+── P3 ep  200 | moy. 25 derniers épisodes | TTC  25.4s | succès défense 0.12 | R_atk    38.9 | R_def    -7.1 | capt  4.2 | inval  1.3 | lat 41.5 ms | reconf 12.30 ms | res 0.130 | scan 0.29 expl 0.29 |  13.7 min
+   ↻ PPO defender update # 110 | pol_loss -0.0041 | val_loss 82.270 | entropie 3.290 | KL 0.0017 | clip 0.020 | var.expl 0.031
+   ↻ PPO attacker update #1460 | pol_loss -0.0056 | val_loss 231.948 | entropie 0.818 | KL 0.0030 | clip 0.007 | var.expl 0.177
+   ↻ PPO defender update # 120 | pol_loss -0.0132 | val_loss 67.155 | entropie 3.281 | KL 0.0042 | clip 0.084 | var.expl 0.031
+   ↻ PPO attacker update #1470 | pol_loss -0.0052 | val_loss 302.172 | entropie 0.883 | KL 0.0052 | clip 0.018 | var.expl 0.006
+── P3 ep  225 | moy. 25 derniers épisodes | TTC  36.6s | succès défense 0.36 | R_atk    23.3 | R_def     3.2 | capt  6.2 | inval  2.2 | lat 41.6 ms | reconf 12.18 ms | res 0.177 | scan 0.30 expl 0.27 |  14.0 min
+   ↻ PPO defender update # 130 | pol_loss -0.0041 | val_loss 86.539 | entropie 3.264 | KL 0.0015 | clip 0.012 | var.expl 0.043
+   ↻ PPO attacker update #1480 | pol_loss -0.0078 | val_loss 252.856 | entropie 0.924 | KL 0.0056 | clip 0.021 | var.expl 0.110
+── P3 ep  250 | moy. 25 derniers épisodes | TTC  33.2s | succès défense 0.40 | R_atk    23.6 | R_def     2.8 | capt  4.6 | inval  2.2 | lat 41.3 ms | reconf 12.20 ms | res 0.152 | scan 0.35 expl 0.26 |  14.2 min
+   ↻ PPO defender update # 140 | pol_loss -0.0094 | val_loss 74.174 | entropie 3.248 | KL 0.0025 | clip 0.038 | var.expl 0.023
+   ↻ PPO attacker update #1490 | pol_loss -0.0055 | val_loss 264.731 | entropie 0.954 | KL 0.0038 | clip 0.011 | var.expl 0.034
+   ↻ PPO defender update # 150 | pol_loss -0.0061 | val_loss 72.029 | entropie 3.231 | KL 0.0023 | clip 0.025 | var.expl 0.016
+   ↻ PPO attacker update #1500 | pol_loss -0.0039 | val_loss 253.018 | entropie 0.972 | KL 0.0036 | clip 0.005 | var.expl 0.044
+── P3 ep  275 | moy. 25 derniers épisodes | TTC  33.7s | succès défense 0.32 | R_atk    26.6 | R_def     0.8 | capt  6.2 | inval  1.9 | lat 41.4 ms | reconf 12.05 ms | res 0.152 | scan 0.28 expl 0.27 |  14.5 min
+   ↻ PPO defender update # 160 | pol_loss -0.0110 | val_loss 79.083 | entropie 3.213 | KL 0.0049 | clip 0.118 | var.expl -0.004
+   ↻ PPO attacker update #1510 | pol_loss -0.0044 | val_loss 301.369 | entropie 0.962 | KL 0.0020 | clip 0.003 | var.expl 0.007
+   ↻ PPO defender update # 170 | pol_loss -0.0182 | val_loss 75.213 | entropie 3.169 | KL 0.0082 | clip 0.279 | var.expl 0.056
+── P3 ep  300 | moy. 25 derniers épisodes | TTC  34.8s | succès défense 0.28 | R_atk    29.2 | R_def     0.5 | capt  6.4 | inval  2.1 | lat 41.6 ms | reconf 12.08 ms | res 0.166 | scan 0.30 expl 0.30 |  14.7 min
+   ↻ PPO attacker update #1520 | pol_loss -0.0117 | val_loss 279.054 | entropie 0.959 | KL 0.0116 | clip 0.037 | var.expl -0.014
+   ↻ PPO defender update # 180 | pol_loss -0.0020 | val_loss 74.534 | entropie 3.197 | KL 0.0020 | clip 0.041 | var.expl 0.060
+   ↻ PPO attacker update #1530 | pol_loss -0.0100 | val_loss 278.719 | entropie 1.038 | KL 0.0086 | clip 0.041 | var.expl 0.013
+── P3 ep  325 | moy. 25 derniers épisodes | TTC  33.4s | succès défense 0.28 | R_atk    29.2 | R_def     0.0 | capt  5.0 | inval  2.0 | lat 41.7 ms | reconf 11.94 ms | res 0.165 | scan 0.31 expl 0.29 |  14.9 min
+   ↻ PPO defender update # 190 | pol_loss -0.0042 | val_loss 90.955 | entropie 3.175 | KL 0.0012 | clip 0.010 | var.expl 0.101
+   ↻ PPO attacker update #1540 | pol_loss -0.0131 | val_loss 290.561 | entropie 0.962 | KL 0.0060 | clip 0.024 | var.expl 0.168
+── P3 ep  350 | moy. 25 derniers épisodes | TTC  31.9s | succès défense 0.24 | R_atk    32.1 | R_def    -1.6 | capt  5.2 | inval  1.8 | lat 41.6 ms | reconf 12.03 ms | res 0.175 | scan 0.30 expl 0.30 |  15.1 min
+   ↻ PPO defender update # 200 | pol_loss -0.0162 | val_loss 85.580 | entropie 3.166 | KL 0.0072 | clip 0.218 | var.expl 0.015
+   ↻ PPO attacker update #1550 | pol_loss -0.0028 | val_loss 281.086 | entropie 1.168 | KL 0.0028 | clip 0.004 | var.expl 0.103
+   ↻ PPO defender update # 210 | pol_loss -0.0086 | val_loss 72.905 | entropie 3.158 | KL 0.0042 | clip 0.118 | var.expl 0.084
+   ↻ PPO attacker update #1560 | pol_loss -0.0057 | val_loss 229.851 | entropie 1.019 | KL 0.0032 | clip 0.010 | var.expl 0.224
+── P3 ep  375 | moy. 25 derniers épisodes | TTC  31.1s | succès défense 0.32 | R_atk    28.7 | R_def    -0.3 | capt  5.0 | inval  1.9 | lat 41.6 ms | reconf 11.80 ms | res 0.168 | scan 0.30 expl 0.29 |  15.4 min
+   ↻ PPO defender update # 220 | pol_loss -0.0032 | val_loss 95.136 | entropie 3.103 | KL 0.0029 | clip 0.105 | var.expl 0.033
+   ↻ PPO attacker update #1570 | pol_loss -0.0052 | val_loss 271.250 | entropie 1.012 | KL 0.0036 | clip 0.010 | var.expl 0.023
+── P3 ep  400 | moy. 25 derniers épisodes | TTC  32.6s | succès défense 0.20 | R_atk    32.8 | R_def    -2.1 | capt  4.8 | inval  2.0 | lat 41.4 ms | reconf 11.78 ms | res 0.170 | scan 0.28 expl 0.31 |  15.6 min
+   ↻ PPO defender update # 230 | pol_loss -0.0046 | val_loss 91.688 | entropie 3.094 | KL 0.0017 | clip 0.011 | var.expl 0.049
+   ↻ PPO attacker update #1580 | pol_loss -0.0041 | val_loss 358.781 | entropie 1.013 | KL 0.0026 | clip 0.009 | var.expl -0.069
+   ↻ PPO attacker update #1590 | pol_loss -0.0055 | val_loss 269.938 | entropie 0.943 | KL 0.0034 | clip 0.011 | var.expl 0.256
+── P3 ep  425 | moy. 25 derniers épisodes | TTC  31.8s | succès défense 0.40 | R_atk    23.2 | R_def     1.8 | capt  4.5 | inval  2.1 | lat 41.6 ms | reconf 11.54 ms | res 0.185 | scan 0.29 expl 0.32 |  15.8 min
+   ↻ PPO defender update # 240 | pol_loss -0.0069 | val_loss 88.086 | entropie 3.090 | KL 0.0022 | clip 0.009 | var.expl -0.009
+   ↻ PPO attacker update #1600 | pol_loss -0.0067 | val_loss 250.194 | entropie 1.006 | KL 0.0025 | clip 0.005 | var.expl 0.156
+   ↻ PPO defender update # 250 | pol_loss -0.0118 | val_loss 79.718 | entropie 3.076 | KL 0.0039 | clip 0.104 | var.expl 0.067
+── P3 ep  450 | moy. 25 derniers épisodes | TTC  32.6s | succès défense 0.40 | R_atk    23.4 | R_def     2.2 | capt  5.2 | inval  2.1 | lat 41.5 ms | reconf 11.18 ms | res 0.186 | scan 0.32 expl 0.31 |  16.0 min
+   ↻ PPO attacker update #1610 | pol_loss -0.0015 | val_loss 255.744 | entropie 1.047 | KL 0.0021 | clip 0.005 | var.expl 0.025
+   ↻ PPO defender update # 260 | pol_loss -0.0021 | val_loss 68.891 | entropie 3.083 | KL 0.0016 | clip 0.026 | var.expl 0.047
+   ↻ PPO attacker update #1620 | pol_loss -0.0141 | val_loss 305.782 | entropie 1.027 | KL 0.0082 | clip 0.044 | var.expl -0.093
+── P3 ep  475 | moy. 25 derniers épisodes | TTC  33.6s | succès défense 0.40 | R_atk    25.4 | R_def     2.5 | capt  4.7 | inval  2.2 | lat 41.6 ms | reconf 11.80 ms | res 0.178 | scan 0.31 expl 0.33 |  16.3 min
+   ↻ PPO defender update # 270 | pol_loss -0.0140 | val_loss 91.748 | entropie 3.100 | KL 0.0059 | clip 0.137 | var.expl 0.050
+   ↻ PPO attacker update #1630 | pol_loss -0.0039 | val_loss 319.975 | entropie 0.977 | KL 0.0033 | clip 0.010 | var.expl 0.043
+   ↻ PPO defender update # 280 | pol_loss -0.0164 | val_loss 88.184 | entropie 3.118 | KL 0.0067 | clip 0.178 | var.expl -0.024
+── P3 ep  500 | moy. 25 derniers épisodes | TTC  33.0s | succès défense 0.32 | R_atk    28.5 | R_def     0.4 | capt  5.3 | inval  1.9 | lat 41.6 ms | reconf 11.60 ms | res 0.189 | scan 0.28 expl 0.30 |  16.5 min
+   ↻ PPO attacker update #1640 | pol_loss -0.0100 | val_loss 253.265 | entropie 0.974 | KL 0.0072 | clip 0.025 | var.expl 0.163
+   ↻ PPO defender update # 290 | pol_loss -0.0060 | val_loss 109.524 | entropie 3.103 | KL 0.0034 | clip 0.052 | var.expl 0.022
+── P3 ep  525 | moy. 25 derniers épisodes | TTC  30.4s | succès défense 0.28 | R_atk    31.4 | R_def    -1.6 | capt  4.5 | inval  1.9 | lat 41.5 ms | reconf 11.62 ms | res 0.176 | scan 0.29 expl 0.27 |  16.7 min
+   ↻ PPO attacker update #1650 | pol_loss -0.0042 | val_loss 249.486 | entropie 0.826 | KL 0.0041 | clip 0.017 | var.expl 0.296
+   ↻ PPO defender update # 300 | pol_loss -0.0056 | val_loss 90.702 | entropie 3.108 | KL 0.0023 | clip 0.026 | var.expl 0.113
+   ↻ PPO attacker update #1660 | pol_loss -0.0073 | val_loss 254.625 | entropie 0.892 | KL 0.0088 | clip 0.066 | var.expl 0.126
+   ↻ PPO defender update # 310 | pol_loss -0.0071 | val_loss 74.868 | entropie 3.085 | KL 0.0028 | clip 0.055 | var.expl -0.042
+── P3 ep  550 | moy. 25 derniers épisodes | TTC  34.2s | succès défense 0.28 | R_atk    30.1 | R_def     0.5 | capt  5.0 | inval  2.3 | lat 41.6 ms | reconf 11.89 ms | res 0.172 | scan 0.32 expl 0.28 |  16.9 min
+   ↻ PPO attacker update #1670 | pol_loss -0.0028 | val_loss 270.715 | entropie 0.740 | KL 0.0013 | clip 0.004 | var.expl 0.162
+   ↻ PPO defender update # 320 | pol_loss -0.0065 | val_loss 82.618 | entropie 3.047 | KL 0.0024 | clip 0.046 | var.expl 0.032
+   ↻ PPO attacker update #1680 | pol_loss -0.0053 | val_loss 267.597 | entropie 0.785 | KL 0.0036 | clip 0.017 | var.expl 0.068
+── P3 ep  575 | moy. 25 derniers épisodes | TTC  36.9s | succès défense 0.52 | R_atk    16.2 | R_def     6.6 | capt  7.6 | inval  2.0 | lat 41.6 ms | reconf 11.55 ms | res 0.177 | scan 0.29 expl 0.27 |  17.2 min
+   ↻ PPO defender update # 330 | pol_loss -0.0008 | val_loss 46.850 | entropie 3.026 | KL 0.0005 | clip 0.000 | var.expl -0.066
+   ↻ PPO attacker update #1690 | pol_loss -0.0066 | val_loss 282.086 | entropie 0.836 | KL 0.0082 | clip 0.048 | var.expl -0.010
+   ↻ PPO defender update # 340 | pol_loss -0.0085 | val_loss 69.376 | entropie 3.019 | KL 0.0030 | clip 0.039 | var.expl 0.035
+   ↻ PPO attacker update #1700 | pol_loss -0.0055 | val_loss 224.929 | entropie 1.127 | KL 0.0041 | clip 0.011 | var.expl -0.031
+── P3 ep  600 | moy. 25 derniers épisodes | TTC  37.8s | succès défense 0.52 | R_atk    16.0 | R_def     7.6 | capt  5.5 | inval  2.5 | lat 41.6 ms | reconf 11.52 ms | res 0.198 | scan 0.34 expl 0.26 |  17.4 min
+   ↻ PPO defender update # 350 | pol_loss -0.0121 | val_loss 73.500 | entropie 3.026 | KL 0.0067 | clip 0.144 | var.expl 0.020
+   ↻ PPO attacker update #1710 | pol_loss -0.0035 | val_loss 228.110 | entropie 0.848 | KL 0.0026 | clip 0.011 | var.expl 0.117
+── P3 ep  625 | moy. 25 derniers épisodes | TTC  34.2s | succès défense 0.44 | R_atk    22.0 | R_def     3.8 | capt  6.1 | inval  2.1 | lat 41.6 ms | reconf 11.37 ms | res 0.183 | scan 0.33 expl 0.28 |  17.7 min
+   ↻ PPO defender update # 360 | pol_loss -0.0028 | val_loss 140.566 | entropie 3.012 | KL 0.0024 | clip 0.046 | var.expl 0.027
+   ↻ PPO attacker update #1720 | pol_loss -0.0079 | val_loss 280.051 | entropie 0.965 | KL 0.0062 | clip 0.016 | var.expl 0.034
+   ↻ PPO defender update # 370 | pol_loss -0.0047 | val_loss 125.957 | entropie 3.011 | KL 0.0008 | clip 0.001 | var.expl 0.018
+   ↻ PPO attacker update #1730 | pol_loss -0.0037 | val_loss 301.831 | entropie 0.821 | KL 0.0046 | clip 0.018 | var.expl -0.001
+── P3 ep  650 | moy. 25 derniers épisodes | TTC  33.0s | succès défense 0.32 | R_atk    27.4 | R_def     0.6 | capt  5.9 | inval  1.6 | lat 41.4 ms | reconf 11.61 ms | res 0.173 | scan 0.29 expl 0.27 |  17.9 min
+   ↻ PPO defender update # 380 | pol_loss -0.0058 | val_loss 114.930 | entropie 3.011 | KL 0.0015 | clip 0.001 | var.expl 0.060
+   ↻ PPO attacker update #1740 | pol_loss -0.0017 | val_loss 389.018 | entropie 0.701 | KL 0.0007 | clip 0.000 | var.expl 0.084
+── P3 ep  675 | moy. 25 derniers épisodes | TTC  29.9s | succès défense 0.24 | R_atk    31.7 | R_def    -2.5 | capt  5.4 | inval  1.5 | lat 41.6 ms | reconf 11.48 ms | res 0.170 | scan 0.29 expl 0.26 |  18.1 min
+   ↻ PPO defender update # 390 | pol_loss -0.0124 | val_loss 100.521 | entropie 3.001 | KL 0.0051 | clip 0.141 | var.expl 0.003
+   ↻ PPO attacker update #1750 | pol_loss -0.0065 | val_loss 216.086 | entropie 0.892 | KL 0.0055 | clip 0.025 | var.expl 0.119
+   ↻ PPO attacker update #1760 | pol_loss -0.0006 | val_loss 218.284 | entropie 0.840 | KL 0.0011 | clip 0.001 | var.expl 0.226
+   ↻ PPO defender update # 400 | pol_loss -0.0173 | val_loss 80.728 | entropie 3.001 | KL 0.0107 | clip 0.273 | var.expl 0.091
+── P3 ep  700 | moy. 25 derniers épisodes | TTC  33.7s | succès défense 0.44 | R_atk    21.2 | R_def     4.0 | capt  5.4 | inval  2.0 | lat 41.6 ms | reconf 11.64 ms | res 0.175 | scan 0.33 expl 0.25 |  18.4 min
+   ↻ PPO attacker update #1770 | pol_loss -0.0078 | val_loss 276.957 | entropie 0.968 | KL 0.0092 | clip 0.038 | var.expl 0.042
+   ↻ PPO defender update # 410 | pol_loss -0.0115 | val_loss 79.324 | entropie 2.971 | KL 0.0039 | clip 0.179 | var.expl 0.081
+── P3 ep  725 | moy. 25 derniers épisodes | TTC  38.2s | succès défense 0.44 | R_atk    19.7 | R_def     5.4 | capt  6.9 | inval  2.4 | lat 41.7 ms | reconf 11.68 ms | res 0.183 | scan 0.30 expl 0.26 |  18.6 min
+   ↻ PPO attacker update #1780 | pol_loss -0.0010 | val_loss 181.634 | entropie 0.904 | KL 0.0027 | clip 0.004 | var.expl 0.237
+   ↻ PPO defender update # 420 | pol_loss -0.0032 | val_loss 61.968 | entropie 2.993 | KL 0.0016 | clip 0.023 | var.expl 0.108
+   ↻ PPO defender update # 430 | pol_loss -0.0061 | val_loss 60.300 | entropie 2.911 | KL 0.0052 | clip 0.171 | var.expl 0.002
+   ↻ PPO attacker update #1790 | pol_loss -0.0042 | val_loss 243.698 | entropie 0.816 | KL 0.0014 | clip 0.000 | var.expl -0.115
+── P3 ep  750 | moy. 25 derniers épisodes | TTC  44.0s | succès défense 0.80 | R_atk    -0.0 | R_def    16.1 | capt  8.1 | inval  3.0 | lat 41.6 ms | reconf 11.56 ms | res 0.199 | scan 0.34 expl 0.25 |  18.9 min
+   ↻ PPO defender update # 440 | pol_loss -0.0048 | val_loss 45.708 | entropie 2.898 | KL 0.0011 | clip 0.001 | var.expl -0.064
+   ↻ PPO attacker update #1800 | pol_loss -0.0042 | val_loss 96.667 | entropie 1.072 | KL 0.0022 | clip 0.000 | var.expl -2.125
+   ↻ PPO attacker update #1810 | pol_loss -0.0040 | val_loss 215.985 | entropie 0.659 | KL 0.0024 | clip 0.006 | var.expl 0.076
+   ↻ PPO defender update # 450 | pol_loss -0.0140 | val_loss 44.517 | entropie 2.835 | KL 0.0071 | clip 0.189 | var.expl 0.038
+── P3 ep  775 | moy. 25 derniers épisodes | TTC  38.3s | succès défense 0.64 | R_atk     9.6 | R_def     9.7 | capt  8.0 | inval  2.2 | lat 41.6 ms | reconf 11.52 ms | res 0.172 | scan 0.29 expl 0.26 |  19.2 min
+   ↻ PPO attacker update #1820 | pol_loss -0.0042 | val_loss 272.769 | entropie 0.700 | KL 0.0019 | clip 0.006 | var.expl -0.208
+   ↻ PPO defender update # 460 | pol_loss -0.0122 | val_loss 58.463 | entropie 2.776 | KL 0.0061 | clip 0.133 | var.expl -0.042
+   ↻ PPO defender update # 470 | pol_loss -0.0151 | val_loss 56.594 | entropie 2.786 | KL 0.0085 | clip 0.219 | var.expl -0.000
+   ↻ PPO attacker update #1830 | pol_loss -0.0015 | val_loss 162.136 | entropie 0.575 | KL 0.0011 | clip 0.002 | var.expl -0.175
+── P3 ep  800 | moy. 25 derniers épisodes | TTC  44.7s | succès défense 0.72 | R_atk     2.2 | R_def    13.7 | capt 12.0 | inval  2.0 | lat 41.6 ms | reconf 11.43 ms | res 0.186 | scan 0.23 expl 0.22 |  19.4 min
+   ↻ PPO attacker update #1840 | pol_loss -0.0012 | val_loss 176.560 | entropie 0.618 | KL 0.0009 | clip 0.000 | var.expl 0.111
+   ↻ PPO defender update # 480 | pol_loss -0.0052 | val_loss 93.596 | entropie 2.697 | KL 0.0038 | clip 0.087 | var.expl 0.045
+   ↻ PPO attacker update #1850 | pol_loss -0.0016 | val_loss 110.745 | entropie 0.691 | KL 0.0010 | clip 0.000 | var.expl 0.125
+   ↻ PPO defender update # 490 | pol_loss -0.0048 | val_loss 63.605 | entropie 2.692 | KL 0.0016 | clip 0.009 | var.expl -0.003
+── P3 ep  825 | moy. 25 derniers épisodes | TTC  38.8s | succès défense 0.64 | R_atk     9.1 | R_def     9.9 | capt  8.9 | inval  2.1 | lat 41.5 ms | reconf 11.09 ms | res 0.170 | scan 0.28 expl 0.27 |  19.7 min
+   ↻ PPO attacker update #1860 | pol_loss -0.0137 | val_loss 231.904 | entropie 0.696 | KL 0.0095 | clip 0.056 | var.expl -0.018
+   ↻ PPO defender update # 500 | pol_loss -0.0128 | val_loss 64.118 | entropie 2.782 | KL 0.0057 | clip 0.199 | var.expl 0.025
+   ↻ PPO attacker update #1870 | pol_loss -0.0050 | val_loss 97.399 | entropie 0.857 | KL 0.0062 | clip 0.031 | var.expl 0.119
+── P3 ep  850 | moy. 25 derniers épisodes | TTC  42.2s | succès défense 0.72 | R_atk     3.6 | R_def    13.1 | capt  9.3 | inval  2.2 | lat 41.6 ms | reconf 11.21 ms | res 0.176 | scan 0.29 expl 0.25 |  20.0 min
+   ↻ PPO defender update # 510 | pol_loss -0.0157 | val_loss 53.253 | entropie 2.787 | KL 0.0077 | clip 0.304 | var.expl 0.010
+   ↻ PPO attacker update #1880 | pol_loss -0.0055 | val_loss 156.079 | entropie 0.644 | KL 0.0046 | clip 0.014 | var.expl -0.052
+   ↻ PPO attacker update #1890 | pol_loss -0.0027 | val_loss 124.281 | entropie 0.530 | KL 0.0016 | clip 0.004 | var.expl -0.210
+   ↻ PPO defender update # 520 | pol_loss -0.0112 | val_loss 43.960 | entropie 2.749 | KL 0.0043 | clip 0.109 | var.expl 0.068
+── P3 ep  875 | moy. 25 derniers épisodes | TTC  45.9s | succès défense 0.80 | R_atk    -4.3 | R_def    15.9 | capt 13.5 | inval  1.8 | lat 41.6 ms | reconf 11.15 ms | res 0.188 | scan 0.22 expl 0.19 |  20.3 min
+   ↻ PPO defender update # 530 | pol_loss -0.0092 | val_loss 82.193 | entropie 2.792 | KL 0.0052 | clip 0.096 | var.expl 0.033
+   ↻ PPO attacker update #1900 | pol_loss -0.0085 | val_loss 157.835 | entropie 0.751 | KL 0.0122 | clip 0.096 | var.expl 0.037
+   ↻ PPO defender update # 540 | pol_loss -0.0094 | val_loss 47.486 | entropie 2.808 | KL 0.0037 | clip 0.065 | var.expl 0.055
+   ↻ PPO attacker update #1910 | pol_loss -0.0120 | val_loss 186.610 | entropie 0.688 | KL 0.0104 | clip 0.036 | var.expl 0.094
+── P3 ep  900 | moy. 25 derniers épisodes | TTC  43.0s | succès défense 0.76 | R_atk     2.3 | R_def    13.9 | capt 10.3 | inval  2.0 | lat 41.6 ms | reconf 11.41 ms | res 0.181 | scan 0.25 expl 0.23 |  20.5 min
+   ↻ PPO attacker update #1920 | pol_loss -0.0019 | val_loss 226.831 | entropie 0.989 | KL 0.0084 | clip 0.050 | var.expl -0.023
+   ↻ PPO defender update # 550 | pol_loss -0.0147 | val_loss 68.766 | entropie 2.845 | KL 0.0066 | clip 0.241 | var.expl 0.080
+   ↻ PPO attacker update #1930 | pol_loss -0.0099 | val_loss 185.079 | entropie 1.140 | KL 0.0061 | clip 0.020 | var.expl 0.029
+   ↻ PPO defender update # 560 | pol_loss -0.0082 | val_loss 56.806 | entropie 2.854 | KL 0.0036 | clip 0.091 | var.expl 0.141
+── P3 ep  925 | moy. 25 derniers épisodes | TTC  43.6s | succès défense 0.64 | R_atk     8.2 | R_def    12.2 | capt  9.4 | inval  2.3 | lat 41.6 ms | reconf 11.28 ms | res 0.196 | scan 0.31 expl 0.22 |  20.8 min
+   ↻ PPO attacker update #1940 | pol_loss -0.0063 | val_loss 203.495 | entropie 0.935 | KL 0.0049 | clip 0.024 | var.expl 0.054
+   ↻ PPO defender update # 570 | pol_loss -0.0051 | val_loss 78.021 | entropie 2.872 | KL 0.0019 | clip 0.026 | var.expl 0.063
+   ↻ PPO attacker update #1950 | pol_loss -0.0138 | val_loss 272.711 | entropie 0.881 | KL 0.0118 | clip 0.064 | var.expl 0.107
+── P3 ep  950 | moy. 25 derniers épisodes | TTC  38.0s | succès défense 0.60 | R_atk    10.3 | R_def     8.7 | capt  8.0 | inval  1.7 | lat 41.5 ms | reconf 11.28 ms | res 0.175 | scan 0.29 expl 0.27 |  21.1 min
+   ↻ PPO defender update # 580 | pol_loss -0.0138 | val_loss 79.824 | entropie 2.877 | KL 0.0061 | clip 0.159 | var.expl 0.049
+   ↻ PPO attacker update #1960 | pol_loss -0.0135 | val_loss 272.008 | entropie 0.991 | KL 0.0162 | clip 0.067 | var.expl 0.060
+   ↻ PPO defender update # 590 | pol_loss -0.0104 | val_loss 79.449 | entropie 2.878 | KL 0.0053 | clip 0.108 | var.expl 0.044
+── P3 ep  975 | moy. 25 derniers épisodes | TTC  35.9s | succès défense 0.56 | R_atk    14.9 | R_def     7.4 | capt  5.7 | inval  2.3 | lat 41.6 ms | reconf 11.48 ms | res 0.174 | scan 0.36 expl 0.27 |  21.3 min
+   ↻ PPO attacker update #1970 | pol_loss -0.0142 | val_loss 179.894 | entropie 0.927 | KL 0.0174 | clip 0.093 | var.expl 0.075
+   ↻ PPO defender update # 600 | pol_loss -0.0154 | val_loss 75.681 | entropie 2.833 | KL 0.0077 | clip 0.255 | var.expl 0.017
+   ↻ PPO attacker update #1980 | pol_loss -0.0070 | val_loss 210.964 | entropie 0.948 | KL 0.0142 | clip 0.052 | var.expl 0.147
+   ↻ PPO defender update # 610 | pol_loss -0.0071 | val_loss 62.234 | entropie 2.836 | KL 0.0032 | clip 0.061 | var.expl 0.095
+── P3 ep 1000 | moy. 25 derniers épisodes | TTC  38.9s | succès défense 0.60 | R_atk    12.0 | R_def     9.3 | capt  6.8 | inval  2.4 | lat 41.6 ms | reconf 11.49 ms | res 0.181 | scan 0.30 expl 0.30 |  21.6 min
+   ↻ PPO attacker update #1990 | pol_loss -0.0102 | val_loss 159.193 | entropie 1.062 | KL 0.0176 | clip 0.080 | var.expl 0.025
+   ↻ PPO defender update # 620 | pol_loss -0.0108 | val_loss 81.117 | entropie 2.901 | KL 0.0046 | clip 0.106 | var.expl 0.054
+   ↻ PPO attacker update #2000 | pol_loss -0.0060 | val_loss 195.938 | entropie 1.027 | KL 0.0046 | clip 0.019 | var.expl -0.048
+── P3 ep 1025 | moy. 25 derniers épisodes | TTC  36.3s | succès défense 0.52 | R_atk    15.8 | R_def     6.8 | capt  5.8 | inval  2.3 | lat 41.5 ms | reconf 11.30 ms | res 0.169 | scan 0.34 expl 0.27 |  21.9 min
+   ↻ PPO defender update # 630 | pol_loss -0.0141 | val_loss 67.012 | entropie 2.890 | KL 0.0068 | clip 0.157 | var.expl 0.064
+   ↻ PPO attacker update #2010 | pol_loss -0.0047 | val_loss 241.907 | entropie 0.951 | KL 0.0041 | clip 0.010 | var.expl 0.080
+   ↻ PPO attacker update #2020 | pol_loss -0.0063 | val_loss 202.817 | entropie 0.880 | KL 0.0054 | clip 0.022 | var.expl 0.057
+   ↻ PPO defender update # 640 | pol_loss -0.0118 | val_loss 77.382 | entropie 2.875 | KL 0.0039 | clip 0.191 | var.expl 0.021
+── P3 ep 1050 | moy. 25 derniers épisodes | TTC  41.8s | succès défense 0.64 | R_atk     9.4 | R_def    11.7 | capt  6.1 | inval  3.2 | lat 41.6 ms | reconf 11.54 ms | res 0.201 | scan 0.33 expl 0.32 |  22.1 min
+   ↻ PPO attacker update #2030 | pol_loss -0.0052 | val_loss 144.733 | entropie 0.963 | KL 0.0046 | clip 0.025 | var.expl -0.036
+   ↻ PPO defender update # 650 | pol_loss -0.0143 | val_loss 76.652 | entropie 2.928 | KL 0.0065 | clip 0.233 | var.expl 0.061
+   ↻ PPO defender update # 660 | pol_loss -0.0043 | val_loss 37.006 | entropie 2.924 | KL 0.0023 | clip 0.021 | var.expl 0.058
+   ↻ PPO attacker update #2040 | pol_loss -0.0043 | val_loss 302.636 | entropie 1.026 | KL 0.0014 | clip 0.001 | var.expl 0.069
+── P3 ep 1075 | moy. 25 derniers épisodes | TTC  39.1s | succès défense 0.56 | R_atk    13.9 | R_def     8.8 | capt  5.7 | inval  2.9 | lat 41.6 ms | reconf 11.51 ms | res 0.192 | scan 0.35 expl 0.28 |  22.4 min
+   ↻ PPO attacker update #2050 | pol_loss -0.0118 | val_loss 257.294 | entropie 1.141 | KL 0.0136 | clip 0.064 | var.expl -0.007
+   ↻ PPO defender update # 670 | pol_loss -0.0011 | val_loss 127.216 | entropie 3.006 | KL 0.0037 | clip 0.102 | var.expl 0.032
+── P3 ep 1100 | moy. 25 derniers épisodes | TTC  38.4s | succès défense 0.64 | R_atk    11.3 | R_def    10.2 | capt  5.7 | inval  2.8 | lat 41.6 ms | reconf 11.80 ms | res 0.183 | scan 0.32 expl 0.28 |  22.7 min
+   ↻ PPO defender update # 680 | pol_loss -0.0095 | val_loss 68.897 | entropie 2.998 | KL 0.0031 | clip 0.047 | var.expl 0.128
+   ↻ PPO attacker update #2060 | pol_loss -0.0106 | val_loss 228.702 | entropie 0.988 | KL 0.0103 | clip 0.056 | var.expl 0.041
+   ↻ PPO defender update # 690 | pol_loss -0.0111 | val_loss 70.278 | entropie 2.993 | KL 0.0053 | clip 0.121 | var.expl 0.026
+   ↻ PPO attacker update #2070 | pol_loss -0.0087 | val_loss 250.123 | entropie 1.110 | KL 0.0108 | clip 0.071 | var.expl 0.047
+── P3 ep 1125 | moy. 25 derniers épisodes | TTC  39.4s | succès défense 0.56 | R_atk    16.2 | R_def     8.9 | capt  5.7 | inval  3.0 | lat 41.6 ms | reconf 11.64 ms | res 0.175 | scan 0.33 expl 0.28 |  22.9 min
+   ↻ PPO attacker update #2080 | pol_loss -0.0109 | val_loss 202.824 | entropie 1.059 | KL 0.0102 | clip 0.038 | var.expl 0.077
+   ↻ PPO defender update # 700 | pol_loss -0.0120 | val_loss 73.523 | entropie 2.969 | KL 0.0039 | clip 0.079 | var.expl 0.035
+   ↻ PPO attacker update #2090 | pol_loss -0.0058 | val_loss 395.295 | entropie 1.114 | KL 0.0037 | clip 0.015 | var.expl -0.023
+   ↻ PPO defender update # 710 | pol_loss -0.0007 | val_loss 108.684 | entropie 2.994 | KL 0.0014 | clip 0.019 | var.expl 0.060
+── P3 ep 1150 | moy. 25 derniers épisodes | TTC  38.5s | succès défense 0.44 | R_atk    20.4 | R_def     6.7 | capt  4.0 | inval  3.3 | lat 41.6 ms | reconf 11.92 ms | res 0.179 | scan 0.39 expl 0.30 |  23.2 min
+   ↻ PPO attacker update #2100 | pol_loss -0.0021 | val_loss 310.413 | entropie 1.105 | KL 0.0007 | clip 0.000 | var.expl -0.012
+   ↻ PPO defender update # 720 | pol_loss -0.0101 | val_loss 88.392 | entropie 2.973 | KL 0.0047 | clip 0.098 | var.expl 0.113
+── P3 ep 1175 | moy. 25 derniers épisodes | TTC  34.7s | succès défense 0.48 | R_atk    19.6 | R_def     5.0 | capt  5.2 | inval  2.4 | lat 41.5 ms | reconf 11.85 ms | res 0.157 | scan 0.32 expl 0.29 |  23.5 min
+   ↻ PPO defender update # 730 | pol_loss -0.0035 | val_loss 85.224 | entropie 2.911 | KL 0.0019 | clip 0.021 | var.expl -0.033
+   ↻ PPO attacker update #2110 | pol_loss -0.0076 | val_loss 224.995 | entropie 1.081 | KL 0.0043 | clip 0.014 | var.expl -0.048
+   ↻ PPO attacker update #2120 | pol_loss -0.0058 | val_loss 268.683 | entropie 0.936 | KL 0.0037 | clip 0.012 | var.expl -0.003
+   ↻ PPO defender update # 740 | pol_loss -0.0090 | val_loss 81.343 | entropie 2.885 | KL 0.0030 | clip 0.056 | var.expl -0.042
+── P3 ep 1200 | moy. 25 derniers épisodes | TTC  36.1s | succès défense 0.44 | R_atk    20.7 | R_def     4.9 | capt  5.8 | inval  2.4 | lat 41.6 ms | reconf 11.84 ms | res 0.171 | scan 0.32 expl 0.26 |  23.7 min
+   ↻ PPO attacker update #2130 | pol_loss 0.0006 | val_loss 313.089 | entropie 1.038 | KL 0.0022 | clip 0.007 | var.expl 0.038
+   ↻ PPO defender update # 750 | pol_loss -0.0119 | val_loss 69.017 | entropie 2.895 | KL 0.0039 | clip 0.159 | var.expl 0.074
+   ↻ PPO attacker update #2140 | pol_loss -0.0099 | val_loss 240.985 | entropie 0.996 | KL 0.0115 | clip 0.043 | var.expl 0.021
+   ↻ PPO defender update # 760 | pol_loss -0.0128 | val_loss 61.000 | entropie 2.877 | KL 0.0055 | clip 0.228 | var.expl 0.007
+── P3 ep 1225 | moy. 25 derniers épisodes | TTC  40.6s | succès défense 0.60 | R_atk    10.1 | R_def    10.5 | capt  6.8 | inval  2.8 | lat 41.7 ms | reconf 11.79 ms | res 0.187 | scan 0.33 expl 0.27 |  24.0 min
+   ↻ PPO attacker update #2150 | pol_loss -0.0038 | val_loss 289.706 | entropie 1.015 | KL 0.0034 | clip 0.013 | var.expl 0.039
+   ↻ PPO defender update # 770 | pol_loss -0.0032 | val_loss 81.694 | entropie 2.908 | KL 0.0018 | clip 0.041 | var.expl 0.047
+   ↻ PPO attacker update #2160 | pol_loss -0.0023 | val_loss 98.600 | entropie 1.123 | KL 0.0010 | clip 0.001 | var.expl 0.102
+   ↻ PPO defender update # 780 | pol_loss -0.0131 | val_loss 70.250 | entropie 2.884 | KL 0.0083 | clip 0.185 | var.expl 0.166
+── P3 ep 1250 | moy. 25 derniers épisodes | TTC  38.7s | succès défense 0.52 | R_atk    16.2 | R_def     7.7 | capt  5.7 | inval  2.8 | lat 41.6 ms | reconf 11.60 ms | res 0.175 | scan 0.32 expl 0.30 |  24.3 min
+   ↻ PPO defender update # 790 | pol_loss -0.0012 | val_loss 68.060 | entropie 2.863 | KL 0.0010 | clip 0.000 | var.expl -0.018
+   ↻ PPO attacker update #2170 | pol_loss -0.0051 | val_loss 234.285 | entropie 0.961 | KL 0.0013 | clip 0.003 | var.expl 0.091
+── P3 ep 1275 | moy. 25 derniers épisodes | TTC  34.5s | succès défense 0.52 | R_atk    16.2 | R_def     6.1 | capt  5.1 | inval  2.5 | lat 41.6 ms | reconf 11.59 ms | res 0.175 | scan 0.36 expl 0.29 |  24.5 min
+   ↻ PPO defender update # 800 | pol_loss -0.0039 | val_loss 98.020 | entropie 2.833 | KL 0.0016 | clip 0.020 | var.expl 0.017
+   ↻ PPO attacker update #2180 | pol_loss -0.0070 | val_loss 295.077 | entropie 1.070 | KL 0.0032 | clip 0.011 | var.expl -0.010
+   ↻ PPO attacker update #2190 | pol_loss -0.0050 | val_loss 222.019 | entropie 1.161 | KL 0.0047 | clip 0.013 | var.expl 0.093
+   ↻ PPO defender update # 810 | pol_loss -0.0114 | val_loss 81.597 | entropie 2.814 | KL 0.0055 | clip 0.128 | var.expl 0.090
+── P3 ep 1300 | moy. 25 derniers épisodes | TTC  37.9s | succès défense 0.56 | R_atk    14.0 | R_def     8.4 | capt  5.3 | inval  2.8 | lat 41.6 ms | reconf 11.49 ms | res 0.195 | scan 0.34 expl 0.30 |  24.8 min
+   ↻ PPO defender update # 820 | pol_loss -0.0078 | val_loss 59.671 | entropie 2.791 | KL 0.0041 | clip 0.107 | var.expl 0.034
+   ↻ PPO attacker update #2200 | pol_loss -0.0096 | val_loss 276.681 | entropie 1.215 | KL 0.0062 | clip 0.021 | var.expl 0.093
+   ↻ PPO attacker update #2210 | pol_loss -0.0005 | val_loss 318.322 | entropie 1.211 | KL 0.0033 | clip 0.010 | var.expl 0.014
+── P3 ep 1325 | moy. 25 derniers épisodes | TTC  35.4s | succès défense 0.44 | R_atk    21.2 | R_def     4.7 | capt  5.1 | inval  2.3 | lat 41.7 ms | reconf 11.55 ms | res 0.186 | scan 0.36 expl 0.29 |  25.0 min
+   ↻ PPO defender update # 830 | pol_loss -0.0030 | val_loss 102.304 | entropie 2.787 | KL 0.0013 | clip 0.011 | var.expl 0.106
+   ↻ PPO defender update # 840 | pol_loss -0.0050 | val_loss 92.154 | entropie 2.793 | KL 0.0015 | clip 0.002 | var.expl 0.074
+   ↻ PPO attacker update #2220 | pol_loss -0.0091 | val_loss 243.977 | entropie 1.151 | KL 0.0056 | clip 0.015 | var.expl -0.003
+── P3 ep 1350 | moy. 25 derniers épisodes | TTC  38.9s | succès défense 0.44 | R_atk    20.0 | R_def     6.4 | capt  4.2 | inval  3.3 | lat 41.6 ms | reconf 11.34 ms | res 0.206 | scan 0.36 expl 0.31 |  25.3 min
+   ↻ PPO defender update # 850 | pol_loss -0.0093 | val_loss 64.106 | entropie 2.740 | KL 0.0031 | clip 0.048 | var.expl 0.085
+   ↻ PPO attacker update #2230 | pol_loss -0.0083 | val_loss 187.897 | entropie 1.151 | KL 0.0065 | clip 0.025 | var.expl 0.022
+   ↻ PPO defender update # 860 | pol_loss -0.0030 | val_loss 58.941 | entropie 2.703 | KL 0.0019 | clip 0.011 | var.expl -0.039
+   ↻ PPO attacker update #2240 | pol_loss -0.0108 | val_loss 213.129 | entropie 1.132 | KL 0.0134 | clip 0.069 | var.expl -0.073
+── P3 ep 1375 | moy. 25 derniers épisodes | TTC  41.1s | succès défense 0.68 | R_atk     7.1 | R_def    12.9 | capt  5.7 | inval  3.1 | lat 41.6 ms | reconf 10.95 ms | res 0.213 | scan 0.39 expl 0.28 |  25.6 min
+   ↻ PPO defender update # 870 | pol_loss -0.0039 | val_loss 54.939 | entropie 2.716 | KL 0.0015 | clip 0.015 | var.expl 0.036
+   ↻ PPO attacker update #2250 | pol_loss -0.0086 | val_loss 236.066 | entropie 1.238 | KL 0.0066 | clip 0.023 | var.expl 0.051
+   ↻ PPO defender update # 880 | pol_loss -0.0108 | val_loss 47.541 | entropie 2.706 | KL 0.0053 | clip 0.117 | var.expl 0.069
+   ↻ PPO attacker update #2260 | pol_loss -0.0014 | val_loss 103.840 | entropie 1.091 | KL 0.0027 | clip 0.006 | var.expl 0.202
+   ↻ PPO defender update # 890 | pol_loss -0.0093 | val_loss 45.745 | entropie 2.667 | KL 0.0026 | clip 0.057 | var.expl 0.144
+── P3 ep 1400 | moy. 25 derniers épisodes | TTC  40.0s | succès défense 0.72 | R_atk     8.4 | R_def    12.7 | capt  5.8 | inval  3.2 | lat 41.7 ms | reconf 10.99 ms | res 0.211 | scan 0.35 expl 0.28 |  25.9 min
+   ↻ PPO attacker update #2270 | pol_loss -0.0073 | val_loss 162.198 | entropie 1.002 | KL 0.0033 | clip 0.001 | var.expl 0.015
+   ↻ PPO defender update # 900 | pol_loss -0.0078 | val_loss 77.864 | entropie 2.695 | KL 0.0034 | clip 0.090 | var.expl 0.022
+   ↻ PPO attacker update #2280 | pol_loss -0.0058 | val_loss 135.198 | entropie 1.063 | KL 0.0041 | clip 0.017 | var.expl 0.109
+   ↻ PPO defender update # 910 | pol_loss -0.0131 | val_loss 67.411 | entropie 2.662 | KL 0.0064 | clip 0.220 | var.expl 0.108
+── P3 ep 1425 | moy. 25 derniers épisodes | TTC  38.8s | succès défense 0.56 | R_atk    14.6 | R_def     8.5 | capt  6.0 | inval  2.6 | lat 41.6 ms | reconf 11.19 ms | res 0.205 | scan 0.34 expl 0.29 |  26.2 min
+   ↻ PPO defender update # 920 | pol_loss -0.0051 | val_loss 40.625 | entropie 2.637 | KL 0.0043 | clip 0.111 | var.expl 0.184
+   ↻ PPO attacker update #2290 | pol_loss -0.0085 | val_loss 187.308 | entropie 1.097 | KL 0.0064 | clip 0.028 | var.expl -0.014
+   ↻ PPO attacker update #2300 | pol_loss -0.0016 | val_loss 65.945 | entropie 1.130 | KL 0.0022 | clip 0.002 | var.expl 0.109
+   ↻ PPO defender update # 930 | pol_loss -0.0122 | val_loss 65.371 | entropie 2.629 | KL 0.0083 | clip 0.266 | var.expl 0.104
+── P3 ep 1450 | moy. 25 derniers épisodes | TTC  40.2s | succès défense 0.72 | R_atk     5.2 | R_def    13.1 | capt  7.4 | inval  2.2 | lat 41.7 ms | reconf 10.85 ms | res 0.206 | scan 0.36 expl 0.25 |  26.4 min
+   ↻ PPO attacker update #2310 | pol_loss -0.0080 | val_loss 174.777 | entropie 0.972 | KL 0.0045 | clip 0.018 | var.expl 0.061
+   ↻ PPO defender update # 940 | pol_loss -0.0035 | val_loss 99.135 | entropie 2.603 | KL 0.0036 | clip 0.087 | var.expl 0.010
+   ↻ PPO attacker update #2320 | pol_loss -0.0082 | val_loss 170.865 | entropie 1.115 | KL 0.0106 | clip 0.040 | var.expl -0.045
+── P3 ep 1475 | moy. 25 derniers épisodes | TTC  41.2s | succès défense 0.68 | R_atk     6.0 | R_def    12.5 | capt  7.2 | inval  2.6 | lat 41.5 ms | reconf 10.66 ms | res 0.226 | scan 0.34 expl 0.28 |  26.7 min
+   ↻ PPO defender update # 950 | pol_loss -0.0041 | val_loss 56.447 | entropie 2.559 | KL 0.0025 | clip 0.021 | var.expl 0.151
+   ↻ PPO attacker update #2330 | pol_loss -0.0074 | val_loss 169.190 | entropie 1.067 | KL 0.0112 | clip 0.046 | var.expl 0.059
+   ↻ PPO defender update # 960 | pol_loss -0.0130 | val_loss 76.462 | entropie 2.481 | KL 0.0062 | clip 0.191 | var.expl 0.099
+   ↻ PPO attacker update #2340 | pol_loss -0.0019 | val_loss 337.399 | entropie 1.072 | KL 0.0032 | clip 0.011 | var.expl 0.032
+── P3 ep 1500 | moy. 25 derniers épisodes | TTC  38.2s | succès défense 0.52 | R_atk    17.0 | R_def     7.9 | capt  5.8 | inval  2.5 | lat 41.5 ms | reconf 10.77 ms | res 0.215 | scan 0.36 expl 0.28 |  27.0 min
+   ↻ PPO defender update # 970 | pol_loss -0.0064 | val_loss 88.770 | entropie 2.514 | KL 0.0045 | clip 0.122 | var.expl 0.068
+   ↻ PPO attacker update #2350 | pol_loss -0.0077 | val_loss 197.995 | entropie 1.159 | KL 0.0063 | clip 0.017 | var.expl 0.107
+   ↻ PPO defender update # 980 | pol_loss -0.0027 | val_loss 43.569 | entropie 2.477 | KL 0.0017 | clip 0.018 | var.expl 0.159
+── P3 ep 1525 | moy. 25 derniers épisodes | TTC  36.4s | succès défense 0.60 | R_atk    14.2 | R_def     8.7 | capt  5.1 | inval  2.6 | lat 41.6 ms | reconf 10.77 ms | res 0.211 | scan 0.36 expl 0.29 |  27.3 min
+   ↻ PPO attacker update #2360 | pol_loss -0.0069 | val_loss 265.624 | entropie 1.038 | KL 0.0054 | clip 0.019 | var.expl 0.038
+   ↻ PPO defender update # 990 | pol_loss -0.0056 | val_loss 86.199 | entropie 2.438 | KL 0.0026 | clip 0.025 | var.expl -0.020
+   ↻ PPO attacker update #2370 | pol_loss -0.0130 | val_loss 289.371 | entropie 1.098 | KL 0.0095 | clip 0.048 | var.expl 0.032
+── P3 ep 1550 | moy. 25 derniers épisodes | TTC  39.9s | succès défense 0.64 | R_atk    12.5 | R_def    10.5 | capt  6.7 | inval  2.7 | lat 41.6 ms | reconf 10.64 ms | res 0.212 | scan 0.33 expl 0.29 |  27.5 min
+   ↻ PPO defender update #1000 | pol_loss -0.0043 | val_loss 61.002 | entropie 2.430 | KL 0.0022 | clip 0.009 | var.expl 0.051
+   ↻ PPO attacker update #2380 | pol_loss -0.0028 | val_loss 116.244 | entropie 1.128 | KL 0.0027 | clip 0.004 | var.expl 0.154
+   ↻ PPO attacker update #2390 | pol_loss -0.0094 | val_loss 139.278 | entropie 1.099 | KL 0.0057 | clip 0.023 | var.expl -0.086
+   ↻ PPO defender update #1010 | pol_loss -0.0052 | val_loss 31.571 | entropie 2.436 | KL 0.0026 | clip 0.106 | var.expl 0.168
+   ↻ PPO attacker update #2400 | pol_loss -0.0146 | val_loss 208.133 | entropie 1.339 | KL 0.0192 | clip 0.087 | var.expl -0.007
+── P3 ep 1575 | moy. 25 derniers épisodes | TTC  45.0s | succès défense 0.76 | R_atk     5.7 | R_def    15.4 | capt  7.4 | inval  3.1 | lat 41.6 ms | reconf 10.51 ms | res 0.235 | scan 0.33 expl 0.30 |  27.8 min
+   ↻ PPO defender update #1020 | pol_loss -0.0048 | val_loss 101.056 | entropie 2.479 | KL 0.0041 | clip 0.153 | var.expl -0.002
+   ↻ PPO attacker update #2410 | pol_loss -0.0077 | val_loss 202.874 | entropie 1.200 | KL 0.0089 | clip 0.047 | var.expl 0.088
+── P3 ep 1600 | moy. 25 derniers épisodes | TTC  34.7s | succès défense 0.56 | R_atk    15.2 | R_def     6.8 | capt  5.2 | inval  2.1 | lat 41.5 ms | reconf 10.43 ms | res 0.193 | scan 0.33 expl 0.31 |  28.1 min
+   ↻ PPO defender update #1030 | pol_loss -0.0050 | val_loss 123.782 | entropie 2.455 | KL 0.0011 | clip 0.012 | var.expl 0.028
+   ↻ PPO attacker update #2420 | pol_loss -0.0040 | val_loss 136.457 | entropie 1.183 | KL 0.0035 | clip 0.014 | var.expl 0.166
+   ↻ PPO attacker update #2430 | pol_loss -0.0097 | val_loss 203.797 | entropie 1.204 | KL 0.0083 | clip 0.042 | var.expl -0.024
+   ↻ PPO defender update #1040 | pol_loss -0.0032 | val_loss 39.307 | entropie 2.474 | KL 0.0012 | clip 0.002 | var.expl 0.208
+── P3 ep 1625 | moy. 25 derniers épisodes | TTC  41.8s | succès défense 0.64 | R_atk    13.0 | R_def    12.0 | capt  5.1 | inval  3.1 | lat 41.6 ms | reconf 10.41 ms | res 0.231 | scan 0.36 expl 0.33 |  28.4 min
+   ↻ PPO defender update #1050 | pol_loss -0.0127 | val_loss 57.454 | entropie 2.457 | KL 0.0046 | clip 0.155 | var.expl 0.075
+   ↻ PPO attacker update #2440 | pol_loss -0.0152 | val_loss 191.911 | entropie 1.095 | KL 0.0148 | clip 0.061 | var.expl 0.036
+   ↻ PPO defender update #1060 | pol_loss -0.0059 | val_loss 52.454 | entropie 2.477 | KL 0.0042 | clip 0.146 | var.expl 0.010
+   ↻ PPO attacker update #2450 | pol_loss -0.0059 | val_loss 302.188 | entropie 1.125 | KL 0.0096 | clip 0.087 | var.expl 0.037
+── P3 ep 1650 | moy. 25 derniers épisodes | TTC  42.6s | succès défense 0.68 | R_atk     8.0 | R_def    13.3 | capt  5.2 | inval  3.1 | lat 41.7 ms | reconf 10.52 ms | res 0.236 | scan 0.38 expl 0.30 |  28.7 min
+   ↻ PPO defender update #1070 | pol_loss -0.0069 | val_loss 66.708 | entropie 2.475 | KL 0.0033 | clip 0.188 | var.expl 0.072
+   ↻ PPO attacker update #2460 | pol_loss -0.0077 | val_loss 304.711 | entropie 1.032 | KL 0.0037 | clip 0.006 | var.expl 0.020
+   ↻ PPO defender update #1080 | pol_loss -0.0001 | val_loss 108.584 | entropie 2.488 | KL 0.0051 | clip 0.159 | var.expl 0.095
+── P3 ep 1675 | moy. 25 derniers épisodes | TTC  34.6s | succès défense 0.40 | R_atk    24.5 | R_def     3.6 | capt  4.5 | inval  2.2 | lat 41.5 ms | reconf 10.54 ms | res 0.221 | scan 0.35 expl 0.31 |  28.9 min
+   ↻ PPO attacker update #2470 | pol_loss -0.0017 | val_loss 413.295 | entropie 1.006 | KL 0.0021 | clip 0.001 | var.expl 0.045
+   ↻ PPO defender update #1090 | pol_loss -0.0036 | val_loss 62.613 | entropie 2.496 | KL 0.0007 | clip 0.000 | var.expl 0.013
+   ↻ PPO defender update #1100 | pol_loss -0.0042 | val_loss 17.849 | entropie 2.470 | KL 0.0022 | clip 0.024 | var.expl 0.493
+   ↻ PPO attacker update #2480 | pol_loss -0.0017 | val_loss 84.988 | entropie 1.032 | KL 0.0007 | clip 0.000 | var.expl 0.110
+── P3 ep 1700 | moy. 25 derniers épisodes | TTC  40.4s | succès défense 0.68 | R_atk    10.6 | R_def    11.9 | capt  5.7 | inval  2.8 | lat 41.6 ms | reconf 10.58 ms | res 0.221 | scan 0.34 expl 0.31 |  29.2 min
+   ↻ PPO defender update #1110 | pol_loss -0.0055 | val_loss 101.256 | entropie 2.451 | KL 0.0023 | clip 0.014 | var.expl 0.053
+   ↻ PPO attacker update #2490 | pol_loss -0.0074 | val_loss 249.570 | entropie 1.021 | KL 0.0033 | clip 0.005 | var.expl 0.061
+── P3 ep 1725 | moy. 25 derniers épisodes | TTC  28.2s | succès défense 0.36 | R_atk    28.1 | R_def    -0.3 | capt  3.2 | inval  2.0 | lat 41.5 ms | reconf 9.89 ms | res 0.193 | scan 0.34 expl 0.34 |  29.5 min
+   ↻ PPO attacker update #2500 | pol_loss -0.0045 | val_loss 371.280 | entropie 0.873 | KL 0.0022 | clip 0.005 | var.expl 0.078
+   ↻ PPO defender update #1120 | pol_loss -0.0015 | val_loss 140.074 | entropie 2.369 | KL 0.0014 | clip 0.000 | var.expl 0.004
+   ↻ PPO attacker update #2510 | pol_loss -0.0078 | val_loss 155.999 | entropie 0.983 | KL 0.0042 | clip 0.008 | var.expl 0.016
+   ↻ PPO defender update #1130 | pol_loss -0.0111 | val_loss 65.076 | entropie 2.358 | KL 0.0067 | clip 0.233 | var.expl 0.076
+── P3 ep 1750 | moy. 25 derniers épisodes | TTC  38.4s | succès défense 0.52 | R_atk    17.7 | R_def     7.2 | capt  6.7 | inval  2.4 | lat 41.6 ms | reconf 10.45 ms | res 0.217 | scan 0.31 expl 0.28 |  29.9 min
+   ↻ PPO attacker update #2520 | pol_loss -0.0002 | val_loss 400.328 | entropie 0.859 | KL 0.0015 | clip 0.003 | var.expl 0.063
+   ↻ PPO defender update #1140 | pol_loss -0.0001 | val_loss 138.360 | entropie 2.335 | KL 0.0025 | clip 0.034 | var.expl 0.053
+   ↻ PPO attacker update #2530 | pol_loss -0.0050 | val_loss 274.470 | entropie 0.875 | KL 0.0034 | clip 0.009 | var.expl 0.053
+── P3 ep 1775 | moy. 25 derniers épisodes | TTC  36.6s | succès défense 0.40 | R_atk    21.7 | R_def     4.1 | capt  5.7 | inval  2.5 | lat 41.6 ms | reconf 10.18 ms | res 0.228 | scan 0.33 expl 0.29 |  30.2 min
+   ↻ PPO defender update #1150 | pol_loss -0.0083 | val_loss 67.837 | entropie 2.276 | KL 0.0049 | clip 0.112 | var.expl 0.150
+   ↻ PPO attacker update #2540 | pol_loss -0.0086 | val_loss 258.820 | entropie 0.883 | KL 0.0087 | clip 0.037 | var.expl 0.001
+   ↻ PPO defender update #1160 | pol_loss -0.0088 | val_loss 89.699 | entropie 2.275 | KL 0.0037 | clip 0.176 | var.expl 0.031
+── P3 ep 1800 | moy. 25 derniers épisodes | TTC  35.1s | succès défense 0.40 | R_atk    24.3 | R_def     3.5 | capt  4.4 | inval  2.6 | lat 41.6 ms | reconf 10.13 ms | res 0.220 | scan 0.34 expl 0.31 |  30.5 min
+   ↻ PPO attacker update #2550 | pol_loss -0.0048 | val_loss 308.129 | entropie 0.921 | KL 0.0053 | clip 0.031 | var.expl 0.066
+   ↻ PPO defender update #1170 | pol_loss -0.0070 | val_loss 70.354 | entropie 2.216 | KL 0.0034 | clip 0.084 | var.expl 0.103
+   ↻ PPO attacker update #2560 | pol_loss -0.0029 | val_loss 338.689 | entropie 0.873 | KL 0.0014 | clip 0.001 | var.expl 0.039
+── P3 ep 1825 | moy. 25 derniers épisodes | TTC  33.6s | succès défense 0.28 | R_atk    30.8 | R_def     0.5 | capt  3.9 | inval  2.6 | lat 41.6 ms | reconf 10.18 ms | res 0.219 | scan 0.36 expl 0.29 |  30.8 min
+   ↻ PPO defender update #1180 | pol_loss -0.0071 | val_loss 77.148 | entropie 2.250 | KL 0.0033 | clip 0.087 | var.expl 0.129
+   ↻ PPO attacker update #2570 | pol_loss -0.0070 | val_loss 266.257 | entropie 0.862 | KL 0.0077 | clip 0.032 | var.expl 0.212
+   ↻ PPO defender update #1190 | pol_loss -0.0032 | val_loss 88.825 | entropie 2.209 | KL 0.0017 | clip 0.046 | var.expl -0.045
+── P3 ep 1850 | moy. 25 derniers épisodes | TTC  32.0s | succès défense 0.40 | R_atk    24.4 | R_def     2.5 | capt  3.9 | inval  2.1 | lat 41.5 ms | reconf 10.10 ms | res 0.208 | scan 0.37 expl 0.32 |  31.1 min
+   ↻ PPO attacker update #2580 | pol_loss -0.0053 | val_loss 209.917 | entropie 0.858 | KL 0.0039 | clip 0.012 | var.expl 0.036
+   ↻ PPO defender update #1200 | pol_loss -0.0066 | val_loss 68.211 | entropie 2.281 | KL 0.0042 | clip 0.046 | var.expl 0.064
+   ↻ PPO defender update #1210 | pol_loss -0.0044 | val_loss 87.658 | entropie 2.327 | KL 0.0035 | clip 0.143 | var.expl 0.112
+   ↻ PPO attacker update #2590 | pol_loss -0.0075 | val_loss 250.329 | entropie 0.775 | KL 0.0108 | clip 0.064 | var.expl 0.062
+── P3 ep 1875 | moy. 25 derniers épisodes | TTC  38.1s | succès défense 0.48 | R_atk    20.1 | R_def     7.3 | capt  4.5 | inval  2.8 | lat 41.6 ms | reconf 10.21 ms | res 0.225 | scan 0.38 expl 0.28 |  31.5 min
+   ↻ PPO attacker update #2600 | pol_loss -0.0031 | val_loss 205.381 | entropie 0.838 | KL 0.0022 | clip 0.003 | var.expl 0.058
+   ↻ PPO defender update #1220 | pol_loss -0.0075 | val_loss 83.207 | entropie 2.267 | KL 0.0055 | clip 0.176 | var.expl 0.017
+── P3 ep 1900 | moy. 25 derniers épisodes | TTC  33.6s | succès défense 0.40 | R_atk    24.0 | R_def     3.6 | capt  3.6 | inval  2.3 | lat 41.6 ms | reconf 10.45 ms | res 0.211 | scan 0.40 expl 0.30 |  31.7 min
+   ↻ PPO attacker update #2610 | pol_loss -0.0036 | val_loss 305.608 | entropie 0.712 | KL 0.0029 | clip 0.007 | var.expl -0.016
+   ↻ PPO defender update #1230 | pol_loss -0.0059 | val_loss 107.272 | entropie 2.259 | KL 0.0027 | clip 0.041 | var.expl 0.033
+   ↻ PPO attacker update #2620 | pol_loss -0.0033 | val_loss 221.773 | entropie 0.789 | KL 0.0033 | clip 0.005 | var.expl 0.216
+   ↻ PPO defender update #1240 | pol_loss -0.0094 | val_loss 72.590 | entropie 2.296 | KL 0.0056 | clip 0.137 | var.expl 0.107
+── P3 ep 1925 | moy. 25 derniers épisodes | TTC  33.1s | succès défense 0.40 | R_atk    21.5 | R_def     3.7 | capt  3.5 | inval  2.5 | lat 41.6 ms | reconf 10.11 ms | res 0.208 | scan 0.42 expl 0.30 |  32.0 min
+   ↻ PPO attacker update #2630 | pol_loss -0.0014 | val_loss 220.282 | entropie 0.626 | KL 0.0011 | clip 0.001 | var.expl 0.076
+   ↻ PPO defender update #1250 | pol_loss -0.0140 | val_loss 77.445 | entropie 2.289 | KL 0.0047 | clip 0.316 | var.expl 0.114
+   ↻ PPO attacker update #2640 | pol_loss -0.0040 | val_loss 292.258 | entropie 0.635 | KL 0.0025 | clip 0.009 | var.expl 0.004
+── P3 ep 1950 | moy. 25 derniers épisodes | TTC  37.7s | succès défense 0.44 | R_atk    20.7 | R_def     6.5 | capt  3.8 | inval  3.0 | lat 41.6 ms | reconf 10.46 ms | res 0.225 | scan 0.39 expl 0.30 |  32.3 min
+   ↻ PPO defender update #1260 | pol_loss 0.0021 | val_loss 58.253 | entropie 2.292 | KL 0.0031 | clip 0.131 | var.expl 0.071
+   ↻ PPO attacker update #2650 | pol_loss -0.0009 | val_loss 175.118 | entropie 0.655 | KL 0.0010 | clip 0.001 | var.expl 0.096
+   ↻ PPO defender update #1270 | pol_loss -0.0109 | val_loss 76.523 | entropie 2.302 | KL 0.0075 | clip 0.196 | var.expl 0.036
+   ↻ PPO attacker update #2660 | pol_loss -0.0041 | val_loss 195.729 | entropie 0.656 | KL 0.0035 | clip 0.023 | var.expl 0.129
+── P3 ep 1975 | moy. 25 derniers épisodes | TTC  40.1s | succès défense 0.64 | R_atk     8.7 | R_def    12.1 | capt  4.7 | inval  3.2 | lat 41.6 ms | reconf 10.60 ms | res 0.234 | scan 0.41 expl 0.27 |  32.7 min
+   ↻ PPO defender update #1280 | pol_loss -0.0005 | val_loss 40.477 | entropie 2.282 | KL 0.0016 | clip 0.049 | var.expl 0.184
+   ↻ PPO attacker update #2670 | pol_loss -0.0025 | val_loss 232.704 | entropie 0.670 | KL 0.0035 | clip 0.032 | var.expl 0.093
+   ↻ PPO defender update #1290 | pol_loss -0.0111 | val_loss 55.913 | entropie 2.296 | KL 0.0086 | clip 0.248 | var.expl 0.084
+   ↻ PPO attacker update #2680 | pol_loss -0.0013 | val_loss 254.527 | entropie 0.676 | KL 0.0029 | clip 0.011 | var.expl -0.107
+── P3 ep 2000 | moy. 25 derniers épisodes | TTC  41.9s | succès défense 0.60 | R_atk     8.2 | R_def    12.7 | capt  5.2 | inval  3.2 | lat 41.6 ms | reconf 10.67 ms | res 0.239 | scan 0.43 expl 0.27 |  33.1 min
+   ↻ PPO defender update #1300 | pol_loss -0.0040 | val_loss 26.702 | entropie 2.308 | KL 0.0037 | clip 0.097 | var.expl 0.397
+   ↻ PPO attacker update #2690 | pol_loss -0.0029 | val_loss 159.820 | entropie 0.680 | KL 0.0028 | clip 0.016 | var.expl 0.090
+   ↻ PPO defender update #1310 | pol_loss -0.0018 | val_loss 22.910 | entropie 2.265 | KL 0.0004 | clip 0.000 | var.expl 0.241
+   ↻ PPO attacker update #2700 | pol_loss -0.0024 | val_loss 139.410 | entropie 0.757 | KL 0.0018 | clip 0.006 | var.expl 0.032
+── P3 ep 2025 | moy. 25 derniers épisodes | TTC  45.3s | succès défense 0.80 | R_atk    -1.2 | R_def    18.4 | capt  5.1 | inval  3.6 | lat 41.6 ms | reconf 10.56 ms | res 0.232 | scan 0.44 expl 0.29 |  33.4 min
+   ↻ PPO defender update #1320 | pol_loss -0.0103 | val_loss 62.008 | entropie 2.305 | KL 0.0070 | clip 0.193 | var.expl 0.132
+   ↻ PPO defender update #1330 | pol_loss -0.0068 | val_loss 94.408 | entropie 2.266 | KL 0.0038 | clip 0.080 | var.expl 0.104
+   ↻ PPO attacker update #2710 | pol_loss -0.0094 | val_loss 247.387 | entropie 0.734 | KL 0.0141 | clip 0.055 | var.expl 0.012
+── P3 ep 2050 | moy. 25 derniers épisodes | TTC  39.1s | succès défense 0.68 | R_atk     7.1 | R_def    12.6 | capt  4.2 | inval  3.0 | lat 41.6 ms | reconf 10.47 ms | res 0.230 | scan 0.39 expl 0.30 |  33.7 min
+   ↻ PPO attacker update #2720 | pol_loss -0.0018 | val_loss 107.811 | entropie 0.850 | KL 0.0044 | clip 0.027 | var.expl 0.123
+   ↻ PPO defender update #1340 | pol_loss -0.0038 | val_loss 44.527 | entropie 2.238 | KL 0.0017 | clip 0.007 | var.expl 0.190
+   ↻ PPO attacker update #2730 | pol_loss -0.0013 | val_loss 129.839 | entropie 0.823 | KL 0.0018 | clip 0.000 | var.expl 0.060
+   ↻ PPO defender update #1350 | pol_loss -0.0081 | val_loss 77.108 | entropie 2.250 | KL 0.0048 | clip 0.139 | var.expl 0.069
+── P3 ep 2075 | moy. 25 derniers épisodes | TTC  35.9s | succès défense 0.52 | R_atk    16.3 | R_def     7.7 | capt  3.4 | inval  2.8 | lat 41.6 ms | reconf 10.47 ms | res 0.219 | scan 0.40 expl 0.28 |  34.0 min
+   ↻ PPO attacker update #2740 | pol_loss -0.0040 | val_loss 284.337 | entropie 1.018 | KL 0.0021 | clip 0.004 | var.expl -0.034
+   ↻ PPO defender update #1360 | pol_loss -0.0112 | val_loss 68.691 | entropie 2.244 | KL 0.0084 | clip 0.272 | var.expl 0.034
+   ↻ PPO attacker update #2750 | pol_loss -0.0063 | val_loss 266.421 | entropie 0.828 | KL 0.0076 | clip 0.026 | var.expl -0.010
+   ↻ PPO defender update #1370 | pol_loss -0.0049 | val_loss 75.255 | entropie 2.319 | KL 0.0035 | clip 0.206 | var.expl 0.074
+── P3 ep 2100 | moy. 25 derniers épisodes | TTC  42.6s | succès défense 0.68 | R_atk     5.4 | R_def    14.2 | capt  5.5 | inval  3.2 | lat 41.7 ms | reconf 10.55 ms | res 0.235 | scan 0.41 expl 0.28 |  34.3 min
+   ↻ PPO attacker update #2760 | pol_loss 0.0009 | val_loss 153.185 | entropie 0.940 | KL 0.0028 | clip 0.023 | var.expl 0.024
+   ↻ PPO defender update #1380 | pol_loss -0.0074 | val_loss 52.363 | entropie 2.300 | KL 0.0061 | clip 0.180 | var.expl 0.219
+   ↻ PPO attacker update #2770 | pol_loss -0.0082 | val_loss 159.668 | entropie 1.029 | KL 0.0101 | clip 0.038 | var.expl -0.053
+── P3 ep 2125 | moy. 25 derniers épisodes | TTC  42.1s | succès défense 0.60 | R_atk    10.6 | R_def    12.1 | capt  5.2 | inval  3.0 | lat 41.7 ms | reconf 10.82 ms | res 0.236 | scan 0.42 expl 0.28 |  34.6 min
+   ↻ PPO defender update #1390 | pol_loss 0.0003 | val_loss 97.549 | entropie 2.320 | KL 0.0014 | clip 0.007 | var.expl 0.039
+   ↻ PPO attacker update #2780 | pol_loss -0.0104 | val_loss 209.420 | entropie 1.013 | KL 0.0111 | clip 0.119 | var.expl 0.039
+   ↻ PPO defender update #1400 | pol_loss -0.0079 | val_loss 69.088 | entropie 2.334 | KL 0.0040 | clip 0.070 | var.expl -0.024
+── P3 ep 2150 | moy. 25 derniers épisodes | TTC  39.8s | succès défense 0.64 | R_atk     8.5 | R_def    12.6 | capt  4.2 | inval  3.2 | lat 41.6 ms | reconf 10.94 ms | res 0.228 | scan 0.46 expl 0.26 |  34.9 min
+   ↻ PPO attacker update #2790 | pol_loss -0.0013 | val_loss 283.516 | entropie 1.043 | KL 0.0091 | clip 0.053 | var.expl 0.032
+   ↻ PPO defender update #1410 | pol_loss -0.0041 | val_loss 85.501 | entropie 2.383 | KL 0.0020 | clip 0.028 | var.expl 0.112
+   ↻ PPO attacker update #2800 | pol_loss -0.0091 | val_loss 231.401 | entropie 1.105 | KL 0.0077 | clip 0.027 | var.expl -0.014
+   ↻ PPO defender update #1420 | pol_loss -0.0044 | val_loss 45.491 | entropie 2.388 | KL 0.0023 | clip 0.024 | var.expl 0.147
+── P3 ep 2175 | moy. 25 derniers épisodes | TTC  41.1s | succès défense 0.56 | R_atk    16.1 | R_def     9.8 | capt  5.6 | inval  2.6 | lat 41.7 ms | reconf 10.92 ms | res 0.231 | scan 0.35 expl 0.30 |  35.2 min
+   ↻ PPO attacker update #2810 | pol_loss -0.0047 | val_loss 188.813 | entropie 0.816 | KL 0.0066 | clip 0.028 | var.expl -0.072
+   ↻ PPO defender update #1430 | pol_loss -0.0121 | val_loss 55.069 | entropie 2.365 | KL 0.0079 | clip 0.226 | var.expl 0.150
+   ↻ PPO defender update #1440 | pol_loss -0.0099 | val_loss 58.892 | entropie 2.335 | KL 0.0059 | clip 0.120 | var.expl 0.103
+   ↻ PPO attacker update #2820 | pol_loss -0.0132 | val_loss 179.767 | entropie 1.081 | KL 0.0205 | clip 0.077 | var.expl 0.020
+── P3 ep 2200 | moy. 25 derniers épisodes | TTC  42.3s | succès défense 0.72 | R_atk     6.6 | R_def    14.2 | capt  4.8 | inval  3.6 | lat 41.7 ms | reconf 10.47 ms | res 0.250 | scan 0.38 expl 0.32 |  35.5 min
+   ↻ PPO defender update #1450 | pol_loss -0.0054 | val_loss 78.771 | entropie 2.398 | KL 0.0027 | clip 0.055 | var.expl -0.020
+   ↻ PPO attacker update #2830 | pol_loss -0.0060 | val_loss 108.796 | entropie 0.989 | KL 0.0060 | clip 0.025 | var.expl 0.058
+   ↻ PPO defender update #1460 | pol_loss -0.0091 | val_loss 50.899 | entropie 2.371 | KL 0.0064 | clip 0.165 | var.expl 0.201
+   ↻ PPO attacker update #2840 | pol_loss -0.0145 | val_loss 210.543 | entropie 1.043 | KL 0.0173 | clip 0.116 | var.expl 0.019
+── P3 ep 2225 | moy. 25 derniers épisodes | TTC  41.4s | succès défense 0.72 | R_atk     7.6 | R_def    13.9 | capt  5.4 | inval  3.3 | lat 41.6 ms | reconf 10.45 ms | res 0.235 | scan 0.38 expl 0.29 |  35.8 min
+   ↻ PPO defender update #1470 | pol_loss -0.0015 | val_loss 31.575 | entropie 2.398 | KL 0.0009 | clip 0.001 | var.expl 0.206
+   ↻ PPO attacker update #2850 | pol_loss -0.0022 | val_loss 193.745 | entropie 0.944 | KL 0.0024 | clip 0.012 | var.expl 0.004
+   ↻ PPO defender update #1480 | pol_loss -0.0000 | val_loss 91.987 | entropie 2.326 | KL 0.0007 | clip 0.008 | var.expl 0.121
+   ↻ PPO attacker update #2860 | pol_loss -0.0052 | val_loss 320.781 | entropie 0.905 | KL 0.0040 | clip 0.009 | var.expl 0.005
+── P3 ep 2250 | moy. 25 derniers épisodes | TTC  42.1s | succès défense 0.60 | R_atk    10.8 | R_def    11.5 | capt  4.7 | inval  3.6 | lat 41.6 ms | reconf 10.79 ms | res 0.235 | scan 0.38 expl 0.31 |  36.2 min
+   ↻ PPO attacker update #2870 | pol_loss -0.0106 | val_loss 211.395 | entropie 0.835 | KL 0.0146 | clip 0.050 | var.expl 0.029
+   ↻ PPO defender update #1490 | pol_loss -0.0068 | val_loss 83.486 | entropie 2.336 | KL 0.0032 | clip 0.028 | var.expl 0.068
+   ↻ PPO attacker update #2880 | pol_loss -0.0186 | val_loss 246.872 | entropie 1.135 | KL 0.0232 | clip 0.148 | var.expl 0.017
+   ↻ PPO defender update #1500 | pol_loss -0.0036 | val_loss 30.591 | entropie 2.350 | KL 0.0031 | clip 0.039 | var.expl 0.352
+── P3 ep 2275 | moy. 25 derniers épisodes | TTC  42.8s | succès défense 0.68 | R_atk     6.1 | R_def    13.6 | capt  4.7 | inval  3.7 | lat 41.6 ms | reconf 10.83 ms | res 0.227 | scan 0.38 expl 0.32 |  36.5 min
+   ↻ PPO attacker update #2890 | pol_loss -0.0069 | val_loss 130.695 | entropie 0.887 | KL 0.0061 | clip 0.025 | var.expl -0.061
+   ↻ PPO defender update #1510 | pol_loss -0.0053 | val_loss 13.340 | entropie 2.343 | KL 0.0020 | clip 0.012 | var.expl 0.633
+── P3 ep 2300 | moy. 25 derniers épisodes | TTC  38.0s | succès défense 0.48 | R_atk    18.8 | R_def     6.2 | capt  5.6 | inval  2.7 | lat 41.6 ms | reconf 10.96 ms | res 0.226 | scan 0.31 expl 0.33 |  36.7 min
+   ↻ PPO defender update #1520 | pol_loss -0.0025 | val_loss 183.328 | entropie 2.335 | KL 0.0013 | clip 0.001 | var.expl 0.062
+   ↻ PPO attacker update #2900 | pol_loss -0.0013 | val_loss 407.854 | entropie 0.783 | KL 0.0014 | clip 0.006 | var.expl 0.027
+   ↻ PPO attacker update #2910 | pol_loss -0.0061 | val_loss 150.754 | entropie 0.891 | KL 0.0028 | clip 0.007 | var.expl -0.029
+   ↻ PPO defender update #1530 | pol_loss -0.0088 | val_loss 28.988 | entropie 2.319 | KL 0.0041 | clip 0.100 | var.expl 0.333
+   ↻ PPO attacker update #2920 | pol_loss -0.0010 | val_loss 77.719 | entropie 0.924 | KL 0.0018 | clip 0.002 | var.expl 0.058
+── P3 ep 2325 | moy. 25 derniers épisodes | TTC  46.2s | succès défense 0.80 | R_atk    -0.4 | R_def    17.3 | capt  6.8 | inval  3.6 | lat 41.7 ms | reconf 10.79 ms | res 0.245 | scan 0.36 expl 0.28 |  37.1 min
+   ↻ PPO defender update #1540 | pol_loss -0.0078 | val_loss 62.464 | entropie 2.364 | KL 0.0050 | clip 0.102 | var.expl 0.167
+   ↻ PPO attacker update #2930 | pol_loss -0.0026 | val_loss 286.135 | entropie 0.886 | KL 0.0016 | clip 0.003 | var.expl 0.054
+   ↻ PPO defender update #1550 | pol_loss -0.0016 | val_loss 113.328 | entropie 2.378 | KL 0.0007 | clip 0.002 | var.expl 0.176
+── P3 ep 2350 | moy. 25 derniers épisodes | TTC  35.7s | succès défense 0.40 | R_atk    23.0 | R_def     3.5 | capt  6.2 | inval  2.5 | lat 41.6 ms | reconf 10.69 ms | res 0.205 | scan 0.31 expl 0.29 |  37.3 min
+   ↻ PPO attacker update #2940 | pol_loss -0.0009 | val_loss 362.706 | entropie 0.888 | KL 0.0005 | clip 0.000 | var.expl -0.013
+   ↻ PPO defender update #1560 | pol_loss -0.0016 | val_loss 39.422 | entropie 2.364 | KL 0.0004 | clip 0.000 | var.expl 0.115
+   ↻ PPO attacker update #2950 | pol_loss -0.0091 | val_loss 191.859 | entropie 0.954 | KL 0.0086 | clip 0.038 | var.expl 0.025
+   ↻ PPO attacker update #2960 | pol_loss -0.0031 | val_loss 113.116 | entropie 0.811 | KL 0.0025 | clip 0.006 | var.expl 0.041
+── P3 ep 2375 | moy. 25 derniers épisodes | TTC  43.5s | succès défense 0.76 | R_atk     3.8 | R_def    14.8 | capt  6.6 | inval  3.4 | lat 41.7 ms | reconf 10.96 ms | res 0.247 | scan 0.34 expl 0.29 |  37.6 min
+   ↻ PPO defender update #1570 | pol_loss -0.0086 | val_loss 72.136 | entropie 2.348 | KL 0.0041 | clip 0.059 | var.expl 0.115
+   ↻ PPO attacker update #2970 | pol_loss -0.0105 | val_loss 175.062 | entropie 1.043 | KL 0.0090 | clip 0.039 | var.expl 0.042
+   ↻ PPO defender update #1580 | pol_loss -0.0028 | val_loss 85.442 | entropie 2.333 | KL 0.0007 | clip 0.005 | var.expl -0.000
+── P3 ep 2400 | moy. 25 derniers épisodes | TTC  37.9s | succès défense 0.52 | R_atk    18.3 | R_def     7.5 | capt  5.2 | inval  2.9 | lat 41.6 ms | reconf 10.37 ms | res 0.228 | scan 0.35 expl 0.30 |  37.9 min
+   ↻ PPO attacker update #2980 | pol_loss -0.0044 | val_loss 242.980 | entropie 0.979 | KL 0.0024 | clip 0.004 | var.expl 0.032
+   ↻ PPO defender update #1590 | pol_loss -0.0029 | val_loss 71.151 | entropie 2.290 | KL 0.0019 | clip 0.022 | var.expl 0.007
+   ↻ PPO attacker update #2990 | pol_loss -0.0103 | val_loss 155.675 | entropie 0.924 | KL 0.0089 | clip 0.034 | var.expl 0.083
+   ↻ PPO defender update #1600 | pol_loss -0.0082 | val_loss 55.283 | entropie 2.259 | KL 0.0039 | clip 0.104 | var.expl 0.108
+── P3 ep 2425 | moy. 25 derniers épisodes | TTC  36.9s | succès défense 0.56 | R_atk    18.4 | R_def     7.3 | capt  5.2 | inval  2.5 | lat 41.6 ms | reconf 10.78 ms | res 0.216 | scan 0.32 expl 0.32 |  38.2 min
+   ↻ PPO attacker update #3000 | pol_loss -0.0105 | val_loss 241.657 | entropie 0.964 | KL 0.0120 | clip 0.084 | var.expl 0.068
+   ↻ PPO defender update #1610 | pol_loss -0.0038 | val_loss 85.702 | entropie 2.326 | KL 0.0031 | clip 0.085 | var.expl 0.005
+   ↻ PPO attacker update #3010 | pol_loss -0.0018 | val_loss 188.436 | entropie 0.913 | KL 0.0056 | clip 0.028 | var.expl 0.084
+   ↻ PPO defender update #1620 | pol_loss -0.0024 | val_loss 26.651 | entropie 2.327 | KL 0.0013 | clip 0.005 | var.expl 0.599
+── P3 ep 2450 | moy. 25 derniers épisodes | TTC  40.5s | succès défense 0.64 | R_atk     9.8 | R_def    11.1 | capt  6.4 | inval  2.6 | lat 41.7 ms | reconf 10.51 ms | res 0.229 | scan 0.34 expl 0.30 |  38.5 min
+   ↻ PPO attacker update #3020 | pol_loss -0.0051 | val_loss 231.385 | entropie 0.870 | KL 0.0020 | clip 0.000 | var.expl 0.037
+   ↻ PPO defender update #1630 | pol_loss -0.0071 | val_loss 80.065 | entropie 2.250 | KL 0.0034 | clip 0.071 | var.expl 0.008
+── P3 ep 2475 | moy. 25 derniers épisodes | TTC  32.7s | succès défense 0.52 | R_atk    19.7 | R_def     4.7 | capt  5.0 | inval  2.2 | lat 41.6 ms | reconf 10.52 ms | res 0.204 | scan 0.31 expl 0.31 |  38.7 min
+   ↻ PPO attacker update #3030 | pol_loss -0.0057 | val_loss 95.348 | entropie 0.963 | KL 0.0049 | clip 0.032 | var.expl 0.170
+   ↻ PPO defender update #1640 | pol_loss -0.0040 | val_loss 89.055 | entropie 2.284 | KL 0.0018 | clip 0.021 | var.expl 0.082
+   ↻ PPO attacker update #3040 | pol_loss -0.0120 | val_loss 184.938 | entropie 0.933 | KL 0.0082 | clip 0.025 | var.expl 0.037
+   ↻ PPO defender update #1650 | pol_loss -0.0027 | val_loss 53.183 | entropie 2.295 | KL 0.0017 | clip 0.027 | var.expl 0.050
+── P3 ep 2500 | moy. 25 derniers épisodes | TTC  37.8s | succès défense 0.60 | R_atk    14.3 | R_def     8.7 | capt  6.6 | inval  2.3 | lat 41.6 ms | reconf 10.31 ms | res 0.233 | scan 0.30 expl 0.32 |  39.0 min
+   ↻ PPO attacker update #3050 | pol_loss -0.0021 | val_loss 263.349 | entropie 1.016 | KL 0.0047 | clip 0.030 | var.expl 0.093
+   ↻ PPO defender update #1660 | pol_loss -0.0059 | val_loss 92.857 | entropie 2.290 | KL 0.0025 | clip 0.030 | var.expl 0.063
+   ↻ PPO attacker update #3060 | pol_loss -0.0055 | val_loss 339.447 | entropie 0.800 | KL 0.0018 | clip 0.004 | var.expl 0.013
+   ↻ PPO defender update #1670 | pol_loss -0.0070 | val_loss 59.933 | entropie 2.300 | KL 0.0038 | clip 0.081 | var.expl 0.131
+── P3 ep 2525 | moy. 25 derniers épisodes | TTC  37.9s | succès défense 0.52 | R_atk    17.9 | R_def     6.7 | capt  6.5 | inval  2.4 | lat 41.6 ms | reconf 10.40 ms | res 0.234 | scan 0.28 expl 0.31 |  39.3 min
+   ↻ PPO attacker update #3070 | pol_loss -0.0066 | val_loss 150.054 | entropie 1.147 | KL 0.0052 | clip 0.017 | var.expl 0.007
+   ↻ PPO defender update #1680 | pol_loss -0.0054 | val_loss 32.450 | entropie 2.370 | KL 0.0024 | clip 0.031 | var.expl 0.207
+── P3 ep 2550 | moy. 25 derniers épisodes | TTC  36.0s | succès défense 0.56 | R_atk    17.4 | R_def     6.9 | capt  5.4 | inval  2.5 | lat 41.6 ms | reconf 10.61 ms | res 0.218 | scan 0.30 expl 0.33 |  39.5 min
+   ↻ PPO attacker update #3080 | pol_loss -0.0025 | val_loss 302.587 | entropie 1.080 | KL 0.0023 | clip 0.004 | var.expl 0.094
+   ↻ PPO defender update #1690 | pol_loss -0.0091 | val_loss 115.168 | entropie 2.363 | KL 0.0044 | clip 0.103 | var.expl -0.048
+   ↻ PPO attacker update #3090 | pol_loss -0.0040 | val_loss 174.818 | entropie 1.172 | KL 0.0020 | clip 0.002 | var.expl 0.034
+   ↻ PPO defender update #1700 | pol_loss -0.0085 | val_loss 47.771 | entropie 2.341 | KL 0.0036 | clip 0.077 | var.expl 0.238
+   ↻ PPO attacker update #3100 | pol_loss -0.0079 | val_loss 84.585 | entropie 1.081 | KL 0.0053 | clip 0.016 | var.expl -0.042
+── P3 ep 2575 | moy. 25 derniers épisodes | TTC  42.0s | succès défense 0.72 | R_atk     7.0 | R_def    13.4 | capt  7.3 | inval  2.6 | lat 41.6 ms | reconf 10.47 ms | res 0.247 | scan 0.34 expl 0.26 |  39.8 min
+   ↻ PPO defender update #1710 | pol_loss -0.0123 | val_loss 40.966 | entropie 2.315 | KL 0.0051 | clip 0.205 | var.expl 0.188
+   ↻ PPO attacker update #3110 | pol_loss -0.0128 | val_loss 133.845 | entropie 1.007 | KL 0.0209 | clip 0.082 | var.expl 0.043
+   ↻ PPO defender update #1720 | pol_loss -0.0049 | val_loss 68.705 | entropie 2.304 | KL 0.0050 | clip 0.109 | var.expl 0.175
+── P3 ep 2600 | moy. 25 derniers épisodes | TTC  42.4s | succès défense 0.68 | R_atk     9.1 | R_def    12.6 | capt  6.9 | inval  3.0 | lat 41.6 ms | reconf 10.60 ms | res 0.232 | scan 0.32 expl 0.30 |  40.1 min
+   ↻ PPO attacker update #3120 | pol_loss 0.0018 | val_loss 332.140 | entropie 1.101 | KL 0.0038 | clip 0.014 | var.expl -0.017
+   ↻ PPO attacker update #3130 | pol_loss -0.0126 | val_loss 207.462 | entropie 1.053 | KL 0.0102 | clip 0.044 | var.expl -0.047
+   ↻ PPO defender update #1730 | pol_loss -0.0067 | val_loss 72.580 | entropie 2.273 | KL 0.0045 | clip 0.075 | var.expl 0.093
+── P3 ep 2625 | moy. 25 derniers épisodes | TTC  37.3s | succès défense 0.60 | R_atk    15.4 | R_def     8.3 | capt  5.8 | inval  2.4 | lat 41.6 ms | reconf 10.27 ms | res 0.241 | scan 0.32 expl 0.31 |  40.4 min
+   ↻ PPO attacker update #3140 | pol_loss -0.0033 | val_loss 183.495 | entropie 0.988 | KL 0.0032 | clip 0.012 | var.expl 0.100
+   ↻ PPO defender update #1740 | pol_loss -0.0065 | val_loss 96.452 | entropie 2.315 | KL 0.0040 | clip 0.082 | var.expl -0.056
+   ↻ PPO attacker update #3150 | pol_loss -0.0055 | val_loss 286.583 | entropie 1.082 | KL 0.0024 | clip 0.006 | var.expl 0.021
+── P3 ep 2650 | moy. 25 derniers épisodes | TTC  39.8s | succès défense 0.60 | R_atk    15.0 | R_def     9.5 | capt  6.2 | inval  2.6 | lat 41.6 ms | reconf 10.40 ms | res 0.233 | scan 0.30 expl 0.28 |  40.7 min
+   ↻ PPO defender update #1750 | pol_loss -0.0082 | val_loss 59.816 | entropie 2.326 | KL 0.0036 | clip 0.126 | var.expl 0.059
+   ↻ PPO attacker update #3160 | pol_loss -0.0038 | val_loss 209.111 | entropie 1.094 | KL 0.0014 | clip 0.004 | var.expl -0.044
+   ↻ PPO attacker update #3170 | pol_loss -0.0158 | val_loss 156.257 | entropie 1.106 | KL 0.0226 | clip 0.092 | var.expl 0.070
+   ↻ PPO defender update #1760 | pol_loss -0.0030 | val_loss 44.881 | entropie 2.387 | KL 0.0030 | clip 0.125 | var.expl 0.184
+── P3 ep 2675 | moy. 25 derniers épisodes | TTC  41.1s | succès défense 0.68 | R_atk     9.8 | R_def    12.0 | capt  6.8 | inval  2.6 | lat 41.6 ms | reconf 10.17 ms | res 0.223 | scan 0.32 expl 0.28 |  41.0 min
+   ↻ PPO defender update #1770 | pol_loss -0.0081 | val_loss 64.183 | entropie 2.313 | KL 0.0060 | clip 0.121 | var.expl 0.077
+   ↻ PPO attacker update #3180 | pol_loss -0.0142 | val_loss 165.617 | entropie 1.078 | KL 0.0145 | clip 0.066 | var.expl 0.036
+   ↻ PPO defender update #1780 | pol_loss -0.0130 | val_loss 50.453 | entropie 2.311 | KL 0.0070 | clip 0.303 | var.expl 0.172
+   ↻ PPO attacker update #3190 | pol_loss -0.0092 | val_loss 160.544 | entropie 1.122 | KL 0.0077 | clip 0.030 | var.expl 0.062
+── P3 ep 2700 | moy. 25 derniers épisodes | TTC  41.2s | succès défense 0.76 | R_atk     6.3 | R_def    13.8 | capt  6.6 | inval  3.0 | lat 41.6 ms | reconf 10.25 ms | res 0.233 | scan 0.34 expl 0.29 |  41.3 min
+   ↻ PPO defender update #1790 | pol_loss -0.0050 | val_loss 39.137 | entropie 2.315 | KL 0.0032 | clip 0.186 | var.expl 0.147
+   ↻ PPO attacker update #3200 | pol_loss -0.0097 | val_loss 97.107 | entropie 1.157 | KL 0.0101 | clip 0.055 | var.expl -0.082
+   ↻ PPO defender update #1800 | pol_loss -0.0023 | val_loss 58.968 | entropie 2.374 | KL 0.0029 | clip 0.134 | var.expl 0.192
+── P3 ep 2725 | moy. 25 derniers épisodes | TTC  39.8s | succès défense 0.68 | R_atk     9.6 | R_def    11.5 | capt  6.8 | inval  2.5 | lat 41.5 ms | reconf 10.19 ms | res 0.217 | scan 0.30 expl 0.31 |  41.6 min
+   ↻ PPO attacker update #3210 | pol_loss -0.0092 | val_loss 171.480 | entropie 1.109 | KL 0.0035 | clip 0.010 | var.expl 0.036
+   ↻ PPO defender update #1810 | pol_loss -0.0050 | val_loss 47.145 | entropie 2.377 | KL 0.0014 | clip 0.009 | var.expl 0.199
+   ↻ PPO attacker update #3220 | pol_loss -0.0098 | val_loss 152.360 | entropie 1.029 | KL 0.0056 | clip 0.016 | var.expl 0.059
+   ↻ PPO defender update #1820 | pol_loss -0.0088 | val_loss 45.658 | entropie 2.391 | KL 0.0053 | clip 0.125 | var.expl 0.201
+── P3 ep 2750 | moy. 25 derniers épisodes | TTC  38.9s | succès défense 0.64 | R_atk    12.2 | R_def     9.9 | capt  5.6 | inval  2.6 | lat 41.5 ms | reconf 10.55 ms | res 0.215 | scan 0.31 expl 0.33 |  41.8 min
+   ↻ PPO attacker update #3230 | pol_loss -0.0038 | val_loss 379.238 | entropie 1.177 | KL 0.0034 | clip 0.015 | var.expl 0.042
+   ↻ PPO defender update #1830 | pol_loss -0.0030 | val_loss 108.322 | entropie 2.352 | KL 0.0027 | clip 0.057 | var.expl 0.103
+── P3 ep 2775 | moy. 25 derniers épisodes | TTC  33.7s | succès défense 0.52 | R_atk    19.4 | R_def     5.1 | capt  6.1 | inval  1.7 | lat 41.5 ms | reconf 10.50 ms | res 0.200 | scan 0.30 expl 0.30 |  42.1 min
+   ↻ PPO attacker update #3240 | pol_loss -0.0167 | val_loss 178.612 | entropie 1.226 | KL 0.0108 | clip 0.052 | var.expl 0.075
+   ↻ PPO defender update #1840 | pol_loss -0.0116 | val_loss 67.627 | entropie 2.276 | KL 0.0069 | clip 0.234 | var.expl 0.123
+   ↻ PPO attacker update #3250 | pol_loss -0.0035 | val_loss 30.760 | entropie 1.118 | KL 0.0034 | clip 0.009 | var.expl -0.878
+   ↻ PPO defender update #1850 | pol_loss -0.0030 | val_loss 29.633 | entropie 2.289 | KL 0.0025 | clip 0.043 | var.expl 0.238
+── P3 ep 2800 | moy. 25 derniers épisodes | TTC  42.4s | succès défense 0.76 | R_atk     6.2 | R_def    14.1 | capt  6.2 | inval  2.9 | lat 41.6 ms | reconf 10.65 ms | res 0.230 | scan 0.32 expl 0.30 |  42.4 min
+   ↻ PPO attacker update #3260 | pol_loss -0.0045 | val_loss 282.437 | entropie 1.207 | KL 0.0011 | clip 0.002 | var.expl -0.079
+   ↻ PPO defender update #1860 | pol_loss -0.0093 | val_loss 37.717 | entropie 2.253 | KL 0.0056 | clip 0.094 | var.expl 0.252
+   ↻ PPO attacker update #3270 | pol_loss -0.0031 | val_loss 77.970 | entropie 1.149 | KL 0.0009 | clip 0.001 | var.expl 0.146
+   ↻ PPO defender update #1870 | pol_loss -0.0057 | val_loss 24.771 | entropie 2.267 | KL 0.0024 | clip 0.027 | var.expl 0.366
+── P3 ep 2825 | moy. 25 derniers épisodes | TTC  45.3s | succès défense 0.76 | R_atk     6.5 | R_def    15.5 | capt  7.6 | inval  3.0 | lat 41.6 ms | reconf 10.29 ms | res 0.242 | scan 0.32 expl 0.29 |  42.7 min
+   ↻ PPO attacker update #3280 | pol_loss -0.0072 | val_loss 197.529 | entropie 1.278 | KL 0.0029 | clip 0.005 | var.expl 0.027
+   ↻ PPO defender update #1880 | pol_loss -0.0006 | val_loss 110.198 | entropie 2.224 | KL 0.0015 | clip 0.003 | var.expl 0.038
+   ↻ PPO attacker update #3290 | pol_loss -0.0053 | val_loss 272.183 | entropie 1.226 | KL 0.0012 | clip 0.002 | var.expl 0.030
+   ↻ PPO defender update #1890 | pol_loss -0.0115 | val_loss 62.503 | entropie 2.254 | KL 0.0091 | clip 0.194 | var.expl 0.204
+── P3 ep 2850 | moy. 25 derniers épisodes | TTC  38.6s | succès défense 0.60 | R_atk    14.7 | R_def     9.1 | capt  5.6 | inval  2.6 | lat 41.6 ms | reconf 10.08 ms | res 0.227 | scan 0.32 expl 0.32 |  43.0 min
+   ↻ PPO attacker update #3300 | pol_loss -0.0180 | val_loss 158.827 | entropie 1.212 | KL 0.0154 | clip 0.088 | var.expl 0.028
+   ↻ PPO defender update #1900 | pol_loss -0.0065 | val_loss 53.073 | entropie 2.283 | KL 0.0041 | clip 0.087 | var.expl 0.097
+   ↻ PPO attacker update #3310 | pol_loss -0.0060 | val_loss 297.012 | entropie 1.285 | KL 0.0061 | clip 0.036 | var.expl 0.035
+   ↻ PPO attacker update #3320 | pol_loss -0.0027 | val_loss 450.412 | entropie 1.165 | KL 0.0009 | clip 0.002 | var.expl -0.035
+── P3 ep 2875 | moy. 25 derniers épisodes | TTC  38.6s | succès défense 0.48 | R_atk    22.1 | R_def     6.6 | capt  5.6 | inval  2.3 | lat 41.5 ms | reconf 10.35 ms | res 0.235 | scan 0.31 expl 0.32 |  43.3 min
+   ↻ PPO defender update #1910 | pol_loss -0.0019 | val_loss 76.056 | entropie 2.318 | KL 0.0014 | clip 0.017 | var.expl 0.096
+   ↻ PPO attacker update #3330 | pol_loss -0.0066 | val_loss 113.734 | entropie 1.146 | KL 0.0024 | clip 0.006 | var.expl 0.073
+   ↻ PPO defender update #1920 | pol_loss -0.0106 | val_loss 65.220 | entropie 2.268 | KL 0.0045 | clip 0.152 | var.expl 0.099
+── P3 ep 2900 | moy. 25 derniers épisodes | TTC  40.6s | succès défense 0.64 | R_atk    13.9 | R_def    10.9 | capt  5.2 | inval  2.8 | lat 41.7 ms | reconf 10.35 ms | res 0.232 | scan 0.33 expl 0.35 |  43.6 min
+   ↻ PPO attacker update #3340 | pol_loss -0.0023 | val_loss 279.140 | entropie 1.233 | KL 0.0011 | clip 0.001 | var.expl -0.041
+   ↻ PPO defender update #1930 | pol_loss -0.0069 | val_loss 46.493 | entropie 2.292 | KL 0.0043 | clip 0.128 | var.expl 0.235
+   ↻ PPO attacker update #3350 | pol_loss -0.0110 | val_loss 169.671 | entropie 1.424 | KL 0.0028 | clip 0.006 | var.expl -0.007
+   ↻ PPO defender update #1940 | pol_loss -0.0096 | val_loss 49.705 | entropie 2.222 | KL 0.0054 | clip 0.104 | var.expl 0.282
+── P3 ep 2925 | moy. 25 derniers épisodes | TTC  43.0s | succès défense 0.72 | R_atk     9.6 | R_def    13.8 | capt  5.7 | inval  3.2 | lat 41.6 ms | reconf 10.53 ms | res 0.225 | scan 0.34 expl 0.30 |  43.9 min
+   ↻ PPO attacker update #3360 | pol_loss -0.0068 | val_loss 95.850 | entropie 1.464 | KL 0.0046 | clip 0.011 | var.expl 0.202
+   ↻ PPO defender update #1950 | pol_loss -0.0006 | val_loss 20.937 | entropie 2.267 | KL 0.0016 | clip 0.036 | var.expl 0.471
+   ↻ PPO attacker update #3370 | pol_loss -0.0108 | val_loss 265.494 | entropie 1.328 | KL 0.0045 | clip 0.013 | var.expl 0.044
+   ↻ PPO defender update #1960 | pol_loss -0.0034 | val_loss 87.834 | entropie 2.226 | KL 0.0031 | clip 0.055 | var.expl 0.115
+── P3 ep 2950 | moy. 25 derniers épisodes | TTC  38.2s | succès défense 0.60 | R_atk    13.7 | R_def     9.0 | capt  7.1 | inval  2.0 | lat 41.6 ms | reconf 10.23 ms | res 0.226 | scan 0.31 expl 0.28 |  44.2 min
+   ↻ PPO defender update #1970 | pol_loss -0.0056 | val_loss 56.954 | entropie 2.236 | KL 0.0021 | clip 0.042 | var.expl 0.169
+   ↻ PPO attacker update #3380 | pol_loss -0.0017 | val_loss 322.271 | entropie 1.164 | KL 0.0005 | clip 0.000 | var.expl 0.074
+── P3 ep 2975 | moy. 25 derniers épisodes | TTC  36.5s | succès défense 0.60 | R_atk    14.8 | R_def     8.3 | capt  5.2 | inval  2.5 | lat 41.6 ms | reconf 10.30 ms | res 0.223 | scan 0.33 expl 0.34 |  44.5 min
+   ↻ PPO defender update #1980 | pol_loss -0.0017 | val_loss 102.470 | entropie 2.192 | KL 0.0005 | clip 0.001 | var.expl -0.016
+   ↻ PPO attacker update #3390 | pol_loss -0.0042 | val_loss 313.725 | entropie 1.340 | KL 0.0007 | clip 0.000 | var.expl 0.094
+   ↻ PPO defender update #1990 | pol_loss -0.0025 | val_loss 67.862 | entropie 2.217 | KL 0.0008 | clip 0.000 | var.expl -0.046
+── P3 ep 3000 | moy. 25 derniers épisodes | TTC  33.2s | succès défense 0.48 | R_atk    21.3 | R_def     4.0 | capt  4.4 | inval  2.0 | lat 41.5 ms | reconf 10.02 ms | res 0.223 | scan 0.32 expl 0.31 |  44.7 min
+   ↻ PPO attacker update #3400 | pol_loss -0.0089 | val_loss 335.838 | entropie 1.218 | KL 0.0025 | clip 0.009 | var.expl 0.123
+   ↻ PPO defender update #2000 | pol_loss -0.0089 | val_loss 49.680 | entropie 2.276 | KL 0.0084 | clip 0.191 | var.expl 0.191
+   ↻ PPO attacker update #3410 | pol_loss -0.0009 | val_loss 56.010 | entropie 1.353 | KL 0.0007 | clip 0.000 | var.expl 0.164
+   ↻ PPO defender update #2010 | pol_loss -0.0091 | val_loss 43.679 | entropie 2.287 | KL 0.0045 | clip 0.134 | var.expl 0.305
+── P3 ep 3025 | moy. 25 derniers épisodes | TTC  42.0s | succès défense 0.64 | R_atk    14.8 | R_def    11.7 | capt  4.8 | inval  3.4 | lat 41.7 ms | reconf 10.28 ms | res 0.251 | scan 0.35 expl 0.31 |  45.0 min
+   ↻ PPO attacker update #3420 | pol_loss -0.0132 | val_loss 149.559 | entropie 1.264 | KL 0.0052 | clip 0.013 | var.expl -0.145
+   ↻ PPO defender update #2020 | pol_loss -0.0017 | val_loss 86.680 | entropie 2.337 | KL 0.0020 | clip 0.021 | var.expl 0.083
+   ↻ PPO attacker update #3430 | pol_loss -0.0063 | val_loss 234.033 | entropie 1.242 | KL 0.0023 | clip 0.004 | var.expl 0.114
+── P3 ep 3050 | moy. 25 derniers épisodes | TTC  39.3s | succès défense 0.60 | R_atk    14.0 | R_def    10.0 | capt  5.6 | inval  2.5 | lat 41.7 ms | reconf 10.22 ms | res 0.235 | scan 0.34 expl 0.32 |  45.3 min
+   ↻ PPO defender update #2030 | pol_loss -0.0051 | val_loss 72.573 | entropie 2.253 | KL 0.0025 | clip 0.049 | var.expl 0.201
+   ↻ PPO attacker update #3440 | pol_loss -0.0037 | val_loss 298.354 | entropie 1.204 | KL 0.0021 | clip 0.000 | var.expl -0.015
+   ↻ PPO defender update #2040 | pol_loss -0.0032 | val_loss 60.791 | entropie 2.317 | KL 0.0019 | clip 0.017 | var.expl 0.190
+   ↻ PPO attacker update #3450 | pol_loss -0.0124 | val_loss 190.938 | entropie 1.390 | KL 0.0085 | clip 0.029 | var.expl 0.056
+── P3 ep 3075 | moy. 25 derniers épisodes | TTC  41.2s | succès défense 0.60 | R_atk    14.0 | R_def    10.8 | capt  5.8 | inval  2.9 | lat 41.7 ms | reconf 10.26 ms | res 0.244 | scan 0.34 expl 0.29 |  45.6 min
+   ↻ PPO defender update #2050 | pol_loss -0.0082 | val_loss 48.880 | entropie 2.296 | KL 0.0048 | clip 0.075 | var.expl 0.167
+   ↻ PPO attacker update #3460 | pol_loss -0.0062 | val_loss 292.293 | entropie 1.335 | KL 0.0024 | clip 0.004 | var.expl 0.118
+   ↻ PPO defender update #2060 | pol_loss -0.0122 | val_loss 45.771 | entropie 2.331 | KL 0.0068 | clip 0.185 | var.expl 0.236
+── P3 ep 3100 | moy. 25 derniers épisodes | TTC  38.5s | succès défense 0.60 | R_atk    15.0 | R_def     9.4 | capt  6.3 | inval  2.2 | lat 41.6 ms | reconf 10.24 ms | res 0.237 | scan 0.34 expl 0.28 |  45.9 min
+   ↻ PPO attacker update #3470 | pol_loss -0.0022 | val_loss 68.338 | entropie 1.368 | KL 0.0007 | clip 0.000 | var.expl 0.112
+   ↻ PPO defender update #2070 | pol_loss -0.0101 | val_loss 84.095 | entropie 2.300 | KL 0.0044 | clip 0.111 | var.expl 0.023
+   ↻ PPO attacker update #3480 | pol_loss -0.0128 | val_loss 186.499 | entropie 1.198 | KL 0.0065 | clip 0.021 | var.expl 0.124
+   ↻ PPO defender update #2080 | pol_loss -0.0066 | val_loss 61.532 | entropie 2.311 | KL 0.0028 | clip 0.082 | var.expl 0.134
+── P3 ep 3125 | moy. 25 derniers épisodes | TTC  41.4s | succès défense 0.64 | R_atk    12.6 | R_def    11.8 | capt  5.5 | inval  2.9 | lat 41.7 ms | reconf 10.17 ms | res 0.252 | scan 0.36 expl 0.31 |  46.3 min
+   ↻ PPO attacker update #3490 | pol_loss -0.0022 | val_loss 318.053 | entropie 1.384 | KL 0.0037 | clip 0.013 | var.expl -0.100
+   ↻ PPO defender update #2090 | pol_loss 0.0011 | val_loss 77.644 | entropie 2.338 | KL 0.0005 | clip 0.000 | var.expl 0.071
+   ↻ PPO attacker update #3500 | pol_loss -0.0158 | val_loss 214.499 | entropie 1.436 | KL 0.0105 | clip 0.042 | var.expl 0.087
+   ↻ PPO defender update #2100 | pol_loss -0.0084 | val_loss 50.062 | entropie 2.383 | KL 0.0061 | clip 0.186 | var.expl 0.192
+── P3 ep 3150 | moy. 25 derniers épisodes | TTC  42.0s | succès défense 0.64 | R_atk    11.8 | R_def    12.1 | capt  6.2 | inval  2.8 | lat 41.7 ms | reconf 10.18 ms | res 0.261 | scan 0.36 expl 0.29 |  46.6 min
+   ↻ PPO attacker update #3510 | pol_loss -0.0106 | val_loss 228.325 | entropie 1.242 | KL 0.0058 | clip 0.021 | var.expl 0.095
+   ↻ PPO defender update #2110 | pol_loss -0.0083 | val_loss 93.396 | entropie 2.363 | KL 0.0046 | clip 0.091 | var.expl -0.009
+   ↻ PPO attacker update #3520 | pol_loss -0.0131 | val_loss 211.638 | entropie 1.269 | KL 0.0054 | clip 0.018 | var.expl 0.060
+   ↻ PPO defender update #2120 | pol_loss -0.0080 | val_loss 45.823 | entropie 2.272 | KL 0.0036 | clip 0.065 | var.expl 0.128
+── P3 ep 3175 | moy. 25 derniers épisodes | TTC  40.6s | succès défense 0.64 | R_atk    12.6 | R_def    11.6 | capt  4.4 | inval  3.0 | lat 41.7 ms | reconf 10.13 ms | res 0.254 | scan 0.37 expl 0.33 |  46.9 min
+   ↻ PPO attacker update #3530 | pol_loss -0.0088 | val_loss 274.497 | entropie 1.119 | KL 0.0055 | clip 0.021 | var.expl 0.097
+   ↻ PPO defender update #2130 | pol_loss -0.0059 | val_loss 97.233 | entropie 2.253 | KL 0.0018 | clip 0.005 | var.expl -0.011
+   ↻ PPO attacker update #3540 | pol_loss -0.0046 | val_loss 134.383 | entropie 1.336 | KL 0.0021 | clip 0.008 | var.expl 0.240
+── P3 ep 3200 | moy. 25 derniers épisodes | TTC  41.3s | succès défense 0.64 | R_atk    10.9 | R_def    12.0 | capt  4.5 | inval  3.0 | lat 41.7 ms | reconf 10.14 ms | res 0.263 | scan 0.38 expl 0.35 |  47.2 min
+   ↻ PPO defender update #2140 | pol_loss -0.0008 | val_loss 38.441 | entropie 2.296 | KL 0.0011 | clip 0.007 | var.expl 0.336
+   ↻ PPO attacker update #3550 | pol_loss -0.0061 | val_loss 121.079 | entropie 1.179 | KL 0.0019 | clip 0.006 | var.expl 0.136
+   ↻ PPO defender update #2150 | pol_loss -0.0092 | val_loss 24.218 | entropie 2.367 | KL 0.0054 | clip 0.137 | var.expl 0.342
+── P3 ep 3225 | moy. 25 derniers épisodes | TTC  40.3s | succès défense 0.68 | R_atk     9.9 | R_def    12.0 | capt  5.0 | inval  3.1 | lat 41.7 ms | reconf 10.21 ms | res 0.250 | scan 0.36 expl 0.33 |  47.5 min
+   ↻ PPO defender update #2160 | pol_loss -0.0036 | val_loss 133.401 | entropie 2.324 | KL 0.0015 | clip 0.004 | var.expl 0.101
+   ↻ PPO attacker update #3560 | pol_loss -0.0090 | val_loss 233.382 | entropie 1.286 | KL 0.0031 | clip 0.006 | var.expl 0.159
+   ↻ PPO defender update #2170 | pol_loss -0.0051 | val_loss 29.949 | entropie 2.313 | KL 0.0018 | clip 0.026 | var.expl 0.302
+   ↻ PPO attacker update #3570 | pol_loss -0.0082 | val_loss 235.693 | entropie 1.213 | KL 0.0040 | clip 0.011 | var.expl 0.203
+── P3 ep 3250 | moy. 25 derniers épisodes | TTC  35.7s | succès défense 0.56 | R_atk    17.9 | R_def     7.6 | capt  3.6 | inval  2.8 | lat 41.6 ms | reconf 10.11 ms | res 0.241 | scan 0.35 expl 0.35 |  47.8 min
+   ↻ PPO defender update #2180 | pol_loss -0.0079 | val_loss 63.999 | entropie 2.382 | KL 0.0043 | clip 0.082 | var.expl 0.152
+   ↻ PPO attacker update #3580 | pol_loss -0.0015 | val_loss 147.870 | entropie 1.228 | KL 0.0021 | clip 0.002 | var.expl 0.081
+── P3 ep 3275 | moy. 25 derniers épisodes | TTC  29.1s | succès défense 0.40 | R_atk    27.0 | R_def     1.1 | capt  3.0 | inval  1.9 | lat 41.6 ms | reconf 10.11 ms | res 0.207 | scan 0.36 expl 0.35 |  48.0 min
+   ↻ PPO attacker update #3590 | pol_loss -0.0040 | val_loss 402.955 | entropie 1.186 | KL 0.0008 | clip 0.000 | var.expl 0.066
+   ↻ PPO defender update #2190 | pol_loss -0.0020 | val_loss 142.792 | entropie 2.349 | KL 0.0019 | clip 0.015 | var.expl -0.040
+   ↻ PPO defender update #2200 | pol_loss -0.0040 | val_loss 57.717 | entropie 2.331 | KL 0.0010 | clip 0.005 | var.expl 0.127
+   ↻ PPO attacker update #3600 | pol_loss -0.0069 | val_loss 268.480 | entropie 1.281 | KL 0.0028 | clip 0.005 | var.expl 0.009
+── P3 ep 3300 | moy. 25 derniers épisodes | TTC  40.0s | succès défense 0.64 | R_atk    12.3 | R_def    11.9 | capt  4.0 | inval  3.3 | lat 41.6 ms | reconf 10.43 ms | res 0.252 | scan 0.39 expl 0.30 |  48.3 min
+   ↻ PPO defender update #2210 | pol_loss -0.0062 | val_loss 50.201 | entropie 2.333 | KL 0.0038 | clip 0.062 | var.expl 0.095
+   ↻ PPO attacker update #3610 | pol_loss -0.0065 | val_loss 172.810 | entropie 1.273 | KL 0.0030 | clip 0.009 | var.expl 0.068
+   ↻ PPO defender update #2220 | pol_loss -0.0052 | val_loss 114.972 | entropie 2.290 | KL 0.0036 | clip 0.063 | var.expl 0.077
+   ↻ PPO attacker update #3620 | pol_loss -0.0080 | val_loss 266.606 | entropie 1.279 | KL 0.0022 | clip 0.008 | var.expl -0.025
+── P3 ep 3325 | moy. 25 derniers épisodes | TTC  38.7s | succès défense 0.52 | R_atk    19.0 | R_def     8.2 | capt  4.2 | inval  2.6 | lat 41.6 ms | reconf 10.16 ms | res 0.237 | scan 0.36 expl 0.33 |  48.6 min
+   ↻ PPO defender update #2230 | pol_loss -0.0035 | val_loss 34.524 | entropie 2.288 | KL 0.0010 | clip 0.001 | var.expl 0.317
+   ↻ PPO attacker update #3630 | pol_loss -0.0123 | val_loss 201.209 | entropie 1.217 | KL 0.0067 | clip 0.027 | var.expl -0.089
+   ↻ PPO defender update #2240 | pol_loss -0.0027 | val_loss 81.097 | entropie 2.292 | KL 0.0008 | clip 0.000 | var.expl 0.111
+── P3 ep 3350 | moy. 25 derniers épisodes | TTC  42.3s | succès défense 0.64 | R_atk    11.3 | R_def    12.8 | capt  5.6 | inval  2.9 | lat 41.6 ms | reconf 10.19 ms | res 0.254 | scan 0.39 expl 0.28 |  48.9 min
+   ↻ PPO attacker update #3640 | pol_loss -0.0179 | val_loss 224.589 | entropie 1.185 | KL 0.0120 | clip 0.066 | var.expl 0.030
+   ↻ PPO defender update #2250 | pol_loss -0.0061 | val_loss 30.614 | entropie 2.272 | KL 0.0019 | clip 0.007 | var.expl 0.286
+   ↻ PPO attacker update #3650 | pol_loss -0.0096 | val_loss 226.028 | entropie 1.094 | KL 0.0069 | clip 0.033 | var.expl 0.117
+   ↻ PPO defender update #2260 | pol_loss -0.0012 | val_loss 129.914 | entropie 2.247 | KL 0.0019 | clip 0.027 | var.expl 0.075
+── P3 ep 3375 | moy. 25 derniers épisodes | TTC  37.8s | succès défense 0.48 | R_atk    20.0 | R_def     7.0 | capt  5.5 | inval  2.3 | lat 41.6 ms | reconf 10.04 ms | res 0.239 | scan 0.36 expl 0.31 |  49.2 min
+   ↻ PPO attacker update #3660 | pol_loss -0.0096 | val_loss 218.620 | entropie 1.036 | KL 0.0045 | clip 0.011 | var.expl 0.115
+   ↻ PPO defender update #2270 | pol_loss -0.0087 | val_loss 81.870 | entropie 2.211 | KL 0.0042 | clip 0.090 | var.expl 0.014
+   ↻ PPO attacker update #3670 | pol_loss -0.0036 | val_loss 265.517 | entropie 1.114 | KL 0.0030 | clip 0.013 | var.expl 0.171
+   ↻ PPO defender update #2280 | pol_loss -0.0093 | val_loss 94.613 | entropie 2.247 | KL 0.0060 | clip 0.148 | var.expl 0.018
+── P3 ep 3400 | moy. 25 derniers épisodes | TTC  38.7s | succès défense 0.60 | R_atk    15.6 | R_def     9.8 | capt  4.6 | inval  3.1 | lat 41.7 ms | reconf 10.07 ms | res 0.245 | scan 0.35 expl 0.33 |  49.5 min
+   ↻ PPO attacker update #3680 | pol_loss -0.0030 | val_loss 96.319 | entropie 1.216 | KL 0.0010 | clip 0.000 | var.expl -0.578
+   ↻ PPO defender update #2290 | pol_loss -0.0083 | val_loss 41.179 | entropie 2.288 | KL 0.0052 | clip 0.124 | var.expl 0.225
+   ↻ PPO attacker update #3690 | pol_loss -0.0071 | val_loss 158.459 | entropie 1.125 | KL 0.0038 | clip 0.008 | var.expl 0.165
+── P3 ep 3425 | moy. 25 derniers épisodes | TTC  40.4s | succès défense 0.68 | R_atk    10.2 | R_def    12.3 | capt  4.8 | inval  2.6 | lat 41.6 ms | reconf 10.23 ms | res 0.236 | scan 0.35 expl 0.34 |  49.8 min
+   ↻ PPO defender update #2300 | pol_loss -0.0122 | val_loss 65.921 | entropie 2.333 | KL 0.0054 | clip 0.253 | var.expl 0.042
+   ↻ PPO attacker update #3700 | pol_loss -0.0064 | val_loss 206.943 | entropie 1.194 | KL 0.0048 | clip 0.018 | var.expl 0.192
+   ↻ PPO attacker update #3710 | pol_loss -0.0081 | val_loss 146.656 | entropie 1.264 | KL 0.0044 | clip 0.013 | var.expl 0.190
+   ↻ PPO defender update #2310 | pol_loss -0.0116 | val_loss 62.582 | entropie 2.287 | KL 0.0077 | clip 0.236 | var.expl 0.094
+── P3 ep 3450 | moy. 25 derniers épisodes | TTC  39.9s | succès défense 0.60 | R_atk    16.1 | R_def    10.9 | capt  4.3 | inval  2.9 | lat 41.7 ms | reconf 10.10 ms | res 0.256 | scan 0.39 expl 0.30 |  50.1 min
+   ↻ PPO attacker update #3720 | pol_loss -0.0118 | val_loss 184.807 | entropie 1.261 | KL 0.0074 | clip 0.025 | var.expl 0.076
+   ↻ PPO defender update #2320 | pol_loss -0.0076 | val_loss 91.049 | entropie 2.308 | KL 0.0064 | clip 0.178 | var.expl 0.098
+   ↻ PPO attacker update #3730 | pol_loss -0.0023 | val_loss 73.508 | entropie 1.284 | KL 0.0027 | clip 0.005 | var.expl 0.117
+── P3 ep 3475 | moy. 25 derniers épisodes | TTC  38.0s | succès défense 0.64 | R_atk    12.3 | R_def    10.8 | capt  4.7 | inval  2.6 | lat 41.6 ms | reconf 9.88 ms | res 0.234 | scan 0.38 expl 0.31 |  50.4 min
+   ↻ PPO defender update #2330 | pol_loss -0.0028 | val_loss 41.297 | entropie 2.301 | KL 0.0012 | clip 0.004 | var.expl 0.209
+   ↻ PPO attacker update #3740 | pol_loss -0.0067 | val_loss 119.585 | entropie 1.289 | KL 0.0026 | clip 0.005 | var.expl 0.046
+   ↻ PPO defender update #2340 | pol_loss -0.0074 | val_loss 78.073 | entropie 2.353 | KL 0.0041 | clip 0.048 | var.expl 0.059
+   ↻ PPO attacker update #3750 | pol_loss 0.0017 | val_loss 341.763 | entropie 1.152 | KL 0.0014 | clip 0.000 | var.expl 0.049
+── P3 ep 3500 | moy. 25 derniers épisodes | TTC  37.4s | succès défense 0.60 | R_atk    13.8 | R_def    10.0 | capt  3.7 | inval  2.6 | lat 41.6 ms | reconf 10.24 ms | res 0.236 | scan 0.40 expl 0.33 |  50.7 min
+   ↻ PPO defender update #2350 | pol_loss -0.0110 | val_loss 75.393 | entropie 2.420 | KL 0.0100 | clip 0.325 | var.expl 0.152
+   ↻ PPO attacker update #3760 | pol_loss -0.0110 | val_loss 132.884 | entropie 1.313 | KL 0.0054 | clip 0.030 | var.expl 0.119
+   ↻ PPO attacker update #3770 | pol_loss -0.0089 | val_loss 39.621 | entropie 1.389 | KL 0.0057 | clip 0.024 | var.expl -0.686
+   ↻ PPO defender update #2360 | pol_loss -0.0143 | val_loss 42.498 | entropie 2.405 | KL 0.0086 | clip 0.184 | var.expl 0.287
+── P3 ep 3525 | moy. 25 derniers épisodes | TTC  44.7s | succès défense 0.76 | R_atk     6.6 | R_def    17.1 | capt  4.8 | inval  3.4 | lat 41.7 ms | reconf 10.33 ms | res 0.259 | scan 0.42 expl 0.30 |  51.0 min
+   ↻ PPO defender update #2370 | pol_loss -0.0025 | val_loss 24.545 | entropie 2.444 | KL 0.0025 | clip 0.058 | var.expl 0.399
+   ↻ PPO attacker update #3780 | pol_loss -0.0027 | val_loss 74.985 | entropie 1.308 | KL 0.0024 | clip 0.004 | var.expl 0.035
+   ↻ PPO defender update #2380 | pol_loss -0.0039 | val_loss 92.529 | entropie 2.422 | KL 0.0008 | clip 0.004 | var.expl 0.047
+   ↻ PPO attacker update #3790 | pol_loss -0.0080 | val_loss 160.518 | entropie 1.281 | KL 0.0033 | clip 0.007 | var.expl -0.132
+── P3 ep 3550 | moy. 25 derniers épisodes | TTC  43.5s | succès défense 0.80 | R_atk     2.8 | R_def    17.3 | capt  5.2 | inval  2.8 | lat 41.6 ms | reconf 10.28 ms | res 0.253 | scan 0.40 expl 0.32 |  51.4 min
+   ↻ PPO attacker update #3800 | pol_loss -0.0066 | val_loss 86.738 | entropie 1.264 | KL 0.0104 | clip 0.034 | var.expl 0.167
+   ↻ PPO defender update #2390 | pol_loss -0.0074 | val_loss 84.655 | entropie 2.392 | KL 0.0035 | clip 0.074 | var.expl 0.072
+   ↻ PPO attacker update #3810 | pol_loss -0.0039 | val_loss 82.973 | entropie 1.310 | KL 0.0036 | clip 0.012 | var.expl 0.127
+   ↻ PPO defender update #2400 | pol_loss -0.0072 | val_loss 25.511 | entropie 2.408 | KL 0.0030 | clip 0.068 | var.expl 0.435
+── P3 ep 3575 | moy. 25 derniers épisodes | TTC  41.1s | succès défense 0.68 | R_atk    10.1 | R_def    13.5 | capt  4.8 | inval  2.3 | lat 41.7 ms | reconf 10.29 ms | res 0.248 | scan 0.41 expl 0.33 |  51.7 min
+   ↻ PPO defender update #2410 | pol_loss -0.0093 | val_loss 36.335 | entropie 2.376 | KL 0.0052 | clip 0.136 | var.expl 0.362
+   ↻ PPO attacker update #3820 | pol_loss -0.0050 | val_loss 206.726 | entropie 1.358 | KL 0.0009 | clip 0.002 | var.expl -0.049
+── P3 ep 3600 | moy. 25 derniers épisodes | TTC  37.9s | succès défense 0.68 | R_atk    10.4 | R_def    11.9 | capt  5.8 | inval  2.0 | lat 41.6 ms | reconf 9.80 ms | res 0.230 | scan 0.36 expl 0.31 |  52.0 min
+   ↻ PPO defender update #2420 | pol_loss -0.0083 | val_loss 53.669 | entropie 2.322 | KL 0.0079 | clip 0.234 | var.expl 0.253
+   ↻ PPO attacker update #3830 | pol_loss -0.0035 | val_loss 246.908 | entropie 1.194 | KL 0.0009 | clip 0.002 | var.expl 0.134
+   ↻ PPO defender update #2430 | pol_loss -0.0125 | val_loss 27.517 | entropie 2.326 | KL 0.0096 | clip 0.270 | var.expl 0.444
+   ↻ PPO attacker update #3840 | pol_loss -0.0093 | val_loss 190.179 | entropie 1.396 | KL 0.0025 | clip 0.010 | var.expl -0.024
+── P3 ep 3625 | moy. 25 derniers épisodes | TTC  42.7s | succès défense 0.72 | R_atk     8.4 | R_def    15.2 | capt  5.6 | inval  2.4 | lat 41.5 ms | reconf 10.23 ms | res 0.241 | scan 0.39 expl 0.30 |  52.3 min
+   ↻ PPO attacker update #3850 | pol_loss -0.0250 | val_loss 104.412 | entropie 1.472 | KL 0.0213 | clip 0.090 | var.expl 0.018
+   ↻ PPO defender update #2440 | pol_loss -0.0059 | val_loss 72.178 | entropie 2.349 | KL 0.0039 | clip 0.118 | var.expl 0.119
+   ↻ PPO defender update #2450 | pol_loss -0.0036 | val_loss 35.387 | entropie 2.404 | KL 0.0017 | clip 0.020 | var.expl 0.366
+   ↻ PPO attacker update #3860 | pol_loss -0.0193 | val_loss 109.611 | entropie 1.628 | KL 0.0087 | clip 0.040 | var.expl -0.069
+   ↻ PPO defender update #2460 | pol_loss -0.0118 | val_loss 53.132 | entropie 2.451 | KL 0.0057 | clip 0.167 | var.expl 0.130
+   ↻ PPO attacker update #3870 | pol_loss -0.0094 | val_loss 22.109 | entropie 1.624 | KL 0.0042 | clip 0.014 | var.expl -0.123
+── P3 ep 3650 | moy. 25 derniers épisodes | TTC  45.8s | succès défense 0.84 | R_atk     2.0 | R_def    19.6 | capt  4.5 | inval  3.0 | lat 41.7 ms | reconf 10.41 ms | res 0.252 | scan 0.44 expl 0.31 |  52.7 min
+   ↻ PPO attacker update #3880 | pol_loss -0.0066 | val_loss 92.242 | entropie 1.593 | KL 0.0045 | clip 0.011 | var.expl 0.081
+   ↻ PPO defender update #2470 | pol_loss -0.0065 | val_loss 27.034 | entropie 2.518 | KL 0.0036 | clip 0.097 | var.expl 0.375
+   ↻ PPO attacker update #3890 | pol_loss -0.0072 | val_loss 298.815 | entropie 1.508 | KL 0.0030 | clip 0.004 | var.expl 0.018
+── P3 ep 3675 | moy. 25 derniers épisodes | TTC  43.0s | succès défense 0.76 | R_atk     6.3 | R_def    15.8 | capt  4.7 | inval  2.8 | lat 41.7 ms | reconf 10.53 ms | res 0.248 | scan 0.40 expl 0.32 |  53.0 min
+   ↻ PPO defender update #2480 | pol_loss -0.0135 | val_loss 32.923 | entropie 2.589 | KL 0.0149 | clip 0.417 | var.expl 0.303
+   ↻ PPO attacker update #3900 | pol_loss -0.0030 | val_loss 30.770 | entropie 1.361 | KL 0.0010 | clip 0.002 | var.expl -0.139
+   ↻ PPO defender update #2490 | pol_loss -0.0126 | val_loss 29.738 | entropie 2.619 | KL 0.0070 | clip 0.189 | var.expl 0.386
+   ↻ PPO attacker update #3910 | pol_loss -0.0097 | val_loss 192.602 | entropie 1.438 | KL 0.0024 | clip 0.004 | var.expl 0.025
+   ↻ PPO defender update #2500 | pol_loss -0.0020 | val_loss 94.818 | entropie 2.659 | KL 0.0025 | clip 0.072 | var.expl -0.006
+── P3 ep 3700 | moy. 25 derniers épisodes | TTC  42.4s | succès défense 0.76 | R_atk     8.4 | R_def    16.0 | capt  4.0 | inval  2.7 | lat 41.7 ms | reconf 10.50 ms | res 0.245 | scan 0.42 expl 0.33 |  53.3 min
+   ↻ PPO attacker update #3920 | pol_loss -0.0042 | val_loss 233.860 | entropie 1.517 | KL 0.0022 | clip 0.002 | var.expl 0.055
+   ↻ PPO defender update #2510 | pol_loss -0.0073 | val_loss 29.923 | entropie 2.655 | KL 0.0013 | clip 0.009 | var.expl 0.346
+   ↻ PPO attacker update #3930 | pol_loss -0.0055 | val_loss 49.365 | entropie 1.383 | KL 0.0024 | clip 0.007 | var.expl 0.127
+── P3 ep 3725 | moy. 25 derniers épisodes | TTC  40.8s | succès défense 0.72 | R_atk    11.4 | R_def    14.1 | capt  4.0 | inval  2.8 | lat 41.6 ms | reconf 10.51 ms | res 0.237 | scan 0.40 expl 0.31 |  53.6 min
+   ↻ PPO defender update #2520 | pol_loss -0.0109 | val_loss 57.113 | entropie 2.666 | KL 0.0033 | clip 0.067 | var.expl 0.158
+   ↻ PPO attacker update #3940 | pol_loss -0.0149 | val_loss 135.991 | entropie 1.393 | KL 0.0112 | clip 0.044 | var.expl 0.068
+   ↻ PPO defender update #2530 | pol_loss -0.0051 | val_loss 111.671 | entropie 2.718 | KL 0.0024 | clip 0.032 | var.expl -0.080
+   ↻ PPO attacker update #3950 | pol_loss -0.0077 | val_loss 243.649 | entropie 1.293 | KL 0.0074 | clip 0.032 | var.expl 0.040
+── P3 ep 3750 | moy. 25 derniers épisodes | TTC  37.4s | succès défense 0.60 | R_atk    17.6 | R_def     9.2 | capt  3.7 | inval  2.6 | lat 41.6 ms | reconf 10.55 ms | res 0.230 | scan 0.35 expl 0.36 |  53.9 min
+   ↻ PPO defender update #2540 | pol_loss -0.0095 | val_loss 57.672 | entropie 2.722 | KL 0.0041 | clip 0.094 | var.expl 0.066
+   ↻ PPO attacker update #3960 | pol_loss -0.0096 | val_loss 99.239 | entropie 1.282 | KL 0.0040 | clip 0.013 | var.expl -0.030
+   ↻ PPO attacker update #3970 | pol_loss -0.0082 | val_loss 232.286 | entropie 1.309 | KL 0.0018 | clip 0.002 | var.expl -0.020
+   ↻ PPO defender update #2550 | pol_loss -0.0135 | val_loss 52.214 | entropie 2.745 | KL 0.0063 | clip 0.232 | var.expl 0.199
+── P3 ep 3775 | moy. 25 derniers épisodes | TTC  45.4s | succès défense 0.76 | R_atk     5.6 | R_def    17.0 | capt  5.0 | inval  3.4 | lat 41.7 ms | reconf 10.78 ms | res 0.246 | scan 0.39 expl 0.31 |  54.3 min
+   ↻ PPO defender update #2560 | pol_loss -0.0110 | val_loss 61.839 | entropie 2.685 | KL 0.0027 | clip 0.168 | var.expl 0.180
+   ↻ PPO attacker update #3980 | pol_loss -0.0155 | val_loss 193.201 | entropie 1.054 | KL 0.0132 | clip 0.051 | var.expl 0.017
+   ↻ PPO defender update #2570 | pol_loss -0.0078 | val_loss 59.630 | entropie 2.792 | KL 0.0049 | clip 0.189 | var.expl 0.068
+── P3 ep 3800 | moy. 25 derniers épisodes | TTC  41.5s | succès défense 0.64 | R_atk    12.4 | R_def    12.4 | capt  4.4 | inval  2.7 | lat 41.7 ms | reconf 10.78 ms | res 0.244 | scan 0.38 expl 0.36 |  54.6 min
+   ↻ PPO defender update #2580 | pol_loss -0.0100 | val_loss 61.772 | entropie 2.718 | KL 0.0052 | clip 0.232 | var.expl 0.214
+   ↻ PPO attacker update #3990 | pol_loss -0.0075 | val_loss 143.467 | entropie 1.304 | KL 0.0086 | clip 0.041 | var.expl 0.073
+   ↻ PPO defender update #2590 | pol_loss -0.0111 | val_loss 81.699 | entropie 2.739 | KL 0.0058 | clip 0.179 | var.expl 0.065
+   ↻ PPO attacker update #4000 | pol_loss -0.0031 | val_loss 280.794 | entropie 1.386 | KL 0.0023 | clip 0.002 | var.expl 0.142
+── P3 ep 3825 | moy. 25 derniers épisodes | TTC  36.8s | succès défense 0.52 | R_atk    19.9 | R_def     7.6 | capt  4.9 | inval  2.1 | lat 41.5 ms | reconf 11.08 ms | res 0.198 | scan 0.38 expl 0.31 |  54.9 min
+   ↻ PPO defender update #2600 | pol_loss -0.0119 | val_loss 74.541 | entropie 2.628 | KL 0.0044 | clip 0.157 | var.expl -0.016
+   ↻ PPO attacker update #4010 | pol_loss -0.0087 | val_loss 205.504 | entropie 1.383 | KL 0.0019 | clip 0.001 | var.expl 0.013
+   ↻ PPO defender update #2610 | pol_loss -0.0115 | val_loss 54.731 | entropie 2.693 | KL 0.0050 | clip 0.155 | var.expl 0.159
+── P3 ep 3850 | moy. 25 derniers épisodes | TTC  40.0s | succès défense 0.56 | R_atk    16.7 | R_def     9.7 | capt  4.9 | inval  2.6 | lat 41.7 ms | reconf 10.83 ms | res 0.239 | scan 0.37 expl 0.32 |  55.2 min
+   ↻ PPO attacker update #4020 | pol_loss -0.0050 | val_loss 285.447 | entropie 1.360 | KL 0.0017 | clip 0.002 | var.expl 0.002
+   ↻ PPO defender update #2620 | pol_loss -0.0083 | val_loss 40.511 | entropie 2.601 | KL 0.0035 | clip 0.123 | var.expl 0.174
+   ↻ PPO attacker update #4030 | pol_loss -0.0049 | val_loss 63.346 | entropie 1.437 | KL 0.0019 | clip 0.005 | var.expl 0.076
+   ↻ PPO defender update #2630 | pol_loss -0.0017 | val_loss 19.574 | entropie 2.710 | KL 0.0016 | clip 0.049 | var.expl 0.444
+── P3 ep 3875 | moy. 25 derniers épisodes | TTC  45.5s | succès défense 0.84 | R_atk     0.6 | R_def    18.5 | capt  5.8 | inval  3.1 | lat 41.7 ms | reconf 10.90 ms | res 0.250 | scan 0.40 expl 0.31 |  55.5 min
+   ↻ PPO attacker update #4040 | pol_loss -0.0209 | val_loss 150.570 | entropie 1.417 | KL 0.0089 | clip 0.033 | var.expl -0.105
+   ↻ PPO defender update #2640 | pol_loss 0.0012 | val_loss 122.918 | entropie 2.569 | KL 0.0064 | clip 0.182 | var.expl 0.131
+   ↻ PPO attacker update #4050 | pol_loss -0.0078 | val_loss 279.214 | entropie 1.356 | KL 0.0058 | clip 0.023 | var.expl 0.027
+   ↻ PPO defender update #2650 | pol_loss -0.0112 | val_loss 52.003 | entropie 2.496 | KL 0.0047 | clip 0.117 | var.expl 0.225
+── P3 ep 3900 | moy. 25 derniers épisodes | TTC  42.2s | succès défense 0.68 | R_atk    10.6 | R_def    13.6 | capt  4.9 | inval  2.7 | lat 41.7 ms | reconf 10.78 ms | res 0.242 | scan 0.39 expl 0.33 |  55.8 min
+   ↻ PPO attacker update #4060 | pol_loss -0.0045 | val_loss 88.501 | entropie 1.325 | KL 0.0024 | clip 0.004 | var.expl 0.042
+   ↻ PPO defender update #2660 | pol_loss -0.0089 | val_loss 39.354 | entropie 2.551 | KL 0.0055 | clip 0.146 | var.expl 0.227
+   ↻ PPO attacker update #4070 | pol_loss -0.0050 | val_loss 314.236 | entropie 1.329 | KL 0.0015 | clip 0.000 | var.expl 0.044
+── P3 ep 3925 | moy. 25 derniers épisodes | TTC  37.9s | succès défense 0.56 | R_atk    17.6 | R_def     8.7 | capt  4.9 | inval  2.2 | lat 41.7 ms | reconf 10.52 ms | res 0.242 | scan 0.36 expl 0.34 |  56.1 min
+   ↻ PPO defender update #2670 | pol_loss -0.0028 | val_loss 106.130 | entropie 2.526 | KL 0.0031 | clip 0.072 | var.expl 0.096
+   ↻ PPO attacker update #4080 | pol_loss -0.0267 | val_loss 204.291 | entropie 1.454 | KL 0.0244 | clip 0.110 | var.expl 0.015
+   ↻ PPO defender update #2680 | pol_loss -0.0151 | val_loss 67.321 | entropie 2.519 | KL 0.0093 | clip 0.284 | var.expl 0.155
+   ↻ PPO attacker update #4090 | pol_loss -0.0096 | val_loss 112.559 | entropie 1.360 | KL 0.0093 | clip 0.053 | var.expl 0.031
+   ↻ PPO defender update #2690 | pol_loss -0.0089 | val_loss 36.833 | entropie 2.502 | KL 0.0051 | clip 0.108 | var.expl 0.244
+── P3 ep 3950 | moy. 25 derniers épisodes | TTC  39.3s | succès défense 0.64 | R_atk    13.9 | R_def    11.3 | capt  4.5 | inval  2.8 | lat 41.7 ms | reconf 10.72 ms | res 0.222 | scan 0.39 expl 0.29 |  56.4 min
+   ↻ PPO attacker update #4100 | pol_loss -0.0096 | val_loss 204.212 | entropie 1.224 | KL 0.0046 | clip 0.016 | var.expl 0.023
+   ↻ PPO defender update #2700 | pol_loss -0.0095 | val_loss 62.949 | entropie 2.538 | KL 0.0062 | clip 0.184 | var.expl 0.163
+── P3 ep 3975 | moy. 25 derniers épisodes | TTC  36.6s | succès défense 0.60 | R_atk    16.1 | R_def     8.7 | capt  5.0 | inval  2.2 | lat 41.6 ms | reconf 10.47 ms | res 0.222 | scan 0.36 expl 0.31 |  56.7 min
+   ↻ PPO defender update #2710 | pol_loss -0.0081 | val_loss 89.878 | entropie 2.549 | KL 0.0038 | clip 0.053 | var.expl 0.013
+   ↻ PPO attacker update #4110 | pol_loss -0.0035 | val_loss 255.822 | entropie 1.299 | KL 0.0013 | clip 0.002 | var.expl 0.112
+   ↻ PPO defender update #2720 | pol_loss -0.0053 | val_loss 37.740 | entropie 2.592 | KL 0.0026 | clip 0.033 | var.expl 0.282
+   ↻ PPO attacker update #4120 | pol_loss -0.0142 | val_loss 247.859 | entropie 1.346 | KL 0.0071 | clip 0.025 | var.expl 0.047
+── P3 ep 4000 | moy. 25 derniers épisodes | TTC  41.2s | succès défense 0.68 | R_atk     9.8 | R_def    13.0 | capt  4.8 | inval  2.1 | lat 41.7 ms | reconf 10.65 ms | res 0.236 | scan 0.39 expl 0.32 |  57.0 min
+   ↻ PPO attacker update #4130 | pol_loss -0.0065 | val_loss 164.130 | entropie 1.363 | KL 0.0031 | clip 0.003 | var.expl 0.015
+   ↻ PPO defender update #2730 | pol_loss -0.0089 | val_loss 48.413 | entropie 2.541 | KL 0.0021 | clip 0.025 | var.expl 0.122
+   ↻ PPO defender update #2740 | pol_loss -0.0090 | val_loss 29.629 | entropie 2.571 | KL 0.0035 | clip 0.085 | var.expl 0.317
+   ↻ PPO attacker update #4140 | pol_loss -0.0068 | val_loss 88.276 | entropie 1.342 | KL 0.0023 | clip 0.003 | var.expl 0.055
+── P3 ep 4025 | moy. 25 derniers épisodes | TTC  44.4s | succès défense 0.84 | R_atk     2.6 | R_def    17.5 | capt  6.1 | inval  2.8 | lat 41.7 ms | reconf 10.50 ms | res 0.250 | scan 0.36 expl 0.31 |  57.3 min
+   ↻ PPO defender update #2750 | pol_loss -0.0125 | val_loss 47.891 | entropie 2.592 | KL 0.0061 | clip 0.249 | var.expl 0.236
+   ↻ PPO attacker update #4150 | pol_loss -0.0043 | val_loss 156.862 | entropie 1.269 | KL 0.0023 | clip 0.006 | var.expl 0.140
+   ↻ PPO defender update #2760 | pol_loss -0.0032 | val_loss 70.442 | entropie 2.568 | KL 0.0011 | clip 0.065 | var.expl 0.179
+   ↻ PPO attacker update #4160 | pol_loss -0.0035 | val_loss 327.805 | entropie 1.358 | KL 0.0009 | clip 0.000 | var.expl -0.046
+── P3 ep 4050 | moy. 25 derniers épisodes | TTC  39.7s | succès défense 0.60 | R_atk    15.9 | R_def    10.5 | capt  4.6 | inval  2.4 | lat 41.6 ms | reconf 10.82 ms | res 0.219 | scan 0.38 expl 0.30 |  57.6 min
+   ↻ PPO defender update #2770 | pol_loss -0.0104 | val_loss 56.498 | entropie 2.536 | KL 0.0052 | clip 0.200 | var.expl 0.198
+   ↻ PPO attacker update #4170 | pol_loss -0.0045 | val_loss 250.802 | entropie 1.275 | KL 0.0007 | clip 0.000 | var.expl -0.051
+   ↻ PPO defender update #2780 | pol_loss -0.0026 | val_loss 96.385 | entropie 2.503 | KL 0.0016 | clip 0.029 | var.expl 0.139
+   ↻ PPO attacker update #4180 | pol_loss -0.0120 | val_loss 216.628 | entropie 1.365 | KL 0.0057 | clip 0.021 | var.expl 0.099
+── P3 ep 4075 | moy. 25 derniers épisodes | TTC  38.2s | succès défense 0.52 | R_atk    20.3 | R_def     7.7 | capt  4.8 | inval  2.4 | lat 41.6 ms | reconf 10.64 ms | res 0.230 | scan 0.36 expl 0.34 |  57.9 min
+   ↻ PPO defender update #2790 | pol_loss -0.0126 | val_loss 68.582 | entropie 2.474 | KL 0.0051 | clip 0.142 | var.expl 0.042
+   ↻ PPO attacker update #4190 | pol_loss -0.0013 | val_loss 363.643 | entropie 1.292 | KL 0.0017 | clip 0.002 | var.expl -0.012
+   ↻ PPO defender update #2800 | pol_loss -0.0032 | val_loss 33.669 | entropie 2.476 | KL 0.0025 | clip 0.060 | var.expl 0.217
+   ↻ PPO attacker update #4200 | pol_loss -0.0032 | val_loss 75.284 | entropie 1.324 | KL 0.0022 | clip 0.002 | var.expl 0.104
+── P3 ep 4100 | moy. 25 derniers épisodes | TTC  43.4s | succès défense 0.72 | R_atk     9.2 | R_def    14.2 | capt  5.4 | inval  2.8 | lat 41.7 ms | reconf 10.64 ms | res 0.252 | scan 0.35 expl 0.34 |  58.2 min
+   ↻ PPO defender update #2810 | pol_loss -0.0081 | val_loss 55.312 | entropie 2.498 | KL 0.0043 | clip 0.073 | var.expl -0.022
+   ↻ PPO attacker update #4210 | pol_loss -0.0045 | val_loss 203.744 | entropie 1.484 | KL 0.0027 | clip 0.003 | var.expl 0.195
+   ↻ PPO defender update #2820 | pol_loss -0.0022 | val_loss 104.173 | entropie 2.508 | KL 0.0014 | clip 0.023 | var.expl 0.108
+── P3 ep 4125 | moy. 25 derniers épisodes | TTC  36.5s | succès défense 0.52 | R_atk    19.8 | R_def     7.3 | capt  4.0 | inval  2.4 | lat 41.7 ms | reconf 10.53 ms | res 0.221 | scan 0.37 expl 0.34 |  58.5 min
+   ↻ PPO attacker update #4220 | pol_loss -0.0153 | val_loss 198.529 | entropie 1.356 | KL 0.0080 | clip 0.034 | var.expl 0.016
+   ↻ PPO defender update #2830 | pol_loss -0.0113 | val_loss 71.519 | entropie 2.438 | KL 0.0044 | clip 0.095 | var.expl 0.110
+   ↻ PPO attacker update #4230 | pol_loss -0.0091 | val_loss 133.657 | entropie 1.324 | KL 0.0060 | clip 0.023 | var.expl -0.006
+   ↻ PPO defender update #2840 | pol_loss -0.0097 | val_loss 38.992 | entropie 2.490 | KL 0.0060 | clip 0.255 | var.expl 0.252
+── P3 ep 4150 | moy. 25 derniers épisodes | TTC  45.7s | succès défense 0.80 | R_atk     4.7 | R_def    17.5 | capt  5.0 | inval  3.0 | lat 41.7 ms | reconf 10.57 ms | res 0.251 | scan 0.38 expl 0.31 |  58.8 min
+   ↻ PPO defender update #2850 | pol_loss -0.0125 | val_loss 54.334 | entropie 2.543 | KL 0.0095 | clip 0.215 | var.expl 0.128
+   ↻ PPO attacker update #4240 | pol_loss -0.0117 | val_loss 184.118 | entropie 1.275 | KL 0.0047 | clip 0.011 | var.expl 0.058
+   ↻ PPO defender update #2860 | pol_loss -0.0120 | val_loss 37.530 | entropie 2.608 | KL 0.0054 | clip 0.198 | var.expl 0.341
+   ↻ PPO attacker update #4250 | pol_loss -0.0041 | val_loss 237.851 | entropie 1.061 | KL 0.0026 | clip 0.006 | var.expl -0.011
+── P3 ep 4175 | moy. 25 derniers épisodes | TTC  41.2s | succès défense 0.68 | R_atk     9.1 | R_def    12.8 | capt  5.2 | inval  2.7 | lat 41.6 ms | reconf 10.81 ms | res 0.233 | scan 0.37 expl 0.33 |  59.1 min
+   ↻ PPO defender update #2870 | pol_loss -0.0125 | val_loss 57.070 | entropie 2.579 | KL 0.0049 | clip 0.176 | var.expl 0.222
+   ↻ PPO attacker update #4260 | pol_loss -0.0049 | val_loss 313.878 | entropie 1.294 | KL 0.0015 | clip 0.004 | var.expl -0.024
+── P3 ep 4200 | moy. 25 derniers épisodes | TTC  36.4s | succès défense 0.48 | R_atk    21.4 | R_def     6.3 | capt  4.0 | inval  2.6 | lat 41.7 ms | reconf 10.82 ms | res 0.223 | scan 0.36 expl 0.33 |  59.4 min
+   ↻ PPO defender update #2880 | pol_loss -0.0017 | val_loss 116.886 | entropie 2.614 | KL 0.0052 | clip 0.180 | var.expl 0.049
+   ↻ PPO attacker update #4270 | pol_loss -0.0100 | val_loss 158.258 | entropie 1.283 | KL 0.0044 | clip 0.010 | var.expl 0.062
+   ↻ PPO defender update #2890 | pol_loss -0.0043 | val_loss 28.348 | entropie 2.560 | KL 0.0014 | clip 0.012 | var.expl 0.712
+   ↻ PPO attacker update #4280 | pol_loss 0.0001 | val_loss 80.538 | entropie 1.396 | KL 0.0006 | clip 0.000 | var.expl -0.215
+── P3 ep 4225 | moy. 25 derniers épisodes | TTC  47.6s | succès défense 0.84 | R_atk    -1.3 | R_def    19.3 | capt  5.7 | inval  3.4 | lat 41.7 ms | reconf 10.84 ms | res 0.263 | scan 0.39 expl 0.31 |  59.7 min
+   ↻ PPO defender update #2900 | pol_loss -0.0128 | val_loss 59.314 | entropie 2.545 | KL 0.0064 | clip 0.171 | var.expl 0.090
+   ↻ PPO attacker update #4290 | pol_loss -0.0182 | val_loss 151.400 | entropie 1.375 | KL 0.0093 | clip 0.046 | var.expl -0.034
+   ↻ PPO defender update #2910 | pol_loss -0.0160 | val_loss 58.706 | entropie 2.502 | KL 0.0057 | clip 0.132 | var.expl 0.205
+   ↻ PPO attacker update #4300 | pol_loss -0.0029 | val_loss 288.641 | entropie 1.342 | KL 0.0028 | clip 0.004 | var.expl 0.008
+── P3 ep 4250 | moy. 25 derniers épisodes | TTC  37.8s | succès défense 0.60 | R_atk    16.3 | R_def     9.5 | capt  4.2 | inval  2.8 | lat 41.7 ms | reconf 10.60 ms | res 0.220 | scan 0.37 expl 0.33 |  60.0 min
+   ↻ PPO defender update #2920 | pol_loss -0.0048 | val_loss 50.095 | entropie 2.542 | KL 0.0059 | clip 0.137 | var.expl 0.100
+   ↻ PPO attacker update #4310 | pol_loss -0.0239 | val_loss 181.707 | entropie 1.390 | KL 0.0228 | clip 0.143 | var.expl 0.019
+   ↻ PPO attacker update #4320 | pol_loss -0.0120 | val_loss 197.056 | entropie 1.355 | KL 0.0112 | clip 0.078 | var.expl 0.081
+   ↻ PPO defender update #2930 | pol_loss -0.0027 | val_loss 112.393 | entropie 2.584 | KL 0.0006 | clip 0.004 | var.expl 0.116
+── P3 ep 4275 | moy. 25 derniers épisodes | TTC  39.6s | succès défense 0.60 | R_atk    16.4 | R_def    10.6 | capt  4.6 | inval  2.5 | lat 41.7 ms | reconf 10.56 ms | res 0.246 | scan 0.39 expl 0.30 |  60.3 min
+   ↻ PPO attacker update #4330 | pol_loss -0.0074 | val_loss 213.091 | entropie 1.253 | KL 0.0037 | clip 0.014 | var.expl 0.092
+   ↻ PPO defender update #2940 | pol_loss -0.0135 | val_loss 66.551 | entropie 2.594 | KL 0.0064 | clip 0.196 | var.expl 0.140
+   ↻ PPO attacker update #4340 | pol_loss 0.0009 | val_loss 375.406 | entropie 1.213 | KL 0.0010 | clip 0.000 | var.expl 0.030
+   ↻ PPO defender update #2950 | pol_loss -0.0052 | val_loss 92.137 | entropie 2.587 | KL 0.0023 | clip 0.040 | var.expl 0.179
+── P3 ep 4300 | moy. 25 derniers épisodes | TTC  38.0s | succès défense 0.48 | R_atk    21.8 | R_def     7.4 | capt  4.2 | inval  2.4 | lat 41.6 ms | reconf 10.56 ms | res 0.242 | scan 0.40 expl 0.30 |  60.6 min
+   ↻ PPO attacker update #4350 | pol_loss -0.0114 | val_loss 205.010 | entropie 1.257 | KL 0.0094 | clip 0.040 | var.expl 0.056
+   ↻ PPO defender update #2960 | pol_loss -0.0188 | val_loss 64.296 | entropie 2.567 | KL 0.0078 | clip 0.206 | var.expl 0.189
+   ↻ PPO attacker update #4360 | pol_loss -0.0192 | val_loss 146.569 | entropie 1.364 | KL 0.0089 | clip 0.038 | var.expl -0.003
+── P3 ep 4325 | moy. 25 derniers épisodes | TTC  44.1s | succès défense 0.68 | R_atk     9.7 | R_def    14.2 | capt  4.8 | inval  3.1 | lat 41.7 ms | reconf 10.91 ms | res 0.256 | scan 0.38 expl 0.32 |  60.9 min
+   ↻ PPO defender update #2970 | pol_loss -0.0107 | val_loss 63.580 | entropie 2.572 | KL 0.0044 | clip 0.204 | var.expl 0.002
+   ↻ PPO attacker update #4370 | pol_loss -0.0044 | val_loss 295.010 | entropie 1.185 | KL 0.0018 | clip 0.003 | var.expl 0.025
+   ↻ PPO defender update #2980 | pol_loss -0.0095 | val_loss 77.128 | entropie 2.575 | KL 0.0052 | clip 0.077 | var.expl 0.064
+   ↻ PPO attacker update #4380 | pol_loss -0.0189 | val_loss 224.904 | entropie 1.208 | KL 0.0060 | clip 0.022 | var.expl -0.032
+── P3 ep 4350 | moy. 25 derniers épisodes | TTC  39.1s | succès défense 0.52 | R_atk    18.6 | R_def     8.3 | capt  3.8 | inval  2.2 | lat 41.7 ms | reconf 10.73 ms | res 0.244 | scan 0.36 expl 0.37 |  61.2 min
+   ↻ PPO defender update #2990 | pol_loss -0.0048 | val_loss 84.848 | entropie 2.657 | KL 0.0029 | clip 0.081 | var.expl 0.137
+   ↻ PPO attacker update #4390 | pol_loss -0.0061 | val_loss 296.885 | entropie 1.186 | KL 0.0033 | clip 0.009 | var.expl 0.032
+   ↻ PPO defender update #3000 | pol_loss -0.0034 | val_loss 55.094 | entropie 2.636 | KL 0.0033 | clip 0.088 | var.expl 0.128
+   ↻ PPO attacker update #4400 | pol_loss -0.0039 | val_loss 131.499 | entropie 1.297 | KL 0.0010 | clip 0.001 | var.expl -0.007
+── P3 ep 4375 | moy. 25 derniers épisodes | TTC  38.8s | succès défense 0.56 | R_atk    16.5 | R_def     9.7 | capt  4.8 | inval  2.6 | lat 41.7 ms | reconf 10.61 ms | res 0.238 | scan 0.42 expl 0.30 |  61.5 min
+   ↻ PPO defender update #3010 | pol_loss -0.0023 | val_loss 34.827 | entropie 2.631 | KL 0.0002 | clip 0.002 | var.expl 0.310
+   ↻ PPO attacker update #4410 | pol_loss -0.0093 | val_loss 192.265 | entropie 1.390 | KL 0.0025 | clip 0.005 | var.expl -0.071
+   ↻ PPO defender update #3020 | pol_loss -0.0118 | val_loss 46.590 | entropie 2.572 | KL 0.0048 | clip 0.141 | var.expl 0.297
+   ↻ PPO attacker update #4420 | pol_loss -0.0036 | val_loss 310.593 | entropie 1.310 | KL 0.0015 | clip 0.002 | var.expl 0.077
+── P3 ep 4400 | moy. 25 derniers épisodes | TTC  42.1s | succès défense 0.60 | R_atk    13.2 | R_def    11.6 | capt  4.7 | inval  2.9 | lat 41.7 ms | reconf 10.71 ms | res 0.259 | scan 0.38 expl 0.33 |  61.8 min
+   ↻ PPO defender update #3030 | pol_loss -0.0085 | val_loss 70.256 | entropie 2.570 | KL 0.0051 | clip 0.104 | var.expl 0.073
+   ↻ PPO attacker update #4430 | pol_loss -0.0116 | val_loss 149.624 | entropie 1.332 | KL 0.0017 | clip 0.003 | var.expl -0.033
+   ↻ PPO defender update #3040 | pol_loss -0.0083 | val_loss 38.300 | entropie 2.596 | KL 0.0018 | clip 0.010 | var.expl 0.295
+   ↻ PPO attacker update #4440 | pol_loss -0.0095 | val_loss 125.311 | entropie 1.337 | KL 0.0028 | clip 0.010 | var.expl -0.019
+   ↻ PPO defender update #3050 | pol_loss -0.0024 | val_loss 20.163 | entropie 2.664 | KL 0.0019 | clip 0.010 | var.expl 0.463
+── P3 ep 4425 | moy. 25 derniers épisodes | TTC  45.9s | succès défense 0.84 | R_atk     1.3 | R_def    17.9 | capt  6.3 | inval  3.2 | lat 41.7 ms | reconf 10.65 ms | res 0.261 | scan 0.36 expl 0.30 |  62.2 min
+   ↻ PPO defender update #3060 | pol_loss -0.0115 | val_loss 30.744 | entropie 2.668 | KL 0.0057 | clip 0.173 | var.expl 0.386
+   ↻ PPO attacker update #4450 | pol_loss -0.0036 | val_loss 79.703 | entropie 1.290 | KL 0.0010 | clip 0.000 | var.expl 0.131
+   ↻ PPO attacker update #4460 | pol_loss -0.0150 | val_loss 186.498 | entropie 1.402 | KL 0.0074 | clip 0.037 | var.expl 0.106
+   ↻ PPO defender update #3070 | pol_loss -0.0084 | val_loss 90.011 | entropie 2.703 | KL 0.0070 | clip 0.143 | var.expl 0.052
+── P3 ep 4450 | moy. 25 derniers épisodes | TTC  42.2s | succès défense 0.68 | R_atk    12.0 | R_def    13.6 | capt  4.5 | inval  3.0 | lat 41.7 ms | reconf 10.63 ms | res 0.257 | scan 0.40 expl 0.30 |  62.5 min
+   ↻ PPO attacker update #4470 | pol_loss -0.0192 | val_loss 127.315 | entropie 1.434 | KL 0.0222 | clip 0.068 | var.expl 0.026
+   ↻ PPO defender update #3080 | pol_loss -0.0109 | val_loss 58.491 | entropie 2.727 | KL 0.0045 | clip 0.084 | var.expl 0.149
+   ↻ PPO attacker update #4480 | pol_loss -0.0141 | val_loss 86.576 | entropie 1.322 | KL 0.0073 | clip 0.040 | var.expl -0.244
+   ↻ PPO defender update #3090 | pol_loss -0.0085 | val_loss 43.119 | entropie 2.722 | KL 0.0078 | clip 0.188 | var.expl 0.035
+── P3 ep 4475 | moy. 25 derniers épisodes | TTC  43.4s | succès défense 0.72 | R_atk     9.1 | R_def    14.5 | capt  5.4 | inval  2.9 | lat 41.6 ms | reconf 10.81 ms | res 0.255 | scan 0.38 expl 0.31 |  62.8 min
+   ↻ PPO attacker update #4490 | pol_loss -0.0140 | val_loss 226.527 | entropie 1.287 | KL 0.0069 | clip 0.031 | var.expl -0.022
+   ↻ PPO defender update #3100 | pol_loss -0.0029 | val_loss 98.856 | entropie 2.756 | KL 0.0008 | clip 0.002 | var.expl 0.047
+   ↻ PPO attacker update #4500 | pol_loss -0.0111 | val_loss 211.698 | entropie 1.316 | KL 0.0061 | clip 0.026 | var.expl -0.008
+── P3 ep 4500 | moy. 25 derniers épisodes | TTC  43.5s | succès défense 0.60 | R_atk    15.0 | R_def    12.3 | capt  5.0 | inval  2.9 | lat 41.7 ms | reconf 10.88 ms | res 0.253 | scan 0.38 expl 0.35 |  63.2 min
+   ↻ PPO defender update #3110 | pol_loss -0.0146 | val_loss 55.581 | entropie 2.766 | KL 0.0044 | clip 0.089 | var.expl 0.117
+   ↻ PPO attacker update #4510 | pol_loss -0.0094 | val_loss 96.210 | entropie 1.421 | KL 0.0038 | clip 0.005 | var.expl 0.111
+   ↻ PPO defender update #3120 | pol_loss -0.0133 | val_loss 37.712 | entropie 2.802 | KL 0.0048 | clip 0.100 | var.expl 0.289
+   ↻ PPO attacker update #4520 | pol_loss -0.0256 | val_loss 200.530 | entropie 1.499 | KL 0.0269 | clip 0.102 | var.expl 0.043
+   ↻ PPO defender update #3130 | pol_loss -0.0136 | val_loss 56.704 | entropie 2.762 | KL 0.0059 | clip 0.149 | var.expl 0.196
+── P3 ep 4525 | moy. 25 derniers épisodes | TTC  39.1s | succès défense 0.64 | R_atk    13.3 | R_def    11.2 | capt  4.1 | inval  2.2 | lat 41.8 ms | reconf 10.81 ms | res 0.236 | scan 0.38 expl 0.33 |  63.5 min
+   ↻ PPO attacker update #4530 | pol_loss -0.0021 | val_loss 108.392 | entropie 1.515 | KL 0.0019 | clip 0.000 | var.expl 0.142
+   ↻ PPO defender update #3140 | pol_loss -0.0154 | val_loss 46.907 | entropie 2.807 | KL 0.0051 | clip 0.108 | var.expl 0.186
+   ↻ PPO attacker update #4540 | pol_loss -0.0130 | val_loss 254.440 | entropie 1.250 | KL 0.0049 | clip 0.010 | var.expl 0.062
+   ↻ PPO defender update #3150 | pol_loss -0.0036 | val_loss 103.263 | entropie 2.807 | KL 0.0023 | clip 0.052 | var.expl 0.055
+── P3 ep 4550 | moy. 25 derniers épisodes | TTC  37.4s | succès défense 0.48 | R_atk    22.4 | R_def     6.9 | capt  2.8 | inval  2.6 | lat 41.7 ms | reconf 11.03 ms | res 0.228 | scan 0.39 expl 0.37 |  63.8 min
+   ↻ PPO attacker update #4550 | pol_loss -0.0013 | val_loss 301.094 | entropie 1.264 | KL 0.0010 | clip 0.001 | var.expl 0.108
+   ↻ PPO defender update #3160 | pol_loss -0.0091 | val_loss 69.895 | entropie 2.739 | KL 0.0029 | clip 0.089 | var.expl 0.085
+── P3 ep 4575 | moy. 25 derniers épisodes | TTC  36.8s | succès défense 0.52 | R_atk    20.7 | R_def     7.3 | capt  3.8 | inval  2.6 | lat 41.7 ms | reconf 10.76 ms | res 0.229 | scan 0.37 expl 0.33 |  64.1 min
+   ↻ PPO attacker update #4560 | pol_loss -0.0041 | val_loss 299.880 | entropie 1.459 | KL 0.0008 | clip 0.000 | var.expl -0.053
+   ↻ PPO defender update #3170 | pol_loss -0.0121 | val_loss 84.082 | entropie 2.736 | KL 0.0062 | clip 0.110 | var.expl -0.004
+   ↻ PPO attacker update #4570 | pol_loss -0.0241 | val_loss 170.294 | entropie 1.306 | KL 0.0094 | clip 0.034 | var.expl -0.076
+   ↻ PPO defender update #3180 | pol_loss -0.0054 | val_loss 50.354 | entropie 2.775 | KL 0.0021 | clip 0.015 | var.expl 0.024
+── P3 ep 4600 | moy. 25 derniers épisodes | TTC  40.5s | succès défense 0.68 | R_atk    12.4 | R_def    12.1 | capt  3.7 | inval  2.4 | lat 41.7 ms | reconf 10.80 ms | res 0.243 | scan 0.36 expl 0.36 |  64.4 min
+   ↻ PPO attacker update #4580 | pol_loss -0.0212 | val_loss 198.732 | entropie 1.399 | KL 0.0101 | clip 0.040 | var.expl 0.098
+   ↻ PPO defender update #3190 | pol_loss -0.0141 | val_loss 71.728 | entropie 2.739 | KL 0.0038 | clip 0.092 | var.expl 0.105
+   ↻ PPO defender update #3200 | pol_loss -0.0025 | val_loss 26.275 | entropie 2.832 | KL 0.0019 | clip 0.042 | var.expl 0.584
+── P3 ep 4625 | moy. 25 derniers épisodes | TTC  38.5s | succès défense 0.60 | R_atk    15.9 | R_def    10.0 | capt  4.6 | inval  2.2 | lat 41.6 ms | reconf 11.02 ms | res 0.233 | scan 0.40 expl 0.31 |  64.7 min
+   ↻ PPO attacker update #4590 | pol_loss -0.0088 | val_loss 164.193 | entropie 1.510 | KL 0.0085 | clip 0.030 | var.expl 0.101
+   ↻ PPO defender update #3210 | pol_loss -0.0111 | val_loss 65.642 | entropie 2.780 | KL 0.0027 | clip 0.041 | var.expl 0.039
+   ↻ PPO attacker update #4600 | pol_loss -0.0175 | val_loss 196.540 | entropie 1.404 | KL 0.0081 | clip 0.034 | var.expl 0.089
+── P3 ep 4650 | moy. 25 derniers épisodes | TTC  37.2s | succès défense 0.56 | R_atk    17.4 | R_def     8.4 | capt  3.4 | inval  2.5 | lat 41.6 ms | reconf 10.68 ms | res 0.231 | scan 0.41 expl 0.33 |  65.0 min
+   ↻ PPO defender update #3220 | pol_loss -0.0162 | val_loss 51.633 | entropie 2.806 | KL 0.0066 | clip 0.121 | var.expl 0.168
+   ↻ PPO attacker update #4610 | pol_loss -0.0163 | val_loss 225.757 | entropie 1.444 | KL 0.0117 | clip 0.052 | var.expl 0.013
+   ↻ PPO attacker update #4620 | pol_loss -0.0107 | val_loss 211.197 | entropie 1.292 | KL 0.0097 | clip 0.041 | var.expl 0.100
+   ↻ PPO defender update #3230 | pol_loss -0.0154 | val_loss 63.757 | entropie 2.812 | KL 0.0046 | clip 0.096 | var.expl 0.094
+── P3 ep 4675 | moy. 25 derniers épisodes | TTC  41.8s | succès défense 0.72 | R_atk     8.4 | R_def    14.1 | capt  4.8 | inval  2.5 | lat 41.7 ms | reconf 10.84 ms | res 0.239 | scan 0.40 expl 0.33 |  65.3 min
+   ↻ PPO attacker update #4630 | pol_loss -0.0113 | val_loss 164.562 | entropie 1.343 | KL 0.0040 | clip 0.007 | var.expl 0.101
+   ↻ PPO defender update #3240 | pol_loss -0.0098 | val_loss 42.324 | entropie 2.832 | KL 0.0034 | clip 0.087 | var.expl 0.244
+   ↻ PPO attacker update #4640 | pol_loss -0.0105 | val_loss 117.661 | entropie 1.236 | KL 0.0054 | clip 0.018 | var.expl 0.075
+   ↻ PPO defender update #3250 | pol_loss -0.0094 | val_loss 55.424 | entropie 2.831 | KL 0.0019 | clip 0.025 | var.expl 0.261
+   ↻ PPO attacker update #4650 | pol_loss -0.0115 | val_loss 124.420 | entropie 1.296 | KL 0.0052 | clip 0.012 | var.expl 0.062
+── P3 ep 4700 | moy. 25 derniers épisodes | TTC  41.2s | succès défense 0.68 | R_atk    11.1 | R_def    13.0 | capt  4.0 | inval  2.7 | lat 41.6 ms | reconf 11.03 ms | res 0.233 | scan 0.38 expl 0.35 |  65.7 min
+   ↻ PPO defender update #3260 | pol_loss -0.0116 | val_loss 69.794 | entropie 2.809 | KL 0.0031 | clip 0.053 | var.expl 0.049
+   ↻ PPO attacker update #4660 | pol_loss -0.0215 | val_loss 154.474 | entropie 1.282 | KL 0.0204 | clip 0.112 | var.expl 0.116
+   ↻ PPO defender update #3270 | pol_loss -0.0138 | val_loss 72.230 | entropie 2.839 | KL 0.0043 | clip 0.091 | var.expl 0.081
+── P3 ep 4725 | moy. 25 derniers épisodes | TTC  38.5s | succès défense 0.60 | R_atk    14.7 | R_def     9.8 | capt  4.9 | inval  2.6 | lat 41.7 ms | reconf 10.93 ms | res 0.240 | scan 0.39 expl 0.31 |  66.0 min
+   ↻ PPO attacker update #4670 | pol_loss -0.0101 | val_loss 140.732 | entropie 1.272 | KL 0.0059 | clip 0.020 | var.expl 0.028
+   ↻ PPO attacker update #4680 | pol_loss -0.0049 | val_loss 89.299 | entropie 1.186 | KL 0.0038 | clip 0.009 | var.expl 0.184
+   ↻ PPO defender update #3280 | pol_loss -0.0105 | val_loss 83.488 | entropie 2.752 | KL 0.0053 | clip 0.132 | var.expl -0.055
+── P3 ep 4750 | moy. 25 derniers épisodes | TTC  38.5s | succès défense 0.64 | R_atk    13.5 | R_def    10.8 | capt  3.8 | inval  2.6 | lat 41.6 ms | reconf 11.08 ms | res 0.219 | scan 0.39 expl 0.35 |  66.3 min
+   ↻ PPO attacker update #4690 | pol_loss -0.0099 | val_loss 146.348 | entropie 1.254 | KL 0.0065 | clip 0.025 | var.expl -0.012
+   ↻ PPO defender update #3290 | pol_loss -0.0108 | val_loss 60.262 | entropie 2.733 | KL 0.0046 | clip 0.109 | var.expl 0.140
+   ↻ PPO attacker update #4700 | pol_loss -0.0027 | val_loss 422.999 | entropie 1.247 | KL 0.0012 | clip 0.000 | var.expl -0.020
+   ↻ PPO defender update #3300 | pol_loss -0.0051 | val_loss 81.030 | entropie 2.711 | KL 0.0027 | clip 0.054 | var.expl 0.145
+── P3 ep 4775 | moy. 25 derniers épisodes | TTC  40.5s | succès défense 0.56 | R_atk    18.2 | R_def     9.9 | capt  4.1 | inval  2.7 | lat 41.7 ms | reconf 10.82 ms | res 0.231 | scan 0.38 expl 0.32 |  66.6 min
+   ↻ PPO attacker update #4710 | pol_loss -0.0173 | val_loss 149.793 | entropie 1.296 | KL 0.0106 | clip 0.043 | var.expl -0.011
+   ↻ PPO defender update #3310 | pol_loss -0.0135 | val_loss 62.182 | entropie 2.727 | KL 0.0035 | clip 0.061 | var.expl 0.144
+   ↻ PPO attacker update #4720 | pol_loss -0.0007 | val_loss 278.424 | entropie 1.069 | KL 0.0025 | clip 0.003 | var.expl 0.069
+   ↻ PPO defender update #3320 | pol_loss -0.0150 | val_loss 64.043 | entropie 2.698 | KL 0.0042 | clip 0.080 | var.expl 0.088
+── P3 ep 4800 | moy. 25 derniers épisodes | TTC  34.2s | succès défense 0.48 | R_atk    24.8 | R_def     4.9 | capt  3.5 | inval  2.2 | lat 41.6 ms | reconf 10.81 ms | res 0.221 | scan 0.35 expl 0.36 |  66.9 min
+   ↻ PPO attacker update #4730 | pol_loss -0.0039 | val_loss 320.042 | entropie 1.106 | KL 0.0010 | clip 0.000 | var.expl 0.075
+   ↻ PPO defender update #3330 | pol_loss -0.0027 | val_loss 26.073 | entropie 2.751 | KL 0.0016 | clip 0.022 | var.expl 0.372
+   ↻ PPO attacker update #4740 | pol_loss -0.0136 | val_loss 171.336 | entropie 1.201 | KL 0.0098 | clip 0.060 | var.expl -0.039
+── P3 ep 4825 | moy. 25 derniers épisodes | TTC  40.8s | succès défense 0.60 | R_atk    14.2 | R_def    10.8 | capt  5.1 | inval  2.1 | lat 41.7 ms | reconf 10.64 ms | res 0.257 | scan 0.39 expl 0.34 |  67.2 min
+   ↻ PPO defender update #3340 | pol_loss -0.0021 | val_loss 145.904 | entropie 2.731 | KL 0.0005 | clip 0.000 | var.expl 0.046
+   ↻ PPO attacker update #4750 | pol_loss 0.0015 | val_loss 405.938 | entropie 1.158 | KL 0.0016 | clip 0.003 | var.expl 0.050
+   ↻ PPO defender update #3350 | pol_loss -0.0086 | val_loss 85.876 | entropie 2.759 | KL 0.0024 | clip 0.020 | var.expl -0.006
+── P3 ep 4850 | moy. 25 derniers épisodes | TTC  36.9s | succès défense 0.60 | R_atk    15.3 | R_def     9.3 | capt  3.2 | inval  2.5 | lat 41.8 ms | reconf 10.90 ms | res 0.228 | scan 0.40 expl 0.35 |  67.4 min
+   ↻ PPO attacker update #4760 | pol_loss -0.0159 | val_loss 227.555 | entropie 0.997 | KL 0.0113 | clip 0.049 | var.expl 0.054
+   ↻ PPO defender update #3360 | pol_loss -0.0160 | val_loss 77.458 | entropie 2.742 | KL 0.0042 | clip 0.168 | var.expl 0.043
+   ↻ PPO attacker update #4770 | pol_loss -0.0063 | val_loss 270.645 | entropie 1.194 | KL 0.0029 | clip 0.003 | var.expl 0.087
+── P3 ep 4875 | moy. 25 derniers épisodes | TTC  32.7s | succès défense 0.44 | R_atk    25.2 | R_def     3.5 | capt  3.2 | inval  2.2 | lat 41.7 ms | reconf 11.14 ms | res 0.211 | scan 0.36 expl 0.34 |  67.7 min
+   ↻ PPO defender update #3370 | pol_loss -0.0128 | val_loss 83.181 | entropie 2.771 | KL 0.0055 | clip 0.186 | var.expl 0.091
+   ↻ PPO attacker update #4780 | pol_loss -0.0075 | val_loss 336.039 | entropie 1.125 | KL 0.0018 | clip 0.004 | var.expl 0.003
+   ↻ PPO defender update #3380 | pol_loss -0.0058 | val_loss 60.945 | entropie 2.756 | KL 0.0034 | clip 0.110 | var.expl 0.048
+   ↻ PPO attacker update #4790 | pol_loss -0.0071 | val_loss 255.436 | entropie 1.115 | KL 0.0019 | clip 0.003 | var.expl 0.062
+   ↻ PPO defender update #3390 | pol_loss -0.0110 | val_loss 88.130 | entropie 2.710 | KL 0.0040 | clip 0.094 | var.expl 0.078
+── P3 ep 4900 | moy. 25 derniers épisodes | TTC  39.1s | succès défense 0.52 | R_atk    19.0 | R_def     8.2 | capt  4.0 | inval  2.7 | lat 41.7 ms | reconf 10.86 ms | res 0.240 | scan 0.38 expl 0.34 |  68.0 min
+   ↻ PPO attacker update #4800 | pol_loss -0.0169 | val_loss 170.737 | entropie 1.214 | KL 0.0115 | clip 0.053 | var.expl 0.008
+   ↻ PPO defender update #3400 | pol_loss -0.0140 | val_loss 45.092 | entropie 2.734 | KL 0.0054 | clip 0.104 | var.expl 0.181
+   ↻ PPO attacker update #4810 | pol_loss -0.0081 | val_loss 190.658 | entropie 1.120 | KL 0.0041 | clip 0.007 | var.expl 0.114
+── P3 ep 4925 | moy. 25 derniers épisodes | TTC  39.7s | succès défense 0.68 | R_atk    11.8 | R_def    11.8 | capt  4.6 | inval  2.8 | lat 41.7 ms | reconf 10.91 ms | res 0.232 | scan 0.37 expl 0.31 |  68.3 min
+   ↻ PPO defender update #3410 | pol_loss -0.0053 | val_loss 113.264 | entropie 2.565 | KL 0.0026 | clip 0.029 | var.expl 0.048
+   ↻ PPO attacker update #4820 | pol_loss -0.0084 | val_loss 235.942 | entropie 1.145 | KL 0.0086 | clip 0.029 | var.expl 0.117
+   ↻ PPO defender update #3420 | pol_loss -0.0141 | val_loss 53.518 | entropie 2.569 | KL 0.0075 | clip 0.229 | var.expl 0.194
+   ↻ PPO attacker update #4830 | pol_loss -0.0104 | val_loss 215.164 | entropie 1.102 | KL 0.0045 | clip 0.012 | var.expl 0.005
+── P3 ep 4950 | moy. 25 derniers épisodes | TTC  37.9s | succès défense 0.52 | R_atk    18.4 | R_def     8.0 | capt  5.0 | inval  2.6 | lat 41.6 ms | reconf 10.82 ms | res 0.235 | scan 0.39 expl 0.30 |  68.7 min
+   ↻ PPO defender update #3430 | pol_loss -0.0100 | val_loss 76.133 | entropie 2.548 | KL 0.0026 | clip 0.066 | var.expl -0.012
+   ↻ PPO attacker update #4840 | pol_loss -0.0101 | val_loss 209.837 | entropie 1.065 | KL 0.0034 | clip 0.008 | var.expl 0.107
+   ↻ PPO defender update #3440 | pol_loss -0.0137 | val_loss 48.312 | entropie 2.548 | KL 0.0046 | clip 0.211 | var.expl 0.149
+── P3 ep 4975 | moy. 25 derniers épisodes | TTC  39.4s | succès défense 0.68 | R_atk    10.5 | R_def    11.3 | capt  5.0 | inval  2.6 | lat 41.7 ms | reconf 10.64 ms | res 0.241 | scan 0.35 expl 0.34 |  68.9 min
+   ↻ PPO attacker update #4850 | pol_loss -0.0143 | val_loss 215.229 | entropie 0.934 | KL 0.0117 | clip 0.066 | var.expl 0.099
+   ↻ PPO defender update #3450 | pol_loss -0.0151 | val_loss 64.544 | entropie 2.541 | KL 0.0065 | clip 0.268 | var.expl 0.026
+   ↻ PPO attacker update #4860 | pol_loss -0.0046 | val_loss 98.256 | entropie 1.137 | KL 0.0040 | clip 0.015 | var.expl 0.054
+── P3 ep 5000 | moy. 25 derniers épisodes | TTC  40.2s | succès défense 0.64 | R_atk    13.1 | R_def    11.1 | capt  4.0 | inval  2.8 | lat 41.8 ms | reconf 10.69 ms | res 0.254 | scan 0.37 expl 0.35 |  69.3 min
+   ↻ PPO defender update #3460 | pol_loss -0.0119 | val_loss 64.261 | entropie 2.497 | KL 0.0032 | clip 0.132 | var.expl 0.018
+   ↻ PPO attacker update #4870 | pol_loss -0.0057 | val_loss 130.668 | entropie 1.121 | KL 0.0033 | clip 0.010 | var.expl 0.126
+   ↻ PPO defender update #3470 | pol_loss -0.0138 | val_loss 51.849 | entropie 2.502 | KL 0.0058 | clip 0.155 | var.expl 0.172
+   ↻ PPO attacker update #4880 | pol_loss -0.0075 | val_loss 155.101 | entropie 1.205 | KL 0.0048 | clip 0.014 | var.expl 0.027
+── P3 ep 5025 | moy. 25 derniers épisodes | TTC  42.5s | succès défense 0.72 | R_atk    10.4 | R_def    13.8 | capt  5.6 | inval  2.5 | lat 41.7 ms | reconf 10.48 ms | res 0.253 | scan 0.37 expl 0.31 |  69.6 min
+   ↻ PPO defender update #3480 | pol_loss -0.0147 | val_loss 52.638 | entropie 2.613 | KL 0.0049 | clip 0.209 | var.expl 0.052
+   ↻ PPO attacker update #4890 | pol_loss -0.0098 | val_loss 207.353 | entropie 1.079 | KL 0.0048 | clip 0.011 | var.expl 0.032
+   ↻ PPO defender update #3490 | pol_loss -0.0119 | val_loss 60.458 | entropie 2.552 | KL 0.0042 | clip 0.139 | var.expl 0.136
+   ↻ PPO attacker update #4900 | pol_loss -0.0177 | val_loss 254.763 | entropie 1.177 | KL 0.0182 | clip 0.121 | var.expl 0.039
+── P3 ep 5050 | moy. 25 derniers épisodes | TTC  39.2s | succès défense 0.64 | R_atk    11.8 | R_def    11.1 | capt  4.9 | inval  2.4 | lat 41.7 ms | reconf 10.63 ms | res 0.251 | scan 0.40 expl 0.31 |  69.9 min
+   ↻ PPO defender update #3500 | pol_loss -0.0179 | val_loss 44.642 | entropie 2.457 | KL 0.0123 | clip 0.343 | var.expl 0.214
+   ↻ PPO attacker update #4910 | pol_loss -0.0033 | val_loss 87.807 | entropie 1.117 | KL 0.0022 | clip 0.001 | var.expl 0.015
+   ↻ PPO defender update #3510 | pol_loss -0.0120 | val_loss 26.524 | entropie 2.526 | KL 0.0036 | clip 0.092 | var.expl 0.379
+   ↻ PPO attacker update #4920 | pol_loss -0.0103 | val_loss 128.666 | entropie 1.227 | KL 0.0089 | clip 0.040 | var.expl -0.027
+── P3 ep 5075 | moy. 25 derniers épisodes | TTC  46.2s | succès défense 0.80 | R_atk     2.3 | R_def    17.8 | capt  5.4 | inval  3.1 | lat 41.7 ms | reconf 10.50 ms | res 0.266 | scan 0.40 expl 0.32 |  70.3 min
+   ↻ PPO defender update #3520 | pol_loss -0.0099 | val_loss 45.127 | entropie 2.445 | KL 0.0031 | clip 0.062 | var.expl 0.365
+   ↻ PPO attacker update #4930 | pol_loss -0.0057 | val_loss 219.820 | entropie 1.119 | KL 0.0041 | clip 0.009 | var.expl 0.063
+   ↻ PPO defender update #3530 | pol_loss -0.0076 | val_loss 89.135 | entropie 2.531 | KL 0.0030 | clip 0.091 | var.expl 0.077
+   ↻ PPO attacker update #4940 | pol_loss -0.0204 | val_loss 160.949 | entropie 1.263 | KL 0.0215 | clip 0.102 | var.expl 0.137
+── P3 ep 5100 | moy. 25 derniers épisodes | TTC  37.7s | succès défense 0.64 | R_atk    15.9 | R_def    10.2 | capt  4.1 | inval  2.2 | lat 41.7 ms | reconf 10.04 ms | res 0.249 | scan 0.37 expl 0.34 |  70.6 min
+   ↻ PPO defender update #3540 | pol_loss -0.0034 | val_loss 18.008 | entropie 2.532 | KL 0.0015 | clip 0.023 | var.expl 0.760
+   ↻ PPO attacker update #4950 | pol_loss -0.0013 | val_loss 73.183 | entropie 1.249 | KL 0.0051 | clip 0.016 | var.expl 0.095
+   ↻ PPO defender update #3550 | pol_loss -0.0015 | val_loss 157.070 | entropie 2.490 | KL 0.0005 | clip 0.000 | var.expl -0.062
+── P3 ep 5125 | moy. 25 derniers épisodes | TTC  35.2s | succès défense 0.52 | R_atk    21.4 | R_def     6.6 | capt  3.0 | inval  2.4 | lat 41.7 ms | reconf 10.78 ms | res 0.234 | scan 0.39 expl 0.34 |  70.8 min
+   ↻ PPO attacker update #4960 | pol_loss -0.0042 | val_loss 457.160 | entropie 1.193 | KL 0.0015 | clip 0.000 | var.expl 0.059
+   ↻ PPO defender update #3560 | pol_loss -0.0139 | val_loss 67.459 | entropie 2.535 | KL 0.0029 | clip 0.090 | var.expl 0.021
+   ↻ PPO attacker update #4970 | pol_loss -0.0141 | val_loss 180.429 | entropie 1.196 | KL 0.0095 | clip 0.043 | var.expl 0.043
+   ↻ PPO defender update #3570 | pol_loss -0.0172 | val_loss 57.888 | entropie 2.575 | KL 0.0076 | clip 0.236 | var.expl 0.145
+── P3 ep 5150 | moy. 25 derniers épisodes | TTC  40.1s | succès défense 0.60 | R_atk    16.8 | R_def    10.5 | capt  3.9 | inval  2.5 | lat 41.7 ms | reconf 10.48 ms | res 0.264 | scan 0.39 expl 0.35 |  71.2 min
+   ↻ PPO attacker update #4980 | pol_loss -0.0043 | val_loss 252.825 | entropie 1.303 | KL 0.0030 | clip 0.010 | var.expl 0.120
+   ↻ PPO defender update #3580 | pol_loss -0.0168 | val_loss 66.501 | entropie 2.553 | KL 0.0053 | clip 0.204 | var.expl 0.175
+   ↻ PPO attacker update #4990 | pol_loss -0.0054 | val_loss 280.124 | entropie 1.181 | KL 0.0012 | clip 0.000 | var.expl 0.060
+── P3 ep 5175 | moy. 25 derniers épisodes | TTC  38.0s | succès défense 0.60 | R_atk    16.9 | R_def     9.9 | capt  4.1 | inval  2.2 | lat 41.6 ms | reconf 10.42 ms | res 0.246 | scan 0.39 expl 0.32 |  71.5 min
+   ↻ PPO attacker update #5000 | pol_loss -0.0106 | val_loss 103.311 | entropie 1.253 | KL 0.0041 | clip 0.011 | var.expl 0.184
+   ↻ PPO defender update #3590 | pol_loss -0.0087 | val_loss 51.579 | entropie 2.534 | KL 0.0038 | clip 0.096 | var.expl 0.110
+   ↻ PPO attacker update #5010 | pol_loss -0.0147 | val_loss 161.191 | entropie 1.335 | KL 0.0059 | clip 0.018 | var.expl 0.003
+   ↻ PPO defender update #3600 | pol_loss -0.0105 | val_loss 44.103 | entropie 2.613 | KL 0.0041 | clip 0.076 | var.expl 0.137
+   ↻ PPO attacker update #5020 | pol_loss -0.0087 | val_loss 211.274 | entropie 1.192 | KL 0.0046 | clip 0.015 | var.expl -0.003
+── P3 ep 5200 | moy. 25 derniers épisodes | TTC  40.4s | succès défense 0.64 | R_atk    13.0 | R_def    11.7 | capt  5.0 | inval  2.6 | lat 41.7 ms | reconf 10.82 ms | res 0.246 | scan 0.40 expl 0.29 |  71.8 min
+   ↻ PPO defender update #3610 | pol_loss -0.0099 | val_loss 68.312 | entropie 2.616 | KL 0.0028 | clip 0.046 | var.expl 0.269
+   ↻ PPO attacker update #5030 | pol_loss -0.0051 | val_loss 33.641 | entropie 1.367 | KL 0.0016 | clip 0.003 | var.expl -0.214
+   ↻ PPO defender update #3620 | pol_loss -0.0091 | val_loss 28.827 | entropie 2.564 | KL 0.0048 | clip 0.115 | var.expl 0.331
+   ↻ PPO attacker update #5040 | pol_loss -0.0219 | val_loss 153.573 | entropie 1.275 | KL 0.0130 | clip 0.055 | var.expl 0.006
+   ↻ PPO defender update #3630 | pol_loss -0.0094 | val_loss 65.729 | entropie 2.518 | KL 0.0024 | clip 0.043 | var.expl 0.137
+── P3 ep 5225 | moy. 25 derniers épisodes | TTC  44.8s | succès défense 0.80 | R_atk     6.2 | R_def    16.6 | capt  5.4 | inval  2.6 | lat 41.8 ms | reconf 10.65 ms | res 0.263 | scan 0.37 expl 0.33 |  72.2 min
+   ↻ PPO attacker update #5050 | pol_loss -0.0167 | val_loss 115.173 | entropie 1.238 | KL 0.0118 | clip 0.062 | var.expl 0.029
+   ↻ PPO defender update #3640 | pol_loss -0.0050 | val_loss 24.674 | entropie 2.530 | KL 0.0011 | clip 0.018 | var.expl 0.469
+── P3 ep 5250 | moy. 25 derniers épisodes | TTC  39.1s | succès défense 0.56 | R_atk    18.6 | R_def     9.0 | capt  3.9 | inval  2.7 | lat 41.7 ms | reconf 10.74 ms | res 0.246 | scan 0.36 expl 0.35 |  72.5 min
+   ↻ PPO attacker update #5060 | pol_loss -0.0078 | val_loss 265.437 | entropie 1.225 | KL 0.0036 | clip 0.007 | var.expl 0.084
+   ↻ PPO defender update #3650 | pol_loss -0.0036 | val_loss 143.104 | entropie 2.441 | KL 0.0025 | clip 0.054 | var.expl -0.073
+   ↻ PPO defender update #3660 | pol_loss -0.0057 | val_loss 84.264 | entropie 2.479 | KL 0.0016 | clip 0.019 | var.expl 0.140
+   ↻ PPO attacker update #5070 | pol_loss -0.0083 | val_loss 295.873 | entropie 1.239 | KL 0.0027 | clip 0.005 | var.expl 0.015
+── P3 ep 5275 | moy. 25 derniers épisodes | TTC  38.0s | succès défense 0.48 | R_atk    22.7 | R_def     6.8 | capt  3.6 | inval  2.5 | lat 41.6 ms | reconf 10.48 ms | res 0.246 | scan 0.37 expl 0.38 |  72.8 min
+   ↻ PPO attacker update #5080 | pol_loss -0.0037 | val_loss 270.457 | entropie 1.006 | KL 0.0007 | clip 0.000 | var.expl 0.009
+   ↻ PPO defender update #3670 | pol_loss -0.0086 | val_loss 86.133 | entropie 2.406 | KL 0.0025 | clip 0.079 | var.expl 0.148
+   ↻ PPO attacker update #5090 | pol_loss -0.0263 | val_loss 183.281 | entropie 1.252 | KL 0.0141 | clip 0.070 | var.expl 0.029
+   ↻ PPO defender update #3680 | pol_loss -0.0047 | val_loss 60.212 | entropie 2.403 | KL 0.0052 | clip 0.163 | var.expl 0.076
+── P3 ep 5300 | moy. 25 derniers épisodes | TTC  42.0s | succès défense 0.68 | R_atk    10.5 | R_def    13.3 | capt  4.5 | inval  2.8 | lat 41.7 ms | reconf 10.60 ms | res 0.259 | scan 0.41 expl 0.31 |  73.1 min
+   ↻ PPO defender update #3690 | pol_loss -0.0078 | val_loss 58.042 | entropie 2.410 | KL 0.0030 | clip 0.038 | var.expl 0.071
+   ↻ PPO attacker update #5100 | pol_loss -0.0025 | val_loss 152.022 | entropie 1.195 | KL 0.0047 | clip 0.016 | var.expl 0.140
+   ↻ PPO defender update #3700 | pol_loss -0.0054 | val_loss 39.267 | entropie 2.377 | KL 0.0041 | clip 0.076 | var.expl 0.159
+   ↻ PPO attacker update #5110 | pol_loss -0.0126 | val_loss 78.795 | entropie 1.281 | KL 0.0056 | clip 0.015 | var.expl 0.085
+── P3 ep 5325 | moy. 25 derniers épisodes | TTC  40.8s | succès défense 0.68 | R_atk    10.6 | R_def    12.6 | capt  5.7 | inval  2.4 | lat 41.7 ms | reconf 10.33 ms | res 0.260 | scan 0.38 expl 0.28 |  73.4 min
+   ↻ PPO defender update #3710 | pol_loss -0.0088 | val_loss 66.011 | entropie 2.412 | KL 0.0040 | clip 0.111 | var.expl 0.152
+   ↻ PPO attacker update #5120 | pol_loss -0.0067 | val_loss 191.806 | entropie 1.198 | KL 0.0017 | clip 0.004 | var.expl 0.123
+   ↻ PPO defender update #3720 | pol_loss -0.0119 | val_loss 77.475 | entropie 2.420 | KL 0.0037 | clip 0.066 | var.expl 0.055
+   ↻ PPO attacker update #5130 | pol_loss -0.0067 | val_loss 179.182 | entropie 1.124 | KL 0.0021 | clip 0.003 | var.expl 0.046
+── P3 ep 5350 | moy. 25 derniers épisodes | TTC  37.6s | succès défense 0.64 | R_atk    16.1 | R_def     9.8 | capt  4.1 | inval  2.3 | lat 41.7 ms | reconf 10.40 ms | res 0.245 | scan 0.35 expl 0.35 |  73.8 min
+   ↻ PPO defender update #3730 | pol_loss -0.0042 | val_loss 45.691 | entropie 2.463 | KL 0.0016 | clip 0.030 | var.expl 0.207
+   ↻ PPO attacker update #5140 | pol_loss -0.0042 | val_loss 60.174 | entropie 1.272 | KL 0.0020 | clip 0.001 | var.expl 0.094
+   ↻ PPO defender update #3740 | pol_loss -0.0098 | val_loss 34.203 | entropie 2.448 | KL 0.0029 | clip 0.073 | var.expl 0.262
+── P3 ep 5375 | moy. 25 derniers épisodes | TTC  41.2s | succès défense 0.72 | R_atk     9.8 | R_def    13.3 | capt  5.0 | inval  2.1 | lat 41.6 ms | reconf 10.84 ms | res 0.247 | scan 0.35 expl 0.34 |  74.1 min
+   ↻ PPO attacker update #5150 | pol_loss -0.0143 | val_loss 128.460 | entropie 1.299 | KL 0.0055 | clip 0.017 | var.expl -0.022
+   ↻ PPO attacker update #5160 | pol_loss -0.0096 | val_loss 170.823 | entropie 1.106 | KL 0.0061 | clip 0.021 | var.expl 0.083
+   ↻ PPO defender update #3750 | pol_loss -0.0090 | val_loss 66.168 | entropie 2.471 | KL 0.0039 | clip 0.091 | var.expl 0.193
+── P3 ep 5400 | moy. 25 derniers épisodes | TTC  38.4s | succès défense 0.64 | R_atk    13.0 | R_def    10.6 | capt  4.5 | inval  2.0 | lat 41.6 ms | reconf 10.51 ms | res 0.247 | scan 0.37 expl 0.33 |  74.4 min
+   ↻ PPO defender update #3760 | pol_loss -0.0122 | val_loss 51.279 | entropie 2.500 | KL 0.0069 | clip 0.220 | var.expl 0.263
+   ↻ PPO attacker update #5170 | pol_loss -0.0030 | val_loss 244.031 | entropie 1.206 | KL 0.0009 | clip 0.002 | var.expl 0.078
+   ↻ PPO defender update #3770 | pol_loss -0.0060 | val_loss 79.911 | entropie 2.470 | KL 0.0029 | clip 0.112 | var.expl 0.056
+   ↻ PPO attacker update #5180 | pol_loss -0.0122 | val_loss 131.370 | entropie 1.215 | KL 0.0047 | clip 0.015 | var.expl -0.046
+── P3 ep 5425 | moy. 25 derniers épisodes | TTC  41.7s | succès défense 0.72 | R_atk    10.5 | R_def    13.6 | capt  5.4 | inval  2.7 | lat 41.7 ms | reconf 10.64 ms | res 0.257 | scan 0.37 expl 0.32 |  74.7 min
+   ↻ PPO defender update #3780 | pol_loss -0.0068 | val_loss 41.990 | entropie 2.518 | KL 0.0050 | clip 0.157 | var.expl 0.174
+   ↻ PPO attacker update #5190 | pol_loss -0.0014 | val_loss 311.365 | entropie 1.098 | KL 0.0011 | clip 0.001 | var.expl 0.061
+   ↻ PPO defender update #3790 | pol_loss -0.0024 | val_loss 118.817 | entropie 2.489 | KL 0.0016 | clip 0.019 | var.expl 0.057
+── P3 ep 5450 | moy. 25 derniers épisodes | TTC  36.9s | succès défense 0.52 | R_atk    18.8 | R_def     7.4 | capt  3.2 | inval  2.3 | lat 41.6 ms | reconf 10.42 ms | res 0.237 | scan 0.38 expl 0.35 |  75.0 min
+   ↻ PPO attacker update #5200 | pol_loss -0.0077 | val_loss 235.629 | entropie 1.083 | KL 0.0017 | clip 0.003 | var.expl 0.072
+   ↻ PPO defender update #3800 | pol_loss -0.0158 | val_loss 59.556 | entropie 2.514 | KL 0.0038 | clip 0.142 | var.expl 0.143
+   ↻ PPO attacker update #5210 | pol_loss -0.0106 | val_loss 147.876 | entropie 1.105 | KL 0.0067 | clip 0.023 | var.expl 0.018
+   ↻ PPO defender update #3810 | pol_loss -0.0009 | val_loss 13.064 | entropie 2.563 | KL 0.0029 | clip 0.082 | var.expl 0.701
+── P3 ep 5475 | moy. 25 derniers épisodes | TTC  41.6s | succès défense 0.68 | R_atk    11.4 | R_def    12.9 | capt  4.2 | inval  2.8 | lat 41.7 ms | reconf 10.45 ms | res 0.256 | scan 0.37 expl 0.34 |  75.3 min
+   ↻ PPO attacker update #5220 | pol_loss -0.0132 | val_loss 172.355 | entropie 1.116 | KL 0.0062 | clip 0.023 | var.expl 0.024
+   ↻ PPO defender update #3820 | pol_loss -0.0020 | val_loss 116.979 | entropie 2.523 | KL 0.0004 | clip 0.000 | var.expl 0.071
+   ↻ PPO attacker update #5230 | pol_loss -0.0126 | val_loss 179.294 | entropie 1.074 | KL 0.0087 | clip 0.046 | var.expl 0.094
+── P3 ep 5500 | moy. 25 derniers épisodes | TTC  38.2s | succès défense 0.60 | R_atk    17.6 | R_def     9.4 | capt  4.6 | inval  2.4 | lat 41.7 ms | reconf 10.53 ms | res 0.245 | scan 0.36 expl 0.30 |  75.6 min
+   ↻ PPO defender update #3830 | pol_loss -0.0169 | val_loss 62.165 | entropie 2.533 | KL 0.0079 | clip 0.268 | var.expl 0.098
+   ↻ PPO attacker update #5240 | pol_loss -0.0110 | val_loss 178.093 | entropie 1.144 | KL 0.0051 | clip 0.016 | var.expl 0.066
+   ↻ PPO attacker update #5250 | pol_loss -0.0095 | val_loss 227.680 | entropie 1.128 | KL 0.0055 | clip 0.018 | var.expl 0.002
+   ↻ PPO defender update #3840 | pol_loss -0.0146 | val_loss 56.120 | entropie 2.528 | KL 0.0039 | clip 0.086 | var.expl 0.122
+── P3 ep 5525 | moy. 25 derniers épisodes | TTC  43.8s | succès défense 0.72 | R_atk    10.6 | R_def    14.5 | capt  5.4 | inval  2.6 | lat 41.7 ms | reconf 10.80 ms | res 0.256 | scan 0.36 expl 0.33 |  75.9 min
+   ↻ PPO attacker update #5260 | pol_loss -0.0076 | val_loss 254.906 | entropie 1.152 | KL 0.0019 | clip 0.007 | var.expl 0.006
+   ↻ PPO defender update #3850 | pol_loss -0.0169 | val_loss 57.119 | entropie 2.458 | KL 0.0067 | clip 0.196 | var.expl 0.270
+   ↻ PPO attacker update #5270 | pol_loss -0.0156 | val_loss 176.509 | entropie 1.082 | KL 0.0099 | clip 0.046 | var.expl 0.018
+   ↻ PPO defender update #3860 | pol_loss -0.0158 | val_loss 62.990 | entropie 2.550 | KL 0.0045 | clip 0.143 | var.expl 0.185
+── P3 ep 5550 | moy. 25 derniers épisodes | TTC  40.4s | succès défense 0.60 | R_atk    16.6 | R_def    10.4 | capt  4.4 | inval  2.8 | lat 41.6 ms | reconf 10.70 ms | res 0.238 | scan 0.36 expl 0.33 |  76.3 min
+   ↻ PPO attacker update #5280 | pol_loss -0.0083 | val_loss 119.284 | entropie 1.167 | KL 0.0037 | clip 0.013 | var.expl 0.030
+   ↻ PPO defender update #3870 | pol_loss -0.0012 | val_loss 30.436 | entropie 2.548 | KL 0.0022 | clip 0.058 | var.expl 0.216
+   ↻ PPO attacker update #5290 | pol_loss -0.0047 | val_loss 116.582 | entropie 1.214 | KL 0.0014 | clip 0.001 | var.expl 0.095
+── P3 ep 5575 | moy. 25 derniers épisodes | TTC  45.0s | succès défense 0.80 | R_atk     5.0 | R_def    16.6 | capt  5.5 | inval  2.8 | lat 41.7 ms | reconf 10.75 ms | res 0.257 | scan 0.35 expl 0.35 |  76.6 min
+   ↻ PPO attacker update #5300 | pol_loss -0.0059 | val_loss 119.511 | entropie 1.075 | KL 0.0012 | clip 0.002 | var.expl 0.076
+   ↻ PPO defender update #3880 | pol_loss -0.0106 | val_loss 50.070 | entropie 2.631 | KL 0.0045 | clip 0.112 | var.expl 0.041
+   ↻ PPO defender update #3890 | pol_loss -0.0073 | val_loss 63.915 | entropie 2.607 | KL 0.0022 | clip 0.030 | var.expl 0.192
+   ↻ PPO attacker update #5310 | pol_loss -0.0212 | val_loss 188.980 | entropie 0.993 | KL 0.0126 | clip 0.060 | var.expl 0.057
+── P3 ep 5600 | moy. 25 derniers épisodes | TTC  40.1s | succès défense 0.64 | R_atk    14.7 | R_def    11.2 | capt  4.4 | inval  2.5 | lat 41.6 ms | reconf 10.79 ms | res 0.239 | scan 0.36 expl 0.36 |  76.9 min
+   ↻ PPO attacker update #5320 | pol_loss -0.0117 | val_loss 97.822 | entropie 1.242 | KL 0.0127 | clip 0.069 | var.expl 0.161
+   ↻ PPO defender update #3900 | pol_loss -0.0109 | val_loss 53.176 | entropie 2.633 | KL 0.0057 | clip 0.146 | var.expl 0.093
+   ↻ PPO attacker update #5330 | pol_loss -0.0131 | val_loss 175.305 | entropie 1.170 | KL 0.0044 | clip 0.014 | var.expl -0.032
+   ↻ PPO defender update #3910 | pol_loss -0.0165 | val_loss 35.895 | entropie 2.610 | KL 0.0052 | clip 0.152 | var.expl 0.311
+── P3 ep 5625 | moy. 25 derniers épisodes | TTC  43.2s | succès défense 0.72 | R_atk    11.5 | R_def    13.9 | capt  5.2 | inval  2.8 | lat 41.7 ms | reconf 10.76 ms | res 0.254 | scan 0.35 expl 0.34 |  77.3 min
+   ↻ PPO defender update #3920 | pol_loss -0.0058 | val_loss 74.004 | entropie 2.552 | KL 0.0036 | clip 0.138 | var.expl 0.020
+   ↻ PPO attacker update #5340 | pol_loss -0.0046 | val_loss 114.470 | entropie 1.124 | KL 0.0022 | clip 0.004 | var.expl 0.181
+   ↻ PPO attacker update #5350 | pol_loss -0.0035 | val_loss 312.778 | entropie 0.960 | KL 0.0007 | clip 0.000 | var.expl 0.029
+   ↻ PPO defender update #3930 | pol_loss -0.0041 | val_loss 98.741 | entropie 2.607 | KL 0.0025 | clip 0.055 | var.expl 0.023
+── P3 ep 5650 | moy. 25 derniers épisodes | TTC  38.0s | succès défense 0.60 | R_atk    15.8 | R_def     9.2 | capt  4.1 | inval  2.5 | lat 41.6 ms | reconf 10.82 ms | res 0.222 | scan 0.34 expl 0.37 |  77.5 min
+   ↻ PPO defender update #3940 | pol_loss -0.0128 | val_loss 54.650 | entropie 2.578 | KL 0.0048 | clip 0.148 | var.expl 0.166
+   ↻ PPO attacker update #5360 | pol_loss -0.0197 | val_loss 129.399 | entropie 1.133 | KL 0.0103 | clip 0.049 | var.expl 0.063
+   ↻ PPO defender update #3950 | pol_loss -0.0020 | val_loss 30.876 | entropie 2.559 | KL 0.0009 | clip 0.004 | var.expl 0.229
+   ↻ PPO attacker update #5370 | pol_loss 0.0026 | val_loss 34.001 | entropie 1.064 | KL 0.0020 | clip 0.004 | var.expl -0.697
+── P3 ep 5675 | moy. 25 derniers épisodes | TTC  42.4s | succès défense 0.68 | R_atk    10.4 | R_def    12.9 | capt  5.4 | inval  2.8 | lat 41.7 ms | reconf 10.64 ms | res 0.245 | scan 0.35 expl 0.34 |  77.9 min
+   ↻ PPO defender update #3960 | pol_loss -0.0081 | val_loss 68.162 | entropie 2.581 | KL 0.0022 | clip 0.027 | var.expl 0.163
+   ↻ PPO attacker update #5380 | pol_loss -0.0077 | val_loss 282.743 | entropie 1.060 | KL 0.0014 | clip 0.001 | var.expl -0.069
+   ↻ PPO attacker update #5390 | pol_loss -0.0045 | val_loss 274.428 | entropie 1.088 | KL 0.0014 | clip 0.001 | var.expl 0.046
+   ↻ PPO defender update #3970 | pol_loss -0.0089 | val_loss 91.049 | entropie 2.607 | KL 0.0024 | clip 0.027 | var.expl -0.005
+── P3 ep 5700 | moy. 25 derniers épisodes | TTC  41.2s | succès défense 0.64 | R_atk    13.8 | R_def    11.2 | capt  5.1 | inval  2.7 | lat 41.7 ms | reconf 10.78 ms | res 0.233 | scan 0.33 expl 0.36 |  78.2 min
+   ↻ PPO attacker update #5400 | pol_loss -0.0057 | val_loss 225.705 | entropie 1.069 | KL 0.0020 | clip 0.004 | var.expl 0.075
+   ↻ PPO defender update #3980 | pol_loss -0.0123 | val_loss 49.212 | entropie 2.631 | KL 0.0070 | clip 0.165 | var.expl 0.192
+   ↻ PPO attacker update #5410 | pol_loss -0.0112 | val_loss 140.511 | entropie 1.200 | KL 0.0048 | clip 0.014 | var.expl 0.117
+   ↻ PPO defender update #3990 | pol_loss -0.0138 | val_loss 52.817 | entropie 2.585 | KL 0.0050 | clip 0.131 | var.expl 0.168
+── P3 ep 5725 | moy. 25 derniers épisodes | TTC  38.8s | succès défense 0.60 | R_atk    16.0 | R_def     9.4 | capt  4.4 | inval  2.9 | lat 41.7 ms | reconf 10.85 ms | res 0.234 | scan 0.35 expl 0.34 |  78.5 min
+   ↻ PPO attacker update #5420 | pol_loss -0.0085 | val_loss 102.622 | entropie 1.149 | KL 0.0023 | clip 0.009 | var.expl -0.077
+   ↻ PPO defender update #4000 | pol_loss -0.0144 | val_loss 58.915 | entropie 2.647 | KL 0.0043 | clip 0.205 | var.expl 0.121
+   ↻ PPO attacker update #5430 | pol_loss -0.0114 | val_loss 212.354 | entropie 1.010 | KL 0.0051 | clip 0.014 | var.expl 0.044
+   ↻ PPO defender update #4010 | pol_loss -0.0083 | val_loss 46.653 | entropie 2.563 | KL 0.0067 | clip 0.229 | var.expl 0.091
+── P3 ep 5750 | moy. 25 derniers épisodes | TTC  43.4s | succès défense 0.76 | R_atk     7.1 | R_def    15.0 | capt  5.0 | inval  3.2 | lat 41.7 ms | reconf 10.57 ms | res 0.249 | scan 0.35 expl 0.36 |  78.9 min
+   ↻ PPO defender update #4020 | pol_loss -0.0049 | val_loss 10.610 | entropie 2.653 | KL 0.0046 | clip 0.182 | var.expl 0.657
+   ↻ PPO attacker update #5440 | pol_loss -0.0028 | val_loss 85.709 | entropie 1.069 | KL 0.0025 | clip 0.004 | var.expl 0.043
+   ↻ PPO defender update #4030 | pol_loss -0.0111 | val_loss 69.082 | entropie 2.623 | KL 0.0069 | clip 0.134 | var.expl 0.127
+   ↻ PPO attacker update #5450 | pol_loss -0.0117 | val_loss 218.804 | entropie 1.108 | KL 0.0058 | clip 0.018 | var.expl 0.052
+── P3 ep 5775 | moy. 25 derniers épisodes | TTC  42.6s | succès défense 0.64 | R_atk    12.9 | R_def    12.0 | capt  5.2 | inval  3.0 | lat 41.7 ms | reconf 10.66 ms | res 0.254 | scan 0.34 expl 0.35 |  79.2 min
+   ↻ PPO defender update #4040 | pol_loss -0.0078 | val_loss 112.254 | entropie 2.601 | KL 0.0027 | clip 0.027 | var.expl 0.114
+   ↻ PPO attacker update #5460 | pol_loss -0.0036 | val_loss 394.997 | entropie 1.157 | KL 0.0029 | clip 0.002 | var.expl 0.040
+   ↻ PPO defender update #4050 | pol_loss -0.0082 | val_loss 99.706 | entropie 2.577 | KL 0.0034 | clip 0.081 | var.expl 0.140
+── P3 ep 5800 | moy. 25 derniers épisodes | TTC  36.7s | succès défense 0.52 | R_atk    18.8 | R_def     7.4 | capt  4.4 | inval  2.7 | lat 41.7 ms | reconf 10.67 ms | res 0.224 | scan 0.38 expl 0.30 |  79.5 min
+   ↻ PPO attacker update #5470 | pol_loss -0.0078 | val_loss 290.180 | entropie 1.154 | KL 0.0014 | clip 0.002 | var.expl -0.019
+   ↻ PPO defender update #4060 | pol_loss -0.0137 | val_loss 50.425 | entropie 2.628 | KL 0.0053 | clip 0.108 | var.expl 0.190
+   ↻ PPO attacker update #5480 | pol_loss -0.0076 | val_loss 180.462 | entropie 1.054 | KL 0.0017 | clip 0.002 | var.expl 0.003
+   ↻ PPO defender update #4070 | pol_loss -0.0072 | val_loss 27.591 | entropie 2.703 | KL 0.0029 | clip 0.059 | var.expl 0.355
+   ↻ PPO attacker update #5490 | pol_loss -0.0082 | val_loss 135.300 | entropie 1.105 | KL 0.0026 | clip 0.006 | var.expl -0.007
+── P3 ep 5825 | moy. 25 derniers épisodes | TTC  43.7s | succès défense 0.76 | R_atk     7.8 | R_def    15.3 | capt  4.5 | inval  3.4 | lat 41.7 ms | reconf 10.78 ms | res 0.254 | scan 0.36 expl 0.33 |  79.8 min
+   ↻ PPO defender update #4080 | pol_loss -0.0097 | val_loss 40.842 | entropie 2.686 | KL 0.0046 | clip 0.086 | var.expl 0.080
+   ↻ PPO attacker update #5500 | pol_loss -0.0138 | val_loss 155.732 | entropie 1.076 | KL 0.0086 | clip 0.032 | var.expl 0.028
+   ↻ PPO defender update #4090 | pol_loss -0.0157 | val_loss 32.041 | entropie 2.692 | KL 0.0060 | clip 0.220 | var.expl 0.365
+   ↻ PPO attacker update #5510 | pol_loss -0.0048 | val_loss 197.444 | entropie 1.164 | KL 0.0041 | clip 0.009 | var.expl 0.141
+── P3 ep 5850 | moy. 25 derniers épisodes | TTC  37.9s | succès défense 0.64 | R_atk    14.6 | R_def    10.4 | capt  3.7 | inval  2.7 | lat 41.7 ms | reconf 10.98 ms | res 0.237 | scan 0.38 expl 0.33 |  80.1 min
+   ↻ PPO defender update #4100 | pol_loss 0.0008 | val_loss 110.352 | entropie 2.703 | KL 0.0032 | clip 0.100 | var.expl 0.070
+   ↻ PPO attacker update #5520 | pol_loss -0.0097 | val_loss 223.460 | entropie 1.060 | KL 0.0029 | clip 0.011 | var.expl 0.032
+── P3 ep 5875 | moy. 25 derniers épisodes | TTC  42.1s | succès défense 0.56 | R_atk    16.3 | R_def    10.2 | capt  4.8 | inval  3.0 | lat 41.8 ms | reconf 10.81 ms | res 0.257 | scan 0.36 expl 0.34 |  80.4 min
+   ↻ PPO defender update #4110 | pol_loss -0.0052 | val_loss 102.578 | entropie 2.735 | KL 0.0012 | clip 0.006 | var.expl 0.162
+   ↻ PPO attacker update #5530 | pol_loss -0.0152 | val_loss 167.003 | entropie 1.145 | KL 0.0050 | clip 0.016 | var.expl -0.136
+   ↻ PPO defender update #4120 | pol_loss -0.0088 | val_loss 61.558 | entropie 2.678 | KL 0.0029 | clip 0.048 | var.expl 0.044
+   ↻ PPO attacker update #5540 | pol_loss -0.0035 | val_loss 285.961 | entropie 1.135 | KL 0.0013 | clip 0.002 | var.expl 0.119
+── P3 ep 5900 | moy. 25 derniers épisodes | TTC  37.4s | succès défense 0.52 | R_atk    19.6 | R_def     7.2 | capt  4.5 | inval  2.4 | lat 41.7 ms | reconf 10.82 ms | res 0.238 | scan 0.36 expl 0.34 |  80.8 min
+   ↻ PPO defender update #4130 | pol_loss -0.0122 | val_loss 74.225 | entropie 2.682 | KL 0.0039 | clip 0.065 | var.expl 0.054
+   ↻ PPO attacker update #5550 | pol_loss -0.0035 | val_loss 396.323 | entropie 1.072 | KL 0.0009 | clip 0.002 | var.expl 0.016
+   ↻ PPO defender update #4140 | pol_loss -0.0091 | val_loss 61.134 | entropie 2.736 | KL 0.0040 | clip 0.116 | var.expl 0.082
+   ↻ PPO attacker update #5560 | pol_loss -0.0037 | val_loss 111.328 | entropie 1.163 | KL 0.0009 | clip 0.000 | var.expl 0.124
+── P3 ep 5925 | moy. 25 derniers épisodes | TTC  38.7s | succès défense 0.60 | R_atk    15.8 | R_def     9.6 | capt  4.5 | inval  2.7 | lat 41.7 ms | reconf 10.85 ms | res 0.240 | scan 0.36 expl 0.33 |  81.1 min
+   ↻ PPO defender update #4150 | pol_loss -0.0077 | val_loss 40.167 | entropie 2.725 | KL 0.0026 | clip 0.055 | var.expl 0.123
+   ↻ PPO attacker update #5570 | pol_loss -0.0151 | val_loss 218.114 | entropie 1.153 | KL 0.0116 | clip 0.055 | var.expl -0.038
+   ↻ PPO defender update #4160 | pol_loss -0.0152 | val_loss 77.068 | entropie 2.709 | KL 0.0057 | clip 0.126 | var.expl 0.057
+── P3 ep 5950 | moy. 25 derniers épisodes | TTC  42.6s | succès défense 0.68 | R_atk    10.0 | R_def    13.2 | capt  5.5 | inval  2.7 | lat 41.7 ms | reconf 10.85 ms | res 0.255 | scan 0.36 expl 0.32 |  81.4 min
+   ↻ PPO attacker update #5580 | pol_loss -0.0103 | val_loss 124.220 | entropie 1.289 | KL 0.0035 | clip 0.007 | var.expl 0.063
+   ↻ PPO defender update #4170 | pol_loss -0.0157 | val_loss 43.226 | entropie 2.706 | KL 0.0038 | clip 0.113 | var.expl 0.201
+   ↻ PPO attacker update #5590 | pol_loss -0.0106 | val_loss 99.831 | entropie 1.287 | KL 0.0022 | clip 0.005 | var.expl -0.052
+   ↻ PPO defender update #4180 | pol_loss -0.0043 | val_loss 106.014 | entropie 2.691 | KL 0.0066 | clip 0.209 | var.expl 0.054
+── P3 ep 5975 | moy. 25 derniers épisodes | TTC  41.0s | succès défense 0.64 | R_atk    13.0 | R_def    11.8 | capt  5.2 | inval  2.9 | lat 41.6 ms | reconf 10.86 ms | res 0.251 | scan 0.39 expl 0.29 |  81.7 min
+   ↻ PPO attacker update #5600 | pol_loss -0.0155 | val_loss 215.005 | entropie 1.160 | KL 0.0065 | clip 0.021 | var.expl 0.093
+   ↻ PPO defender update #4190 | pol_loss -0.0122 | val_loss 31.622 | entropie 2.707 | KL 0.0041 | clip 0.069 | var.expl 0.295
+   ↻ PPO attacker update #5610 | pol_loss -0.0146 | val_loss 163.402 | entropie 1.142 | KL 0.0074 | clip 0.032 | var.expl -0.032
+── P3 ep 6000 | moy. 25 derniers épisodes | TTC  43.7s | succès défense 0.72 | R_atk    11.1 | R_def    14.9 | capt  4.2 | inval  3.0 | lat 41.7 ms | reconf 11.04 ms | res 0.246 | scan 0.39 expl 0.34 |  82.1 min
+                                 0       1       2
+phase                        1.000   2.000   3.000
+runs                         1.000   1.000   1.000
+TTC (s)                     12.360  27.180  40.915
+TTC (s) ±IC95                  NaN     NaN     NaN
+succès défensif              0.000   0.250   0.640
+succès défensif ±IC95          NaN     NaN     NaN
+R_atk / ép.                 48.170  31.310  13.525
+R_atk / ép. ±IC95              NaN     NaN     NaN
+R_def / ép.                -13.095  -8.220  11.585
+R_def / ép. ±IC95              NaN     NaN     NaN
+captures honeypot            0.000   2.610   4.600
+captures honeypot ±IC95        NaN     NaN     NaN
+invalidations MTD            0.000   1.760   2.865
+invalidations MTD ±IC95        NaN     NaN     NaN
+ressources                   0.000   0.186   0.247
+ressources ±IC95               NaN     NaN     NaN
+latence (ms)                41.034  41.913  41.698
+latence (ms) ±IC95             NaN     NaN     NaN
+reconfiguration (ms)           NaN  11.621  10.876
+reconfiguration (ms) ±IC95     NaN     NaN     NaN
+part scan                    0.434   0.376   0.371
+part scan ±IC95                NaN     NaN     NaN
+part exploit                 0.280   0.311   0.328
+part exploit ±IC95             NaN     NaN     NaN
+
+Figures : runs/seeds_iot/s8/figures
+Figures générées automatiquement dans : runs/seeds_iot/s8/figures
+
+Terminé. Résultats : runs/seeds_iot/s8/episodes.csv

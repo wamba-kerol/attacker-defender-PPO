@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "members": [
+    "phase1",
+    "phase2",
+    "greedy",
+    "random"
+  ],
+  "requested": [
+    "phase1",
+    "phase2",
+    "greedy",
+    "random"
+  ],
+  "missing": [],
+  "p_league": 0.25,
+  "mode": "mixed",
+  "applied": true
+}

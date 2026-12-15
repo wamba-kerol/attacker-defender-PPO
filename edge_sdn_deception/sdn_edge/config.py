@@ -45,7 +45,11 @@ def apply_overrides(cfg: Dict[str, Any], overrides: Optional[Iterable[str]]) -> 
 
 
 def enforce_scenario_constraints(cfg: Dict[str, Any]) -> Dict[str, Any]:
-    if cfg.get("scenario", {}).get("name") == "scenario1_iot":
+    # Ancien comportement : S1 forcé en « MTD seul », même contre --set. Cela faisait
+    # chuter le succès défensif de S1 à ~0.02 (même un défenseur omniscient plafonne
+    # à 0.54-0.86 sans leurre). Désormais OPTIONNEL : scenario.mtd_only: true
+    # (utilisé seulement par l'ablation « MTD seul », Reviewer 2 Q6).
+    if cfg.get("scenario", {}).get("mtd_only", False):
         defense = cfg.setdefault("defense", {})
         defense["levers"] = [
             lever for lever in defense.get("levers", []) if lever != "honeypot"

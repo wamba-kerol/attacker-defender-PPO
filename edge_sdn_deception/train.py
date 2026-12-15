@@ -23,7 +23,7 @@ def main():
     ap.add_argument("--scenario", default=None, help="iot | edge | chemin d'un yaml")
     ap.add_argument("--backend", choices=["sim", "ryu"], default=None)
     ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--episodes", type=int, default=None, help="épisodes par phase (défaut 1000)")
+    ap.add_argument("--episodes", type=int, default=None, help="épisodes par phase (défaut 5000)")
     ap.add_argument("--phases", default=None)
     ap.add_argument("--run-dir", default=None)
     ap.add_argument("--set", action="append", default=[], metavar="clé=valeur")

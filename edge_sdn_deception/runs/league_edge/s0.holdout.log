@@ -1,0 +1,28 @@
+/home/kerol/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+[holdout] run entraîné avec league training, membres vus : ['greedy', 'phase1', 'phase2', 'random']
+PPO dynamique (ce travail)                 vs co-évolué (fin phase 3)            DSR 0.53±0.06  TTC  53.2  res 0.247
+PPO dynamique (ce travail)                 vs PPO gelé fin phase 2 (vu : ligue)  DSR 0.50±0.06  TTC  53.5  res 0.256
+PPO dynamique (ce travail)                 vs PPO gelé fin phase 1 (vu : ligue)  DSR 0.84±0.04  TTC  70.5  res 0.265
+PPO dynamique (ce travail)                 vs scripté oracle                     DSR 0.27±0.05  TTC  48.9  res 0.257
+PPO dynamique (ce travail)                 vs scripté glouton (vu : ligue)       DSR 0.50±0.06  TTC  43.3  res 0.233
+PPO dynamique (ce travail)                 vs scripté furtif                     DSR 0.65±0.05  TTC  54.2  res 0.260
+PPO dynamique (ce travail)                 vs aléatoire (vu : ligue)             DSR 0.84±0.04  TTC  75.2  res 0.295
+PPO dynamique (ce travail)                 vs PPO autre run (league_edge_ref/s1, attacker_phase3) DSR 0.55±0.06  TTC  54.4  res 0.245
+PPO dynamique (ce travail)                 vs PPO autre run (league_edge/s1, attacker_phase3) DSR 0.44±0.06  TTC  45.1  res 0.231
+PPO dynamique (ce travail)                 vs PPO autre run (league_edge_ref/s2, attacker_phase3) DSR 0.50±0.06  TTC  49.3  res 0.241
+PPO dynamique (ce travail)                 vs PPO autre run (league_edge/s2, attacker_phase3) DSR 0.59±0.06  TTC  55.1  res 0.245
+
+Taux de succès défensif (lignes : défenseurs, colonnes : attaquants)
+
+--- Attaquants VUS à l'entraînement (co-évolué + membres de la ligue) ---
+attacker                    PPO gelé fin phase 1 (vu : ligue)  PPO gelé fin phase 2 (vu : ligue)  aléatoire (vu : ligue)  co-évolué (fin phase 3)  scripté glouton (vu : ligue)
+defender                                                                                                                                                                       
+PPO dynamique (ce travail)                               0.84                                0.5                    0.84                     0.53                           0.5
+
+--- Attaquants INCONNUS (jamais vus à l'entraînement) ---
+attacker                    PPO autre run (league_edge/s1, attacker_phase3)  PPO autre run (league_edge/s2, attacker_phase3)  PPO autre run (league_edge_ref/s1, attacker_phase3)  PPO autre run (league_edge_ref/s2, attacker_phase3)  scripté furtif  scripté oracle
+defender                                                                                                                                                                                                                                                              
+PPO dynamique (ce travail)                                             0.44                                             0.59                                                 0.55                                                  0.5            0.65            0.27
+
+-> runs/league_edge/s0/eval/holdout.csv

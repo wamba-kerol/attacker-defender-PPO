@@ -15,4 +15,4 @@ self_play:
   mode: defender_only
 
 training:
-  episodes_phase3: 1000
+  episodes_phase3: 5000

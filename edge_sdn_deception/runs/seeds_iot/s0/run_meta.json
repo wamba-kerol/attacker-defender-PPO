@@ -95,7 +95,8 @@
       "probe_traffic": true,
       "probe_timeout_s": 0.25,
       "legit_check_every": 10,
-      "request_timeout_s": 5.0
+      "request_timeout_s": 5.0,
+      "reset_timeout_s": 30.0
     },
     "ppo": {
       "attacker": {
@@ -137,7 +138,7 @@
     },
     "training": {
       "episodes_per_phase": 1000,
-      "episodes_phase3": 3000,
+      "episodes_phase3": 6000,
       "phases": [
         1,
         2,
@@ -153,7 +154,7 @@
       "horizon_s": 50.0
     }
   },
-  "config_hash": "076436d8d6",
+  "config_hash": "c6c937508c",
   "env": {
     "python": "3.10.12",
     "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
@@ -169,7 +170,7 @@
     "cpu_model": "Intel(R) Core(TM) i3-6100U CPU @ 2.30GHz"
   },
   "backend": "sim",
-  "started": "2026-11-28 11:30:05",
+  "started": "2026-12-15 02:20:53",
   "action_space": {
     "attacker": 325,
     "defender": 29

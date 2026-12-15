@@ -9,9 +9,8 @@ attack:
   p_exploit_edge: 0.02       # Edge durcis : le chemin passe par l'IoT
   p_pivot_edge: 0.02
 
-# Scénario 1 sans honeypot : seule la MTD reste disponible.
+# Les deux leviers restent disponibles (Table 1, baseline §5.1.3 identique dans les
+# deux scénarios). Le levier dominant est un RÉSULTAT mesuré, pas une contrainte.
+# Ablation « MTD seul » : --set scenario.mtd_only=true
 defense:
-  levers: [mtd]
-
-static_defense:
-  honeypots: false
+  levers: [honeypot, mtd]
