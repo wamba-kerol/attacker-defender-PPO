@@ -28,6 +28,26 @@ from sdn_edge.policies import PPOAttacker  # noqa: E402
 from sdn_edge.trainer import LeaguePool, Trainer, make_model  # noqa: E402
 
 GOLDEN = ROOT / "tests" / "data" / "golden_edge_s0_original.csv"
+GOLDEN_VERSIONS = ROOT / "tests" / "data" / "golden_edge_s0_original.versions.json"
+
+
+def _require_golden_versions():
+    """La trace de référence n'est reproductible bit à bit qu'avec les mêmes versions
+    (torch, numpy, SB3…) : sur une autre installation, le test est ignoré, pas échoué."""
+    import platform
+    import gymnasium
+    import numpy
+    import pytest
+    import sb3_contrib
+    import stable_baselines3
+    ref = json.loads(GOLDEN_VERSIONS.read_text())
+    cur = dict(python=".".join(sys.version.split()[0].split(".")[:2]), torch=th.__version__,
+               numpy=numpy.__version__, stable_baselines3=stable_baselines3.__version__,
+               sb3_contrib=sb3_contrib.__version__, gymnasium=gymnasium.__version__,
+               machine=platform.machine())
+    diff = {k: (ref.get(k), cur[k]) for k in cur if ref.get(k) != cur[k]}
+    if diff:
+        pytest.skip(f"trace de référence produite avec d'autres versions {diff}")
 
 
 def _train(run_dir, overrides, phases=(1, 2, 3), episodes=20):
@@ -98,6 +118,7 @@ def test_league_phase3_only_with_init_attacker(tmp_path):
 
 # ---------------------------------------------------------------- (b)
 def test_league_disabled_reproduces_original_code(tmp_path):
+    _require_golden_versions()
     golden = _rows(GOLDEN)
     tr = _train(tmp_path / "off", ["training.episodes_phase3=40"])
     assert tr.league is None and not (tmp_path / "off" / "league.json").exists()
@@ -105,11 +126,12 @@ def test_league_disabled_reproduces_original_code(tmp_path):
 
 
 def test_league_enabled_keeps_phases_1_2_identical(tmp_path):
-    golden = _rows(GOLDEN)
+    # indépendant des versions : on compare deux runs faits sur la même installation
+    _train(tmp_path / "off", ["training.episodes_phase3=40"])
     _train(tmp_path / "on", ["training.episodes_phase3=40", "self_play.league.enabled=true"])
-    rows = _rows(tmp_path / "on" / "episodes.csv")
+    off, on = _rows(tmp_path / "off" / "episodes.csv"), _rows(tmp_path / "on" / "episodes.csv")
     for ph in ("1", "2"):
-        assert [r for r in rows if r["phase"] == ph] == [r for r in golden if r["phase"] == ph]
+        assert [r for r in on if r["phase"] == ph] == [r for r in off if r["phase"] == ph]
 
 
 # ---------------------------------------------------------------- (c)

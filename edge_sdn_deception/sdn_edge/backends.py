@@ -104,7 +104,7 @@ class RyuMininetBackend:
         self.rest = b["ryu_rest"].rstrip("/")
         host, port = b["mininet_rpc"].split(":")
         self.rpc_addr = (host, int(port))
-        self.timeout = float(b.get("request_timeout_s", 5.0))
+        self.timeout = float(b.get("request_timeout_s", 15.0))
         self.reset_timeout = float(b.get("reset_timeout_s", 30.0))
         self.probe_traffic = bool(b.get("probe_traffic", True))
         self.probe_timeout = float(b.get("probe_timeout_s", 0.25))

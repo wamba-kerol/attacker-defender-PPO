@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Reproduit TOUTES les expériences de la révision (Scientific Reports) sur le backend sim.
-# Durée indicative sur 2 cœurs CPU : ~5-7 h au total. Lancer dans tmux/screen.
+# Budget : 5 000 épisodes par phase (configs/default.yaml). Durée indicative : plusieurs jours
+# sur 2 cœurs CPU (environ 2 h par graine et par scénario). Lancer dans tmux/screen.
 #   ./reproduce_revision.sh            # tout
 #   EP3=5000 SEEDS=10 ./reproduce_revision.sh
 set -euo pipefail

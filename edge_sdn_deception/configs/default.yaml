@@ -114,7 +114,7 @@ backend:
   probe_traffic: true        # l'attaquant émet de vrais paquets dans Mininet
   probe_timeout_s: 0.25
   legit_check_every: 10      # pas entre deux mesures du trafic légitime
-  request_timeout_s: 5.0
+  request_timeout_s: 15.0   # délai des requêtes REST vers Ryu ; 5 s était trop juste (blocages ponctuels de Ryu)
   reset_timeout_s: 30.0      # reset Ryu: installation/suppression de règles sur tous les switches
 
 # PPO (Table 4) [ART] — Stable-Baselines3 / sb3-contrib MaskablePPO

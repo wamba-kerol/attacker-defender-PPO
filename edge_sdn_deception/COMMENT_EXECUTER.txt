@@ -1,0 +1,179 @@
+=====================================================================
+  edge_sdn_deception : comment exécuter le code
+  (auto-jeu adversarial PPO attaquant / défenseur, déception SDN / Edge / IoT)
+=====================================================================
+
+
+Il y a deux façons d'exécuter le code :
+  A. SIMULATION (backend "sim") : le même jeu, sans réseau. Rapide, c'est celle
+     qui sert à produire les statistiques (graines, ablation, sensibilité...).
+  B. ÉMULATION (backend "ryu") : vrai contrôleur SDN Ryu + réseau Mininet de 32
+     nœuds, de vrais paquets. Beaucoup plus lente, sert à valider sur réseau réel.
+
+Budget par défaut : 5 000 épisodes pour CHAQUE phase (phases 1, 2 et 3), soit
+15 000 épisodes par entraînement, en simulation comme en émulation.
+
+
+---------------------------------------------------------------------
+1. PRÉREQUIS
+---------------------------------------------------------------------
+- Ubuntu 20.04, 22.04 ou 24.04 (Linux obligatoire pour Mininet).
+- Python 3.10 à 3.13 pour l'entraînement.
+- Pour l'émulation seulement : Python 3.8 ou 3.9 pour Ryu, Mininet, Open vSwitch,
+  et les droits sudo.
+
+Se placer dans le dossier du projet pour TOUTES les commandes ci-dessous :
+
+    cd edge_sdn_deception
+
+
+---------------------------------------------------------------------
+2. INSTALLATION
+---------------------------------------------------------------------
+2.1 Environnement Python d'entraînement (obligatoire)
+
+    python3 -m venv .venv
+    . .venv/bin/activate
+    pip install -r requirements.txt
+
+    (Relancer ". .venv/bin/activate" dans chaque nouveau terminal.)
+
+2.2 Vérifier l'installation (environ 2 minutes)
+
+    python3 -m pytest tests -q
+
+    Résultat attendu : "21 passed" (ou quelques "skipped" : un test compare
+    l'entraînement à une trace de référence produite avec des versions précises
+    de torch / numpy ; avec d'autres versions il est ignoré, ce n'est pas une erreur).
+
+2.3 Pour l'émulation seulement : réseau et Ryu
+
+    sudo apt install mininet openvswitch-switch iproute2 iputils-ping
+    ./scripts/install_ryu.sh        # crée le venv ryu-env/ (Ryu 4.34, Python 3.8/3.9)
+
+    Ubuntu 22.04 / 24.04 n'ont pas Python 3.9 :
+      sudo add-apt-repository ppa:deadsnakes/ppa
+      sudo apt install python3.9 python3.9-venv
+    puis relancer ./scripts/install_ryu.sh
+
+
+---------------------------------------------------------------------
+3. ENTRAÎNEMENT EN SIMULATION (le plus simple)
+---------------------------------------------------------------------
+Scénario 1 (IoT) et scénario 2 (Edge), graine 0 :
+
+    python3 train.py --scenario iot  --backend sim --seed 0
+    python3 train.py --scenario edge --backend sim --seed 0
+
+Durée : environ 1 h à 2 h par entraînement (15 000 épisodes) sur un CPU.
+
+Options utiles :
+    --episodes N          N épisodes par phase au lieu de 5 000 (ex. --episodes 50
+                          pour un essai rapide de quelques minutes)
+    --run-dir runs/NOM    dossier de sortie (sinon un nom daté est créé dans runs/)
+    -v 0 / -v 1 / -v 2    console silencieuse / bilans / une ligne par épisode
+    --set self_play.league.enabled=true
+                          option « league training » (scénario 2, voir REVISION.md §3.1)
+
+Essai rapide conseillé avant tout :
+
+    python3 train.py --scenario edge --backend sim --seed 0 --episodes 50 --run-dir runs/essai
+
+
+---------------------------------------------------------------------
+4. ENTRAÎNEMENT EN ÉMULATION (Ryu + Mininet)
+---------------------------------------------------------------------
+Il faut TROIS terminaux, lancés dans cet ordre, qui restent ouverts. Comme c'est
+long, il est conseillé d'utiliser tmux (sudo apt install tmux) :
+
+
+
+Fenêtre 0 : contrôleur Ryu (laisser tourner)
+
+    ./scripts/start_ryu.sh
+    (si Ryu est dans un autre venv : RYU_VENV=/chemin/ryu-env ./scripts/start_ryu.sh)
+
+Fenêtre 1 : réseau Mininet (laisser tourner)
+
+    sudo ./scripts/start_mininet.sh
+
+    Attendre la ligne :  "agent RPC prêt — vous pouvez lancer l'entraînement"
+    Sans module noyau OVS (conteneur / VM) : sudo ./scripts/start_mininet.sh --datapath user
+
+    Vérification facultative du réseau (environ 10 s) :
+    python3 tests/test_e2e_ryu.py
+
+Fenêtre 2 : entraînement
+
+    . .venv/bin/activate
+    python3 train.py --scenario edge --backend ryu --seed 0 --run-dir runs/ryu_edge_s0 -v 1
+
+    La première ligne doit afficher : "[backend] Ryu + Mininet OK — 8 datapaths connectés".
+
+Remarques :
+- Ne jamais redémarrer Ryu ni Mininet pendant l'entraînement : il remet lui-même
+  le réseau à zéro entre deux épisodes.
+- Ctrl-c dans la fenêtre 2 arrête proprement et sauvegarde les modèles dans
+  runs/<run>/models/*_interrupted.zip.
+- En cas de résidus d'une ancienne topologie : arrêter Ryu, lancer "sudo mn -c",
+  puis relancer Ryu et Mininet.
+- L'émulation est beaucoup plus lente que la simulation (plusieurs heures à
+  plusieurs jours pour 15 000 épisodes). Le temps écoulé s'affiche à la fin de
+  chaque bilan dans la console : extrapoler après les 50 premiers épisodes.
+
+
+---------------------------------------------------------------------
+5. SUIVRE UN ENTRAÎNEMENT ET LIRE LES RÉSULTATS
+---------------------------------------------------------------------
+Pendant l'entraînement, dans un autre terminal :
+
+    python3 monitor.py runs/<run> --text      # tableau de bord dans le terminal
+    tensorboard --logdir runs/<run>/tb        # courbes dans le navigateur
+
+Fichiers produits dans runs/<run>/ :
+    episodes.csv          une ligne par épisode (TTC, succès défensif, récompenses,
+                          captures, latences, ressources...)
+    updates_*.csv         chaque mise à jour PPO des deux agents
+    models/               attacker_phase1/2/3.zip, defender_phase3.zip
+    figures/              figures et summary.csv / summary.md (générés à la fin)
+    run_meta.json         configuration complète, versions logicielles, matériel
+
+Indicateur principal : "succès défensif" = proportion d'épisodes où l'attaquant
+échoue (moyenne des 200 derniers épisodes de chaque phase dans summary.csv).
+
+
+---------------------------------------------------------------------
+6. EXPÉRIENCES DE LA RÉVISION (simulation)
+---------------------------------------------------------------------
+Tout d'un coup (plusieurs jours de calcul, à lancer dans tmux) :
+
+    ./reproduce_revision.sh
+
+Ou séparément :
+
+    python3 experiments.py seeds --scenario iot --n 10 --jobs 2     # 10 graines
+    python3 experiments.py stats "runs/seeds_iot/s*" --out results/iot
+    python3 experiments.py holdout runs/seeds_iot/s0                # attaquants inconnus + baselines
+    python3 experiments.py ablation --scenario edge --init-attacker runs/seeds_edge/s0/models/attacker_phase2.zip
+    python3 experiments.py sensitivity --scenario iot --init-attacker runs/seeds_iot/s0/models/attacker_phase2.zip
+    python3 experiments.py ids runs/seeds_iot/s0                    # faux positifs / négatifs de l'IDS
+    python3 experiments.py scaling                                   # 32 -> 320 nœuds
+    python3 experiments.py latency --n 200                           # nécessite Ryu + Mininet
+
+Les résultats agrégés sont écrits dans results/ ; les résultats déjà présents
+ont été obtenus avec un budget plus petit (voir README.md §6).
+
+
+et pour verifier que les switch de mininet fonctiion: tape la commande ipconfig / all ou ifconfig(ubuntu)
+
+---------------------------------------------------------------------
+7. PROBLÈMES FRÉQUENTS
+---------------------------------------------------------------------
+- "ryu-manager introuvable"   : lancer ./scripts/install_ryu.sh, ou indiquer
+                                RYU_VENV=/chemin/vers/ryu-env
+- L'entraînement Ryu s'arrête avec "[ERREUR backend]" : Ryu ou Mininet s'est
+  arrêté ; les modèles sont sauvegardés ; relancer Ryu puis Mininet puis train.py.
+- "duplicate session: sdn" dans tmux : la session existe déjà ;
+  "tmux attach -t sdn" pour la rejoindre.
+- Tests "skipped" : normal si les versions de torch / numpy diffèrent de celles
+  de la trace de référence (voir 2.2).

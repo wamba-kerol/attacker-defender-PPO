@@ -1,0 +1,9 @@
+{
+  "python": "3.10",
+  "torch": "2.11.0+cpu",
+  "numpy": "2.2.6",
+  "stable_baselines3": "2.8.0",
+  "sb3_contrib": "2.8.0",
+  "gymnasium": "1.2.3",
+  "machine": "x86_64"
+}
