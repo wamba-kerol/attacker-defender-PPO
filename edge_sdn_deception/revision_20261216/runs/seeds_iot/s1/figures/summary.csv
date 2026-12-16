@@ -1,0 +1,4 @@
+phase,runs,TTC (s),TTC (s) ±IC95,succès défensif,succès défensif ±IC95,R_atk / ép.,R_atk / ép. ±IC95,R_def / ép.,R_def / ép. ±IC95,captures honeypot,captures honeypot ±IC95,invalidations MTD,invalidations MTD ±IC95,ressources,ressources ±IC95,latence (ms),latence (ms) ±IC95,reconfiguration (ms),reconfiguration (ms) ±IC95,part scan,part scan ±IC95,part exploit,part exploit ±IC95
+1,1,8.75,,0.0,,50.025,,-16.025,,0.0,,0.0,,0.0,,41.038059728202406,,,,0.25936320623820625,,0.3780911865911866,
+2,1,31.57,,0.51,,15.855,,-1.490000000000002,,3.82,,1.885,,0.18801741649511258,,41.97063641893876,,11.751204185924635,,0.393252220676455,,0.2700176501379781,
+3,1,42.925,,0.695,,8.28,,14.093000000000009,,4.535,,3.565,,0.25241346212973265,,41.68463614499004,,10.833553290942627,,0.38524986249586674,,0.3323978756638092,
