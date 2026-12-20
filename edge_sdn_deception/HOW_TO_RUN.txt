@@ -80,7 +80,7 @@ Recommended quick trial before anything else:
     python3 train.py --scenario edge --backend sim --seed 0 --episodes 50 --run-dir runs/trial
 
 
----------------------------------------------------------------------
+--------------------------------------------------------------------
 4. TRAINING IN EMULATION (Ryu + Mininet)
 ---------------------------------------------------------------------
 You need THREE terminals, started in this order, which stay open. Since it
