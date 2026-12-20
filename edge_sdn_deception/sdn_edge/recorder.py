@@ -1,17 +1,17 @@
 """
-Suivi des métriques « à la loupe ».
+Close-up metric tracking.
 
-Pour chaque run (runs/<nom>/) :
-  episodes.csv         une ligne par épisode, ~60 colonnes (TTC, succès, récompenses
-                       des deux agents, captures, invalidations, latences, ressources,
-                       répartition des actions, trafic légitime…)
-  updates_<agent>.csv  une ligne par mise à jour PPO (pertes, entropie, KL, clip
-                       fraction, variance expliquée, lr…)
-  trace.jsonl          (option --trace) chaque pas : actions des deux agents,
-                       alertes, récompenses, latence
-  tb/                  TensorBoard (épisodes + mises à jour PPO)
-  MLflow               (option --mlflow) mêmes métriques + hyperparamètres + modèles
-  console              une ligne par épisode + bilan glissant tous les N épisodes
+For each run (runs/<name>/):
+  episodes.csv         one row per episode, ~60 columns (TTC, success, rewards of
+                       both agents, captures, invalidations, latencies, resources,
+                       action distribution, legitimate traffic…)
+  updates_<agent>.csv  one row per PPO update (losses, entropy, KL, clip
+                       fraction, explained variance, lr…)
+  trace.jsonl          (--trace option) every step: actions of both agents,
+                       alerts, rewards, latency
+  tb/                  TensorBoard (episodes + PPO updates)
+  MLflow               (--mlflow option) same metrics + hyperparameters + models
+  console              one line per episode + rolling summary every N episodes
 """
 from __future__ import annotations
 
@@ -74,10 +74,9 @@ class Recorder:
                     mlflow.log_params(dict(list(params.items())[i:i + 90]))
                 self.mlflow = mlflow
             except Exception as e:  # pragma: no cover
-                print(f"[recorder] MLflow indisponible ({e}) — on continue sans.")
+                print(f"[recorder] MLflow unavailable ({e}) — continuing without it.")
         self.trace_file = open(self.dir / "trace.jsonl", "a") if trace else None
 
-    # ------------------------------------------------------------------
     def log_episode(self, phase: int, learner: str, opponent: str, m: Dict[str, Any]) -> Dict[str, Any]:
         self.global_episode += 1
         ep = self.phase_episode.get(phase, 0) + 1
@@ -132,15 +131,14 @@ class Recorder:
                     (isinstance(x[k], float) and math.isnan(x[k]))]
             return float(np.mean(vals)) if vals else float("nan")
         el = time.time() - self.t0
-        print(f"── P{phase} ep {ep:4d} | moy. {len(w)} derniers épisodes | "
-              f"TTC {avg('ttc'):5.1f}s | succès défense {avg('defense_success'):.2f} | "
+        print(f"── P{phase} ep {ep:4d} | mean of last {len(w)} episodes | "
+              f"TTC {avg('ttc'):5.1f}s | defense success {avg('defense_success'):.2f} | "
               f"R_atk {avg('atk_return'):7.1f} | R_def {avg('def_return'):7.1f} | "
               f"capt {avg('honeypot_captures'):4.1f} | inval {avg('mtd_invalidations'):4.1f} | "
               f"lat {_fmt(avg('latency_ms_mean'))} ms | reconf {_fmt(avg('reconfig_ms_mean'), 2)} ms | "
               f"res {_fmt(avg('resources_mean'), 3)} | scan {avg('atk_scan_frac'):.2f} "
               f"expl {avg('atk_exploit_frac'):.2f} | {el/60:5.1f} min", flush=True)
 
-    # ------------------------------------------------------------------
     def log_update(self, agent: str, phase: int, values: Dict[str, Any], step: int) -> None:
         row = dict(agent=agent, phase=phase, step=step, global_episode=self.global_episode)
         row.update({k.replace("train/", ""): v for k, v in values.items()

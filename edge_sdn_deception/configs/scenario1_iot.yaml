@@ -1,16 +1,10 @@
-# Scénario 1 — intrusion dans le sous-réseau IoT (article §5.1.1, Fig. 2)
-# Le bot compromet un capteur puis pivote vers son serveur Edge de
-# rattachement pour exfiltrer (pivot IoT -> Edge réussi = succès).
 scenario:
   name: scenario1_iot
   target: iot
-  horizon_s: 50.0            # horizon d'épisode (le TTC est censuré à cette valeur)
+  horizon_s: 50.0
 attack:
-  p_exploit_edge: 0.02       # Edge durcis : le chemin passe par l'IoT
+  p_exploit_edge: 0.02
   p_pivot_edge: 0.02
 
-# Les deux leviers restent disponibles (Table 1, baseline §5.1.3 identique dans les
-# deux scénarios). Le levier dominant est un RÉSULTAT mesuré, pas une contrainte.
-# Ablation « MTD seul » : --set scenario.mtd_only=true
 defense:
   levers: [honeypot, mtd]

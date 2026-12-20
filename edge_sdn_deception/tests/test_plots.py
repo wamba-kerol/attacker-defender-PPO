@@ -1,4 +1,4 @@
-"""Tests de consolidation des fragments d'un même entraînement."""
+"""Tests for merging fragments of the same training run."""
 import csv
 import sys
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Chargement de configuration : default.yaml + scénario + surcharges CLI (a.b=c)."""
+"""Configuration loading: default.yaml + scenario + CLI overrides (a.b=c)."""
 from __future__ import annotations
 
 import copy
@@ -34,7 +34,7 @@ def _parse_value(s: str) -> Any:
 def apply_overrides(cfg: Dict[str, Any], overrides: Optional[Iterable[str]]) -> Dict[str, Any]:
     for ov in overrides or []:
         if "=" not in ov:
-            raise ValueError(f"surcharge invalide '{ov}' (attendu clé.sous_clé=valeur)")
+            raise ValueError(f"invalid override '{ov}' (expected key.sub_key=value)")
         key, val = ov.split("=", 1)
         node = cfg
         parts = key.strip().split(".")
@@ -45,10 +45,6 @@ def apply_overrides(cfg: Dict[str, Any], overrides: Optional[Iterable[str]]) -> 
 
 
 def enforce_scenario_constraints(cfg: Dict[str, Any]) -> Dict[str, Any]:
-    # Ancien comportement : S1 forcé en « MTD seul », même contre --set. Cela faisait
-    # chuter le succès défensif de S1 à ~0.02 (même un défenseur omniscient plafonne
-    # à 0.54-0.86 sans leurre). Désormais OPTIONNEL : scenario.mtd_only: true
-    # (utilisé seulement par l'ablation « MTD seul », Reviewer 2 Q6).
     if cfg.get("scenario", {}).get("mtd_only", False):
         defense = cfg.setdefault("defense", {})
         defense["levers"] = [

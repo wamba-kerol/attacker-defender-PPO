@@ -1,11 +1,8 @@
-# Scénario 2 — intrusion dans les serveurs Edge (article §5.1.2, Fig. 3)
-# Le bot entre par un point d'accès et vise directement les bases IoT
-# hébergées sur les serveurs Edge : exploit(e) réussi sur un vrai Edge = succès.
 scenario:
   name: scenario2_edge
   target: edge
   horizon_s: 80.0
 attack:
   p_exploit_edge: 0.35
-  p_pivot_edge: 0.25         # chemin alternatif : IoT compromis -> Edge
-  p_exfil: 0.0               # pas d'exfiltration via IoT dans ce scénario
+  p_pivot_edge: 0.25
+  p_exfil: 0.0

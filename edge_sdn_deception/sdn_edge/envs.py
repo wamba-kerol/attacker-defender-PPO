@@ -1,14 +1,14 @@
 """
-Interfaces Gymnasium des deux MDP couplés (Eq. 3 et 4).
+Gymnasium interfaces of the two coupled MDPs (Eq. 3 and 4).
 
-  AttackerEnv : M_atk = (S_atk, A_atk, T^{π_def}, R_atk, γ) — le défenseur fait partie
-                de l'environnement (contrôleur scripté ou politique gelée tirée d'un pool).
+  AttackerEnv : M_atk = (S_atk, A_atk, T^{π_def}, R_atk, γ) — the defender is part of
+                the environment (scripted controller or frozen policy drawn from a pool).
   DefenderEnv : M_def = (S_def, A_def, T^{π_atk}, R_def, γ).
 
-Les deux exposent `action_masks()` (sb3-contrib MaskablePPO). Elles servent à
-construire les modèles et à un usage autonome (tests, `check_env`) ; la boucle
-d'auto-jeu (trainer.py) pilote directement le jeu pour que les deux agents
-agissent dans le MÊME épisode, comme dans l'Algorithme 1.
+Both expose `action_masks()` (sb3-contrib MaskablePPO). They are used to build
+the models and for stand-alone use (tests, `check_env`); the self-play loop
+(trainer.py) drives the game directly so that both agents act in the SAME
+episode, as in Algorithm 1.
 """
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ class DefenderEnv(gym.Env):
         self.game.reset()
         self.attacker = self.attacker_factory()
         self.attacker.on_reset(self.game)
-        self.game.attacker_act(self.attacker.act(self.game))     # l'attaquant joue en premier
+        self.game.attacker_act(self.attacker.act(self.game))
         return self.game.def_obs(), {}
 
     def step(self, action):

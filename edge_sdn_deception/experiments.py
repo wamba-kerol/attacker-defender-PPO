@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
-Expériences demandées par les reviewers (Scientific Reports).
+Experiments requested by the reviewers (Scientific Reports).
 
-  seeds        lance N graines indépendantes (R2-Q5)          python3 experiments.py seeds --scenario iot --n 10 --jobs 2
-  stats        IC 95 % + Wilcoxon / t appariés phase 2 vs 3 (R2-Q5)  python3 experiments.py stats "runs/seeds_iot/s*"
-  holdout      défenseur entraîné vs attaquants jamais vus (R2-Q7)
-               + baselines de la littérature réimplémentées (R1)  python3 experiments.py holdout runs/<run>
-               (colonne seen_in_training ; --extra-attackers a.zip,b.zip : PPO d'autres graines)
-  league_compare  avec / sans league training, par type d'attaquant (IC 95 %, t apparié)
-  ablation     honeypot seul / MTD seul / les deux / réflexe seul (R2-Q6)
-  ids          détection imparfaite : faux positifs / faux négatifs (R2-Q8)
-  sensitivity  coût c(a), pénalité de brèche, δ, α, seuils (R2-Q3)
-  scaling      au-delà de 32 nœuds : espaces, inférence, pas, latence (R2-Q10)
-  latency      latence de reconfiguration RÉELLE (Ryu + Mininet requis) (R2-Q9)
+  seeds        runs N independent seeds (R2-Q5)               python3 experiments.py seeds --scenario iot --n 10 --jobs 2
+  stats        95 % CI + paired Wilcoxon / t, phase 2 vs 3 (R2-Q5)  python3 experiments.py stats "runs/seeds_iot/s*"
+  holdout      trained defender vs never-seen attackers (R2-Q7)
+               + re-implemented literature baselines (R1)         python3 experiments.py holdout runs/<run>
+               (seen_in_training column; --extra-attackers a.zip,b.zip: PPO from other seeds)
+  league_compare  with / without league training, per attacker type (95 % CI, paired t)
+  ablation     honeypot only / MTD only / both / reflex only (R2-Q6)
+  ids          imperfect detection: false positives / false negatives (R2-Q8)
+  sensitivity  cost c(a), breach penalty, δ, α, thresholds (R2-Q3)
+  scaling      beyond 32 nodes: spaces, inference, step, latency (R2-Q10)
+  latency      REAL reconfiguration latency (Ryu + Mininet required) (R2-Q9)
 
-Toutes les expériences utilisent par défaut le backend sim (même jeu) ; `--backend ryu`
-les rejoue sur le vrai réseau.
+All experiments use the sim backend by default (same game); `--backend ryu`
+replays them on the real network.
 """
 import argparse
 import glob
@@ -73,7 +73,6 @@ def fmt(d, keys=("ttc", "defense_success", "atk_return", "def_return", "resource
     return out
 
 
-# ----------------------------------------------------------------------
 def cmd_seeds(a):
     out = Path(a.out or f"runs/seeds_{a.scenario}")
     out.mkdir(parents=True, exist_ok=True)
@@ -87,10 +86,10 @@ def cmd_seeds(a):
         with open(out / f"s{s}.log", "w") as f:
             return s, subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT)
     if a.backend == "ryu":
-        a.jobs = 1                                # un seul réseau : graines en série
+        a.jobs = 1
     with ThreadPoolExecutor(a.jobs) as ex:
         for s, rc in ex.map(one, range(a.start, a.start + a.n)):
-            print(f"graine {s} : {'OK' if rc == 0 else 'ÉCHEC rc=%d' % rc}", flush=True)
+            print(f"seed {s}: {'OK' if rc == 0 else 'FAILED rc=%d' % rc}", flush=True)
 
 
 def steady(run, phase, window):
@@ -110,7 +109,7 @@ def cmd_stats(a):
                 s.update(run=r, phase=ph)
                 rows.append(s)
     d = pd.DataFrame(rows)
-    print(f"{len(runs)} runs, régime établi = {a.window} derniers épisodes de chaque phase\n")
+    print(f"{len(runs)} runs, steady state = last {a.window} episodes of each phase\n")
     table = []
     for ph, g in d.groupby("phase"):
         row = {"phase": ph, "n": len(g)}
@@ -135,10 +134,10 @@ def cmd_stats(a):
                               wilcoxon_p=(w.pvalue if w else np.nan),
                               t=tt.statistic, t_p=tt.pvalue, cohen_dz=dz))
     if tests:
-        print("\nTests appariés phase 3 vs phase 2 (par graine) :")
+        print("\nPaired tests, phase 3 vs phase 2 (per seed):")
         print(pd.DataFrame(tests).round(5).to_string(index=False))
         if len(common) < 6:
-            print("(Wilcoxon nécessite >= 6 graines pour pouvoir atteindre p < 0.05)")
+            print("(Wilcoxon needs >= 6 seeds to be able to reach p < 0.05)")
     out = Path(a.out or "results")
     out.mkdir(parents=True, exist_ok=True)
     d.to_csv(out / "stats_per_seed.csv", index=False)
@@ -151,7 +150,7 @@ LEAGUE_ATTACKER_KEYS = ("phase1", "phase2", "greedy", "random", "oracle", "steal
 
 
 def league_info(run, cfg):
-    """(ligue activée ?, membres réellement présents dans le pool permanent du run)."""
+    """(league enabled?, members actually present in the run's permanent pool)."""
     lg = (cfg.get("self_play") or {}).get("league") or {}
     if not lg.get("enabled", False):
         return False, set()
@@ -164,13 +163,13 @@ def league_info(run, cfg):
 def _extra_label(path):
     p = Path(path).resolve()
     run = p.parent.parent if p.parent.name == "models" else p.parent
-    return f"PPO autre run ({run.parent.name}/{run.name}, {p.stem})"
+    return f"PPO other run ({run.parent.name}/{run.name}, {p.stem})"
 
 
 def holdout_attackers(run, cfg, extra=()):
-    """Attaquants du test hors pool, chacun avec sa clé et son statut « vu à l'entraînement ».
-    Retourne {libellé: (clé, vu, fabrique)}. Sans ligue, libellés identiques à la version
-    d'origine (seul le co-évolué est vu)."""
+    """Attackers of the out-of-pool test, each with its key and "seen in training" status.
+    Returns {label: (key, seen, factory)}. Without league, only the co-evolved attacker
+    is seen."""
     m = Path(run) / "models"
     league_on, members = league_info(run, cfg)
 
@@ -179,21 +178,21 @@ def holdout_attackers(run, cfg, extra=()):
 
     def lab(base, k, unseen_suffix=""):
         if seen(k):
-            return f"{base} (vu : ligue)"
+            return f"{base} (seen: league)"
         return base + unseen_suffix
 
-    att = {"co-évolué (fin phase 3)": ("coevolved", True, lambda: PPOAttacker(_load_policy(m / "attacker_phase3")))}
-    att[lab("PPO gelé fin phase 2", "phase2", " (hors pool)")] = \
+    att = {"co-evolved (end of phase 3)": ("coevolved", True, lambda: PPOAttacker(_load_policy(m / "attacker_phase3")))}
+    att[lab("PPO frozen end of phase 2", "phase2", " (out of pool)")] = \
         ("phase2", seen("phase2"), lambda: PPOAttacker(_load_policy(m / "attacker_phase2")))
-    att[lab("PPO gelé fin phase 1", "phase1", " (hors pool)")] = \
+    att[lab("PPO frozen end of phase 1", "phase1", " (out of pool)")] = \
         ("phase1", seen("phase1"), lambda: PPOAttacker(_load_policy(m / "attacker_phase1")))
-    for base, k in (("scripté oracle", "oracle"), ("scripté glouton", "greedy"),
-                    ("scripté furtif", "stealthy"), ("aléatoire", "random")):
+    for base, k in (("scripted oracle", "oracle"), ("scripted greedy", "greedy"),
+                    ("scripted stealthy", "stealthy"), ("random", "random")):
         att[lab(base, k)] = (k, seen(k), (lambda kk=k: make_attacker(kk, 3)))
     own = (m / "attacker_phase3.zip").resolve()
     for path in extra:
         if Path(path).resolve() == own:
-            raise ValueError(f"--extra-attackers : {path} est l'attaquant co-évolué de ce run, pas un inconnu")
+            raise ValueError(f"--extra-attackers: {path} is the co-evolved attacker of this run, not an unseen one")
         if not Path(path).is_file():
             raise FileNotFoundError(path)
         att[_extra_label(path)] = ("other_seed", False, (lambda pp=path: PPOAttacker(_load_policy(pp))))
@@ -205,15 +204,13 @@ def cmd_holdout(a):
     cfg = _run_cfg(run)
     cfg["backend"]["kind"] = a.backend
     m = run / "models"
-    defenders = {"PPO dynamique (ce travail)": ("ppo", lambda: PPODefender(_load_policy(m / "defender_phase3"), "ppo"))}
-    for name, key in (("statique (phase 2)", "static"), ("MTD adaptative à seuils [8]", "rule_adaptive"),
-                      ("RHM périodique [12]", "rhm"), ("aucune", "none")):
+    defenders = {"dynamic PPO (this work)": ("ppo", lambda: PPODefender(_load_policy(m / "defender_phase3"), "ppo"))}
+    for name, key in (("static (phase 2)", "static"), ("threshold-based adaptive MTD [8]", "rule_adaptive"),
+                      ("periodic RHM [12]", "rhm"), ("none", "none")):
         defenders[name] = (key, lambda k=key: make_defender(k, cfg, 7))
-    # Borne supérieure NON déployable : voit les compromissions réelles (Reviewer 2 Q8 :
-    # montre ce que le modèle de détection permet au mieux d'atteindre).
-    defenders["borne sup. omnisciente (non déployable)"] = ("omniscient", lambda: make_defender("omniscient", cfg, 7))
+    defenders["omniscient upper bound (not deployable)"] = ("omniscient", lambda: make_defender("omniscient", cfg, 7))
     if a.single_agent and Path(a.single_agent).exists():
-        defenders["PPO mono-agent, adversaire gelé [28,40]"] = \
+        defenders["single-agent PPO, frozen opponent [28,40]"] = \
             ("single_agent", lambda: PPODefender(_load_policy(a.single_agent), "ppo_static_adv"))
     if getattr(a, "defenders", None):
         keep = set(a.defenders.split(","))
@@ -222,7 +219,7 @@ def cmd_holdout(a):
     attackers = holdout_attackers(run, cfg, extra)
     league_on, members = league_info(run, cfg)
     if league_on:
-        print(f"[holdout] run entraîné avec league training, membres vus : {sorted(members)}")
+        print(f"[holdout] run trained with league training, seen members: {sorted(members)}")
     rows = []
     for dn, (dk, df) in defenders.items():
         for an, (ak, seen, af) in attackers.items():
@@ -237,10 +234,10 @@ def cmd_holdout(a):
     out.mkdir(parents=True, exist_ok=True)
     df_rows = pd.DataFrame(rows)
     df_rows.to_csv(out / "holdout.csv", index=False)
-    print("\nTaux de succès défensif (lignes : défenseurs, colonnes : attaquants)")
-    for flag, title in ((True, "Attaquants VUS à l'entraînement (co-évolué"
-                         + (" + membres de la ligue" if league_on else "") + ")"),
-                        (False, "Attaquants INCONNUS (jamais vus à l'entraînement)")):
+    print("\nDefense success rate (rows: defenders, columns: attackers)")
+    for flag, title in ((True, "Attackers SEEN in training (co-evolved"
+                         + (" + league members" if league_on else "") + ")"),
+                        (False, "UNSEEN attackers (never seen in training)")):
         sub = df_rows[df_rows.seen_in_training == flag]
         if len(sub):
             piv = sub.pivot(index="defender", columns="attacker", values="defense_success")
@@ -249,9 +246,9 @@ def cmd_holdout(a):
 
 
 def cmd_league_compare(a):
-    """Compare, pour le défenseur PPO, le succès défensif par type d'attaquant entre des
-    runs sans ligue (--ref) et avec ligue (--league), appariés par graine
-    (training.seed). Les attaquants « other_seed » sont moyennés par run."""
+    """Compare, for the PPO defender, defense success per attacker type between runs
+    without league (--ref) and with league (--league), paired by seed
+    (training.seed). "other_seed" attackers are averaged per run."""
     from scipy import stats as st
 
     def load(globs, variant):
@@ -259,7 +256,7 @@ def cmd_league_compare(a):
         for r in sorted(p for g in globs for p in glob.glob(g) if Path(p).is_dir()):
             f = Path(r) / a.eval_dir / "holdout.csv"
             if not f.is_file():
-                print(f"[league_compare] pas de {f}, ignoré")
+                print(f"[league_compare] no {f}, skipped")
                 continue
             d = pd.read_csv(f)
             d = d[d.defender_key == "ppo"].copy()
@@ -316,8 +313,8 @@ def _phase3_variant(a, name, overrides, seed):
 
 
 def _variants(a, variants):
-    """Chaque variante est entraînée sur plusieurs graines (--seeds) : moyenne ± IC95 %
-    entre graines + test t apparié contre la variante de référence (1re de la liste)."""
+    """Each variant is trained on several seeds (--seeds): mean ± 95 % CI across
+    seeds + paired t-test against the reference variant (first in the list)."""
     from scipy import stats as st
     Path(a.out).mkdir(parents=True, exist_ok=True)
     seeds = [int(x) for x in str(a.seeds).split(",")]
@@ -361,10 +358,9 @@ def cmd_ablation(a):
                   "mtd_seul": ["defense.levers=[mtd]"],
                   "sans_reflexe_seuils": ["thresholds.mode=none"],
                   "seuils_en_masque": ["thresholds.mode=mask"]})
-    # réflexe seul (aucune politique apprise), évalué contre le même attaquant
     cfg = load_config(a.scenario)
     d = evaluate(cfg, PPOAttacker(_load_policy(a.init_attacker)), make_defender("rule_adaptive", cfg), 300)
-    print(f"\nréflexe seul (Algorithme 1 sans PPO) vs attaquant initial : DSR {d.defense_success.mean():.3f}, "
+    print(f"\nreflex only (Algorithm 1 without PPO) vs initial attacker: DSR {d.defense_success.mean():.3f}, "
           f"TTC {d.ttc.mean():.1f}")
 
 
@@ -400,7 +396,7 @@ def cmd_ids(a):
             r.update(fmt(d))
             r["false_positives"] = d.false_positives.mean()
             rows.append(r)
-            print(f"FP/pas={fp:.2f}  détection×{fn:.2f}  DSR {r['defense_success']:.2f}  TTC {r['ttc']:.1f}  "
+            print(f"FP/step={fp:.2f}  detection×{fn:.2f}  DSR {r['defense_success']:.2f}  TTC {r['ttc']:.1f}  "
                   f"res {r['resources_mean']:.3f}", flush=True)
     out = Path(a.out or run / "eval")
     out.mkdir(parents=True, exist_ok=True)
@@ -446,7 +442,7 @@ def cmd_scaling(a):
 
 
 def cmd_latency(a):
-    """Latence de reconfiguration réelle : contrôleur (jusqu'aux BarrierReply) et bout en bout."""
+    """Real reconfiguration latency: controller (up to BarrierReply) and end to end."""
     cfg = load_config(a.scenario, ["backend.kind=ryu"])
     be = make_backend(cfg)
     g = DeceptionGame(cfg, be, seed=0)
@@ -480,18 +476,18 @@ def main():
     p = sp.add_parser("stats"); p.add_argument("runs", nargs="+"); p.add_argument("--window", type=int, default=200); p.add_argument("--out")
     p = sp.add_parser("holdout"); p.add_argument("run"); p.add_argument("--episodes", type=int, default=300)
     p.add_argument("--backend", default="sim"); p.add_argument("--single-agent", default=None,
-                                                               help="defender_phase3.zip d'un run mode=defender_only"); p.add_argument("--out")
+                                                               help="defender_phase3.zip of a mode=defender_only run"); p.add_argument("--out")
     p.add_argument("--extra-attackers", default=None,
-                   help="attacker_phase3.zip d'AUTRES graines (séparés par des virgules) : attaquants inconnus")
+                   help="attacker_phase3.zip of OTHER seeds (comma-separated): unseen attackers")
     p.add_argument("--defenders", default=None,
-                   help="sous-ensemble de défenseurs : ppo,static,rule_adaptive,rhm,none,omniscient,single_agent")
-    p = sp.add_parser("league_compare"); p.add_argument("--ref", nargs="+", required=True, help="runs sans ligue (glob)")
-    p.add_argument("--league", nargs="+", required=True, help="runs avec ligue (glob)")
-    p.add_argument("--eval-dir", default="eval", help="sous-dossier contenant holdout.csv"); p.add_argument("--out", required=True)
+                   help="subset of defenders: ppo,static,rule_adaptive,rhm,none,omniscient,single_agent")
+    p = sp.add_parser("league_compare"); p.add_argument("--ref", nargs="+", required=True, help="runs without league (glob)")
+    p.add_argument("--league", nargs="+", required=True, help="runs with league (glob)")
+    p.add_argument("--eval-dir", default="eval", help="sub-directory containing holdout.csv"); p.add_argument("--out", required=True)
     for name in ("ablation", "sensitivity"):
         p = sp.add_parser(name); p.add_argument("--scenario", default="iot")
-        p.add_argument("--init-attacker", required=True, help="attacker_phase2.zip d'un run de référence")
-        p.add_argument("--seeds", default="0,1,2", help="graines séparées par des virgules (>= 3 recommandé)")
+        p.add_argument("--init-attacker", required=True, help="attacker_phase2.zip of a reference run")
+        p.add_argument("--seeds", default="0,1,2", help="comma-separated seeds (>= 3 recommended)")
         p.add_argument("--jobs", type=int, default=2)
         p.add_argument("--episodes3", type=int, default=None); p.add_argument("--window", type=int, default=200); p.add_argument("--out")
     p = sp.add_parser("ids"); p.add_argument("run"); p.add_argument("--episodes", type=int, default=300); p.add_argument("--out")

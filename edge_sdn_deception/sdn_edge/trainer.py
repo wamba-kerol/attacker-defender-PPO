@@ -1,18 +1,18 @@
 """
-Protocole d'entraînement en trois phases (§5.1.3) et auto-jeu adversarial (Algorithme 1).
+Three-phase training protocol (§5.1.3) and adversarial self-play (Algorithm 1).
 
-  Phase 1 : attaquant PPO contre aucune défense
-  Phase 2 : le même attaquant contre la défense statique (⌊NE/2⌋ honeypots + MTD périodique)
-  Phase 3 : auto-jeu — attaquant et défenseur PPO co-évoluent contre des pools des
-            5 dernières versions de l'adversaire (FIFO, tirage uniforme à chaque épisode)
-            + option « league training » (self_play.league, désactivée par défaut) : pool
-            PERMANENT d'attaquants (snapshots des phases 1-2, attaquants scriptés) contre
-            lequel le défenseur s'entraîne avec la probabilité p_league
+  Phase 1 : PPO attacker against no defense
+  Phase 2 : the same attacker against the static defense (⌊NE/2⌋ honeypots + periodic MTD)
+  Phase 3 : self-play — PPO attacker and defender co-evolve against pools of the
+            opponent's last 5 versions (FIFO, uniform sampling at every episode)
+            + "league training" option (self_play.league, disabled by default): a
+            PERMANENT pool of attackers (snapshots of phases 1-2, scripted attackers)
+            the defender trains against with probability p_league
 
-Les deux agents agissent dans le MÊME épisode du MÊME réseau (un seul Mininet/Ryu) :
-la collecte de transitions est donc faite ici, pas par `model.learn()`. Chaque agent
-remplit son propre MaskableRolloutBuffer et appelle `model.train()` (la mise à jour
-PPO de sb3-contrib, inchangée) quand son buffer est plein.
+Both agents act in the SAME episode of the SAME network (a single Mininet/Ryu):
+transitions are therefore collected here, not by `model.learn()`. Each agent fills
+its own MaskableRolloutBuffer and calls `model.train()` (the unchanged sb3-contrib
+PPO update) when its buffer is full.
 """
 from __future__ import annotations
 
@@ -40,9 +40,6 @@ from .policies import (DefenderController, NoDefense, PPOAttacker, PPODefender,
 from .recorder import Recorder
 
 
-# ==========================================================================
-#  PPO piloté manuellement
-# ==========================================================================
 class _Forward(KVWriter):
     def __init__(self, recorder: Recorder, agent: str, phase_ref: Dict[str, int]):
         self.r, self.agent, self.phase_ref = recorder, agent, phase_ref
@@ -57,7 +54,7 @@ class _Forward(KVWriter):
 
 
 class Learner:
-    """Agent PPO qui apprend pendant que l'on pilote le jeu à la main."""
+    """PPO agent that learns while the game is driven by hand."""
 
     def __init__(self, name: str, model: MaskablePPO, recorder: Recorder, phase_ref: Dict[str, int]):
         self.name = name
@@ -67,7 +64,7 @@ class Learner:
         self._start = True
         self._pending = None
         model.set_logger(Logger(folder=None, output_formats=[_Forward(recorder, name, phase_ref)]))
-        model._current_progress_remaining = 1.0          # lr et clipping constants (Table 4)
+        model._current_progress_remaining = 1.0
         self.updates = 0
 
     def act(self, obs: np.ndarray, mask: np.ndarray) -> int:
@@ -105,7 +102,7 @@ class Learner:
 
 
 class Pool:
-    """Pool FIFO des `size` dernières versions d'une politique, tirage uniforme."""
+    """FIFO pool of the last `size` versions of a policy, uniform sampling."""
 
     def __init__(self, size: int, rng: random.Random):
         self.size, self.rng, self.items = size, rng, []
@@ -124,8 +121,8 @@ LEAGUE_SCRIPTED_MEMBERS = ("greedy", "random", "oracle", "stealthy")
 
 
 class LeaguePool:
-    """Pool PERMANENT d'attaquants (league training) : rien n'est jamais éjecté.
-    Chaque élément est (tag, AttackerController) ; tirage uniforme."""
+    """PERMANENT pool of attackers (league training): nothing is ever evicted.
+    Each item is (tag, AttackerController); uniform sampling."""
 
     def __init__(self, rng: random.Random):
         self.rng, self.items = rng, []
@@ -153,7 +150,7 @@ def make_model(env, ppo_cfg: Dict[str, Any], seed: int, device: str) -> Maskable
 
 
 def environment_report() -> Dict[str, Any]:
-    """Versions logicielles et matériel (Reviewer 2, Q4)."""
+    """Software versions and hardware (Reviewer 2, Q4)."""
     import gymnasium, sb3_contrib, stable_baselines3
     rep = dict(python=sys.version.split()[0], platform=platform.platform(),
                processor=platform.processor() or platform.machine(),
@@ -175,9 +172,6 @@ def environment_report() -> Dict[str, Any]:
     return rep
 
 
-# ==========================================================================
-#  Entraîneur
-# ==========================================================================
 class Trainer:
     def __init__(self, cfg: Dict[str, Any], run_dir: Path, verbose: int = 1,
                  use_mlflow: bool = False, trace: bool = False,
@@ -188,18 +182,18 @@ class Trainer:
         self.resume_from = Path(resume_from) if resume_from else None
         if self.resume_from:
             if self.run_dir.resolve() == self.resume_from.resolve():
-                raise ValueError("le dossier de sortie doit être différent du run source")
+                raise ValueError("the output directory must differ from the source run")
             source_meta = self.resume_from / "run_meta.json"
             if not source_meta.is_file():
-                raise FileNotFoundError(f"métadonnées du run source introuvables : {source_meta}")
+                raise FileNotFoundError(f"source run metadata not found: {source_meta}")
             source_config = json.loads(source_meta.read_text(encoding="utf-8")).get("config", {})
             if (source_config.get("scenario", {}).get("name") != cfg["scenario"]["name"]
                     or source_config.get("backend", {}).get("kind") != cfg["backend"]["kind"]):
-                raise ValueError("le scénario et le backend doivent correspondre au run source")
+                raise ValueError("scenario and backend must match the source run")
             for name in ("attacker_phase3", "defender_phase3"):
                 checkpoint = self.resume_from / "models" / f"{name}.zip"
                 if not checkpoint.is_file():
-                    raise FileNotFoundError(f"checkpoint nécessaire à la reprise introuvable : {checkpoint}")
+                    raise FileNotFoundError(f"checkpoint required to resume not found: {checkpoint}")
         (self.run_dir / "models").mkdir(parents=True, exist_ok=True)
         tr = cfg["training"]
         self.seed = int(tr["seed"])
@@ -212,8 +206,8 @@ class Trainer:
         self.game = DeceptionGame(cfg, self.backend, seed=self.seed)
         if self.backend.name == "ryu":
             info = self.backend.check(self.game)
-            print(f"[backend] Ryu + Mininet OK — {len(info['ryu']['datapaths'])} datapaths connectés, "
-                  f"topologie identique ({self.game.spec.total_nodes} nœuds).")
+            print(f"[backend] Ryu + Mininet OK — {len(info['ryu']['datapaths'])} datapaths connected, "
+                  f"identical topology ({self.game.spec.total_nodes} nodes).")
         self.rec = Recorder(self.run_dir, cfg, use_mlflow=use_mlflow, trace=trace, verbose=verbose)
         self.trace = trace
         self.phase_ref = {"phase": 0}
@@ -231,23 +225,21 @@ class Trainer:
             atk_model = MaskablePPO.load(
                 self.resume_from / "models" / "attacker_phase3.zip",
                 env=AttackerEnv(self.game), device=self.device)
-            print(f"[trainer] attaquant repris depuis {self.resume_from}")
+            print(f"[trainer] attacker resumed from {self.resume_from}")
         else:
             atk_model = make_model(AttackerEnv(self.game), ppo["attacker"], self.seed, self.device)
         if not self.resume_from and tr.get("init_attacker"):
-            # reprise : poids d'un attaquant déjà entraîné (ex. fin de phase 2), hyperparamètres de la config
             src = MaskablePPO.load(tr["init_attacker"], device=self.device)
             atk_model.policy.load_state_dict(src.policy.state_dict())
-            print(f"[trainer] attaquant initialisé depuis {tr['init_attacker']}")
+            print(f"[trainer] attacker initialised from {tr['init_attacker']}")
         self.attacker = Learner("attacker", atk_model, self.rec, self.phase_ref)
         self.defender: Optional[Learner] = None
-        # League training (optionnel) : snapshots figés de l'attaquant, remplis en fin de phase
         lg = (cfg.get("self_play") or {}).get("league") or {}
         self.league_cfg: Optional[Dict[str, Any]] = lg if lg.get("enabled", False) else None
         if self.league_cfg is not None:
             unknown = set(self.league_cfg.get("members", [])) - set(LEAGUE_PPO_MEMBERS + LEAGUE_SCRIPTED_MEMBERS)
             if unknown:
-                raise ValueError(f"self_play.league.members : membres inconnus {sorted(unknown)}")
+                raise ValueError(f"self_play.league.members: unknown members {sorted(unknown)}")
         self._league_snaps: Dict[str, Any] = {}
         self.league: Optional[LeaguePool] = None
         self.atk_pool: Optional[Pool] = None
@@ -256,9 +248,8 @@ class Trainer:
                 self.resume_from / "models" / "defender_phase3.zip",
                 env=DefenderEnv(self.game), device=self.device)
             self.defender = Learner("defender", def_model, self.rec, self.phase_ref)
-            print(f"[trainer] défenseur repris depuis {self.resume_from}")
+            print(f"[trainer] defender resumed from {self.resume_from}")
 
-    # ------------------------------------------------------------------
     def _episode(self, phase: int, atk_learner: Optional[Learner], atk_ctrl,
                  def_learner: Optional[Learner], def_ctrl: Optional[DefenderController],
                  learner_tag: str, opponent_tag: str) -> Dict[str, Any]:
@@ -302,11 +293,10 @@ class Trainer:
         m.update(atk_return=ra_tot, def_return=rd_tot)
         return self.rec.log_episode(phase, learner_tag, opponent_tag, m)
 
-    # ------------------------------------------------------------------
     def _frozen_attacker_snapshot(self):
-        """Snapshot de l'attaquant qui ne consomme PAS le générateur aléatoire de torch
-        (construire une politique tire des poids initiaux) : la suite de l'entraînement
-        est ainsi strictement identique avec ou sans ligue."""
+        """Attacker snapshot that does NOT consume torch's random generator
+        (building a policy draws initial weights): the rest of training is thus
+        strictly identical with or without the league."""
         with th.random.fork_rng(devices=[]):
             return self.attacker.snapshot()
 
@@ -316,16 +306,14 @@ class Trainer:
     def _build_league(self) -> LeaguePool:
         lg = self.league_cfg
         members = list(lg.get("members", []))
-        # générateur dédié : n'altère pas self.pyrng (tirages du pool FIFO)
         league = LeaguePool(random.Random(self.seed + 1_000_003))
         snaps = dict(self._league_snaps)
         tr = self.cfg["training"]
         if "phase2" in members and "phase2" not in snaps and tr.get("init_attacker") and not self.resume_from:
-            # phase 3 lancée seule avec --init-attacker : ce checkpoint tient lieu de phase 2
             snaps["phase2"] = self._frozen_attacker_snapshot()
             if "phase1" in members and "phase1" not in snaps:
-                print("[league] phase 3 seule avec --init-attacker : 'phase2' = attaquant initial, "
-                      "'phase1' ignoré")
+                print("[league] phase 3 alone with --init-attacker: 'phase2' = initial attacker, "
+                      "'phase1' ignored")
         missing = []
         for name in members:
             if name in LEAGUE_PPO_MEMBERS:
@@ -336,33 +324,32 @@ class Trainer:
             else:
                 league.push(make_attacker(name, self.seed), name)
         if missing:
-            print(f"[league] membres indisponibles dans ce run (ignorés) : {missing}")
+            print(f"[league] members unavailable in this run (ignored): {missing}")
         if not league.items:
-            raise ValueError("league.enabled=true mais aucun membre de la ligue n'est disponible")
+            raise ValueError("league.enabled=true but no league member is available")
         mode = self.cfg["self_play"].get("mode", "alternate")
         applied = mode in ("mixed", "alternate")
         if not applied:
-            print(f"[league] mode={mode} : aucun épisode défenseur contre le pool FIFO, la ligue "
-                  f"n'est pas utilisée")
+            print(f"[league] mode={mode}: no defender episode against the FIFO pool, the league "
+                  f"is not used")
         (self.run_dir / "league.json").write_text(json.dumps(dict(
             enabled=True, members=league.tags, requested=members, missing=missing,
             p_league=float(lg.get("p_league", 0.25)), mode=mode, applied=applied), indent=2))
-        print(f"[league] pool permanent : {league.tags}, p_league={float(lg.get('p_league', 0.25))}")
+        print(f"[league] permanent pool: {league.tags}, p_league={float(lg.get('p_league', 0.25))}")
         return league
 
     def _defender_opponent(self, atk_pool: Pool):
-        """Adversaire d'un épisode où seul le défenseur apprend. Sans ligue : strictement
-        le tirage d'origine dans le pool FIFO."""
+        """Opponent of an episode where only the defender learns. Without league: strictly
+        the original draw from the FIFO pool."""
         if self.league is not None and self.league.rng.random() < float(self.league_cfg.get("p_league", 0.25)):
             tag, ctrl = self.league.sample()
             return f"league_{tag}", ctrl
         tag, pol = atk_pool.sample()
         return tag, PPOAttacker(pol, tag)
 
-    # ------------------------------------------------------------------
     def phase1(self, episodes: int):
         self.phase_ref["phase"] = 1
-        print(f"\n=== Phase 1 — attaquant PPO vs aucune défense ({episodes} épisodes) ===")
+        print(f"\n=== Phase 1 — PPO attacker vs no defense ({episodes} episodes) ===")
         ctrl = NoDefense()
         for _ in range(episodes):
             self._episode(1, self.attacker, None, None, ctrl, "attacker", "none")
@@ -372,7 +359,7 @@ class Trainer:
 
     def phase2(self, episodes: int):
         self.phase_ref["phase"] = 2
-        print(f"\n=== Phase 2 — attaquant PPO vs défense statique ({episodes} épisodes) ===")
+        print(f"\n=== Phase 2 — PPO attacker vs static defense ({episodes} episodes) ===")
         ctrl = StaticDefense(self.cfg, self.seed)
         for _ in range(episodes):
             self._episode(2, self.attacker, None, None, ctrl, "attacker", "static")
@@ -384,7 +371,7 @@ class Trainer:
         self.phase_ref["phase"] = 3
         sp = self.cfg["self_play"]
         mode = sp.get("mode", "alternate")
-        print(f"\n=== Phase 3 — auto-jeu adversarial PPO/PPO ({episodes} épisodes, mode={mode}, "
+        print(f"\n=== Phase 3 — adversarial PPO/PPO self-play ({episodes} episodes, mode={mode}, "
               f"pool={sp['pool_size']}) ===")
         if self.defender is None:
             self.defender = Learner("defender", make_model(DefenderEnv(self.game), self.cfg["ppo"]["defender"],
@@ -399,8 +386,6 @@ class Trainer:
         for ep in range(episodes):
             atk_upd, def_upd = self.attacker.updates, self.defender.updates
             if mode == "mixed":
-                # chaque épisode : 50 % courant vs courant (les deux apprennent), 25 % attaquant
-                # vs défenseur tiré du pool, 25 % défenseur vs attaquant tiré du pool
                 u = self.pyrng.random()
                 if u < 0.5:
                     self._episode(3, self.attacker, None, self.defender, None, "both", "current")
@@ -408,13 +393,11 @@ class Trainer:
                     tag, pol = def_pool.sample()
                     self._episode(3, self.attacker, None, None, PPODefender(pol, tag), "attacker", tag)
                 else:
-                    # league training : avec la probabilité p_league, membre de la ligue
                     tag, ctrl = self._defender_opponent(atk_pool)
                     self._episode(3, None, ctrl, self.defender, None, "defender", tag)
             elif mode == "simultaneous":
                 self._episode(3, self.attacker, None, self.defender, None, "both", "current")
             elif mode == "defender_only":
-                # baseline « adversaire stationnaire » : l'attaquant reste gelé (pas de co-évolution)
                 tag, pol = atk_pool.items[0]
                 self._episode(3, None, PPOAttacker(pol, tag), self.defender, None, "defender", tag)
             elif ep % 2 == 0:
@@ -423,7 +406,6 @@ class Trainer:
             else:
                 tag, ctrl = self._defender_opponent(atk_pool)
                 self._episode(3, None, ctrl, self.defender, None, "defender", tag)
-            # Algorithme 1 l. 17 : les politiques mises à jour entrent dans les pools (FIFO)
             if self.attacker.updates > atk_upd:
                 a_ver += 1
                 atk_pool.push(self.attacker.snapshot(), f"atk_v{a_ver}")
@@ -433,7 +415,6 @@ class Trainer:
         self.attacker.model.save(self.run_dir / "models" / "attacker_phase3")
         self.defender.model.save(self.run_dir / "models" / "defender_phase3")
 
-    # ------------------------------------------------------------------
     def run(self, phases: List[int], episodes: int):
         try:
             if 1 in phases:
@@ -443,13 +424,13 @@ class Trainer:
             if 3 in phases:
                 self.phase3(int(self.cfg["training"].get("episodes_phase3") or episodes))
         except BackendError as e:
-            print(f"\n[ERREUR backend] {e}\nLes modèles courants sont sauvegardés dans {self.run_dir/'models'}.")
+            print(f"\n[backend ERROR] {e}\nCurrent models are saved in {self.run_dir/'models'}.")
             self.attacker.model.save(self.run_dir / "models" / "attacker_interrupted")
             if self.defender:
                 self.defender.model.save(self.run_dir / "models" / "defender_interrupted")
             raise
         except KeyboardInterrupt:
-            print("\n[interruption] sauvegarde des modèles…")
+            print("\n[interrupted] saving models…")
             self.attacker.model.save(self.run_dir / "models" / "attacker_interrupted")
             if self.defender:
                 self.defender.model.save(self.run_dir / "models" / "defender_interrupted")

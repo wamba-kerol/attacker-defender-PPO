@@ -1,18 +1,18 @@
 """
-Contrôleurs non appris (défenseurs et attaquants) et adaptateurs de politiques PPO.
+Non-learned controllers (defenders and attackers) and PPO policy adapters.
 
-Défenseurs
-    NoDefense            Phase 1 : aucune défense.
-    StaticDefense        Phase 2 : ⌊NE/2⌋ honeypots au reset + calendrier MTD fixe.
-    ThresholdMTDDefense  Baseline « self-adaptive MTD » à règles (réf. [8]).
-    RandomHostMutation   Baseline RHM périodique aléatoire (réf. [12]).
-    PPODefender          politique apprise (gelée ou courante).
+Defenders
+    NoDefense            Phase 1: no defense.
+    StaticDefense        Phase 2: ⌊NE/2⌋ honeypots at reset + fixed MTD schedule.
+    ThresholdMTDDefense  Rule-based "self-adaptive MTD" baseline (ref. [8]).
+    RandomHostMutation   Periodic random RHM baseline (ref. [12]).
+    PPODefender          learned policy (frozen or current).
 
-Attaquants (évaluation hors-pool, Reviewer 2 Q7)
-    GreedyAttacker       script : scan -> exploit -> pivot vers l'Edge.
-    RandomAttacker       actions valides uniformes.
-    StealthyAttacker     greedy entrecoupé d'attentes (profil bas bruit).
-    PPOAttacker          politique apprise.
+Attackers (out-of-pool evaluation, Reviewer 2 Q7)
+    GreedyAttacker       script: scan -> exploit -> pivot to the Edge.
+    RandomAttacker       uniform valid actions.
+    StealthyAttacker     greedy interleaved with waits (low-noise profile).
+    PPOAttacker          learned policy.
 """
 from __future__ import annotations
 
@@ -21,14 +21,11 @@ from typing import Any, List, Optional
 import numpy as np
 
 
-# ==========================================================================
-#  Défenseurs
-# ==========================================================================
 class DefenderController:
     name = "base"
     learned = False
     enforce_mask = True
-    reflex = False          # True : la réponse graduée de l'Algorithme 1 s'ajoute à l'action
+    reflex = False
 
     def on_reset(self, game) -> None:
         pass
@@ -43,9 +40,9 @@ class NoDefense(DefenderController):
 
 
 class StaticDefense(DefenderController):
-    """Baseline statique reproductible (§5.1.3) : au reset(), ⌊NE/2⌋ honeypots
-    placés au hasard, persistants ; calendrier MTD à période fixe (§5.2.1),
-    indépendant du comportement de l'attaquant."""
+    """Reproducible static baseline (§5.1.3): at reset(), ⌊NE/2⌋ honeypots placed
+    at random, persistent; fixed-period MTD schedule (§5.2.1), independent of the
+    attacker's behaviour."""
     name = "static"
     enforce_mask = False
 
@@ -81,9 +78,9 @@ class StaticDefense(DefenderController):
 
 
 class ThresholdMTDDefense(DefenderController):
-    """Défense adaptative à règles fixes (MTD auto-adaptative à seuils, réf. [8]) :
-    uniquement la réponse graduée de l'Algorithme 1, sans politique apprise.
-    C'est aussi l'ablation « réflexe seul » qui isole l'apport du PPO."""
+    """Fixed-rule adaptive defense (threshold-based self-adaptive MTD, ref. [8]):
+    only Algorithm 1's graded response, no learned policy.
+    This is also the "reflex only" ablation that isolates PPO's contribution."""
     name = "rule_adaptive"
     enforce_mask = True
     reflex = True
@@ -93,7 +90,7 @@ class ThresholdMTDDefense(DefenderController):
 
 
 class RandomHostMutation(DefenderController):
-    """RHM [12] : mutation périodique de nœuds tirés au hasard, sans retour d'information."""
+    """RHM [12]: periodic mutation of randomly drawn nodes, without feedback."""
     name = "rhm"
     enforce_mask = False
 
@@ -113,9 +110,9 @@ class RandomHostMutation(DefenderController):
 
 
 class OmniscientDefense(DefenderController):
-    """Borne supérieure NON déployable : observe les compromissions réelles (game.comp),
-    mute aussitôt le nœud IoT compromis, sinon maintient les leurres actifs.
-    Sert uniquement à situer le plafond imposé par la dynamique du jeu."""
+    """NON-deployable upper bound: observes the actual compromises (game.comp),
+    immediately mutates the compromised IoT node, otherwise keeps decoys active.
+    Only used to locate the ceiling imposed by the game dynamics."""
     name = "omniscient"
     enforce_mask = False
 
@@ -144,9 +141,6 @@ class PPODefender(DefenderController):
         return [int(a)]
 
 
-# ==========================================================================
-#  Attaquants
-# ==========================================================================
 class AttackerController:
     name = "base"
     learned = False
@@ -170,8 +164,8 @@ class RandomAttacker(AttackerController):
 
 
 class GreedyAttacker(AttackerController):
-    """Bot scripté : cartographie, exploite les cibles cartographiées non
-    marquées comme leurres, puis pivote vers le serveur Edge."""
+    """Scripted bot: maps, exploits mapped targets not marked as decoys,
+    then pivots to the Edge server."""
     name = "greedy"
 
     def __init__(self, seed: int = 0, wait_prob: float = 0.0):
@@ -183,7 +177,6 @@ class GreedyAttacker(AttackerController):
         m = game.atk_mask()
         if self.wait_prob and self.rng.random() < self.wait_prob:
             return game.n_atk_actions - 1
-        # 1) pivot si possible
         piv = [k for k in range(len(game.pairs)) if m[2 * N + k]]
         if piv:
             def score(k):
@@ -191,13 +184,11 @@ class GreedyAttacker(AttackerController):
                 dst = j if game.believed[i] else i
                 return (2 if game.is_edge[dst] else 0) - game.ofp[dst]
             return 2 * N + max(piv, key=score)
-        # 2) exploit d'une cible cartographiée sans empreinte de leurre
         prefer_edge = game.target == "edge"
         cands = [i for i in range(N) if m[N + i] and game.ofp[i] == 0
                  and (game.is_edge[i] == prefer_edge)]
         if cands:
             return N + int(self.rng.choice(cands))
-        # 3) scan d'une cible non cartographiée du bon type
         pool = [i for i in range(N) if game.oscan[i] == 0 and game.is_edge[i] == prefer_edge]
         if not pool:
             pool = [i for i in range(N) if game.oscan[i] == 0]
@@ -207,8 +198,8 @@ class GreedyAttacker(AttackerController):
 
 
 class OracleAttacker(GreedyAttacker):
-    """Greedy qui connaît la topologie fixe (nœuds vulnérables) : borne de ce qu'un
-    attaquant PPO entraîné sans défense peut apprendre (il mémorise la topologie)."""
+    """Greedy that knows the fixed topology (vulnerable nodes): bound on what a PPO
+    attacker trained without defense can learn (it memorises the topology)."""
     name = "oracle"
 
     def act(self, game) -> int:
@@ -266,7 +257,7 @@ def make_attacker(name: str, seed: int = 0) -> AttackerController:
 
 
 def play_episode(game, attacker: AttackerController, defender: DefenderController):
-    """Épisode complet entre deux contrôleurs (évaluation)."""
+    """Full episode between two controllers (evaluation)."""
     game.reset()
     attacker.on_reset(game)
     defender.on_reset(game)

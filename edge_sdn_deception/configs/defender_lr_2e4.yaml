@@ -1,4 +1,3 @@
-# Follow-up experiment: raise only the defender learning rate from 1e-4 to 2e-4.
 ppo:
   defender:
     gamma: 0.995

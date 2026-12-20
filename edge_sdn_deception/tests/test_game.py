@@ -1,4 +1,4 @@
-"""Tests unitaires (sans réseau) : python3 -m pytest tests/test_game.py -q"""
+"""Unit tests (no network): python3 -m pytest tests/test_game.py -q"""
 import sys
 from pathlib import Path
 
@@ -21,8 +21,8 @@ def game(scen="iot", ov=()):
 def test_sizes_match_article():
     g, _ = game()
     assert g.spec.total_nodes == 32
-    assert g.n_atk_actions == 2 * 24 + 24 * 23 // 2 + 1 == 325      # Eq. (7)
-    assert g.n_def_actions == 4 + 24 + 1                              # Eq. (10)
+    assert g.n_atk_actions == 2 * 24 + 24 * 23 // 2 + 1 == 325
+    assert g.n_def_actions == 4 + 24 + 1
 
 
 def test_observation_shapes_and_masks():
@@ -30,7 +30,7 @@ def test_observation_shapes_and_masks():
     assert g.atk_obs().shape == (g.atk_obs_dim,)
     assert g.def_obs().shape == (g.def_obs_dim,)
     m = g.atk_mask()
-    assert m[-1] and m[:g.N].all() and not m[g.N:2 * g.N].any()       # rien d'exploitable au départ
+    assert m[-1] and m[:g.N].all() and not m[g.N:2 * g.N].any()
 
 
 def test_mtd_invalidates_attacker_map():
@@ -38,13 +38,13 @@ def test_mtd_invalidates_attacker_map():
     g.oscan[0] = 1
     g.known[0] = g.version[0]
     g.defender_act([g.encode_def("mtd", 0)], enforce_mask=False)
-    g.attacker_act(g.N + 0)                                            # exploit(0) sur adresse périmée
+    g.attacker_act(g.N + 0)
     assert g.stats.mtd_invalidations == 1 and g.oscan[0] == 0
 
 
 def test_rewards_eq8_eq11():
     g, cfg = game()
-    g.attacker_act(g.n_atk_actions - 1)                                # wait
+    g.attacker_act(g.n_atk_actions - 1)
     g.defender_act([g.encode_def("mtd", 3)], enforce_mask=False)
     ra, rd = g.end_step()
     assert ra == -cfg["rewards"]["delta"]

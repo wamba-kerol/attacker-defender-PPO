@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-Figures de l'article à partir d'un ou plusieurs runs (episodes.csv).
+Article figures from one or several runs (episodes.csv).
 
-    python3 plots.py runs/<run>                    # un run
-    python3 plots.py runs/scenario1_iot_sim_s*     # plusieurs graines -> moyenne ± IC 95 %
+    python3 plots.py runs/<run>                    # one run
+    python3 plots.py runs/scenario1_iot_sim_s*     # several seeds -> mean ± 95 % CI
     python3 plots.py --combine-parts --out runs/combined/figures runs/part1 runs/part2 runs/part3
 
-Produit dans <premier run>/figures/ (ou --out) :
-  fig_ttc.png            TTC par phase (Fig. 4 / 9)
-  fig_rewards.png        récompenses cumulées attaquant / défenseur (Fig. 5 / 10)
-  fig_defense_success.png taux de succès défensif (Fig. 6 / 11)
-  fig_deception.png      captures honeypot + invalidations MTD ; ressources ; latence (Fig. 7 / 12)
-  fig_actions.png        répartition des actions de l'attaquant (Fig. 8 / 13)
-  fig_ppo.png            diagnostics PPO des deux agents (entropie, KL, pertes, var. expliquée)
-  summary.csv / summary.md  régime établi (200 derniers épisodes) par phase
+Writes into <first run>/figures/ (or --out):
+  fig_ttc.png            TTC per phase (Fig. 4 / 9)
+  fig_rewards.png        cumulative attacker / defender rewards (Fig. 5 / 10)
+  fig_defense_success.png defense success rate (Fig. 6 / 11)
+  fig_deception.png      honeypot captures + MTD invalidations; resources; latency (Fig. 7 / 12)
+  fig_actions.png        attacker action distribution (Fig. 8 / 13)
+  fig_ppo.png            PPO diagnostics of both agents (entropy, KL, losses, explained var.)
+  summary.csv / summary.md  steady state (last 200 episodes) per phase
 """
 import argparse
 import glob
@@ -27,8 +27,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-PHASE_NAME = {1: "Phase 1 — sans défense", 2: "Phase 2 — défense statique", 3: "Phase 3 — défense dynamique (PPO)"}
-PHASE_COLOR = {1: "#d62728", 2: "#ff7f0e", 3: "#2ca02c"}   # ordre catégoriel fixe
+PHASE_NAME = {1: "Phase 1 — no defense", 2: "Phase 2 — static defense", 3: "Phase 3 — dynamic defense (PPO)"}
+PHASE_COLOR = {1: "#d62728", 2: "#ff7f0e", 3: "#2ca02c"}
 INK, INK2, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
@@ -49,19 +49,19 @@ def load(paths, combine_parts=False):
                 if required.issubset(d.columns):
                     d["honeypot_captures"] = d["deception_events"] - d["mtd_invalidations"]
                     if (d["honeypot_captures"].dropna() < 0).any():
-                        raise ValueError(f"{f}: deception_events est inférieur à mtd_invalidations")
+                        raise ValueError(f"{f}: deception_events is lower than mtd_invalidations")
                 elif available:
                     missing = ", ".join(sorted(required - set(d.columns)))
-                    raise ValueError(f"{f}: impossible de reconstituer honeypot_captures; colonnes absentes: {missing}")
+                    raise ValueError(f"{f}: cannot rebuild honeypot_captures; missing columns: {missing}")
             d["run"] = str(p)
             frames.append(d)
     if not frames:
-        sys.exit("aucun episodes.csv trouvé")
+        sys.exit("no episodes.csv found")
     if combine_parts:
         scenarios = {str(d["scenario"].iloc[0]) for d in frames}
         seeds = {int(d["seed"].iloc[0]) for d in frames}
         if len(scenarios) != 1 or len(seeds) != 1:
-            sys.exit("--combine-parts exige des fragments du même scénario et de la même graine")
+            sys.exit("--combine-parts requires fragments of the same scenario and the same seed")
         next_episode = {}
         next_global_episode = 1
         combined = []
@@ -83,7 +83,7 @@ def load(paths, combine_parts=False):
 
 
 def smooth_band(d, phase, col, win):
-    """Moyenne glissante par run, puis moyenne ± IC95 % entre runs."""
+    """Rolling mean per run, then mean ± 95 % CI across runs."""
     sub = d[d.phase == phase]
     curves = []
     for _, g in sub.groupby("run"):
@@ -108,7 +108,7 @@ def line_by_phase(ax, d, col, win, phases=(1, 2, 3), label=True):
         ax.plot(mean.index, mean.values, color=c, label=PHASE_NAME[ph] if label else None)
         if n > 1:
             ax.fill_between(mean.index, (mean - ci).values, (mean + ci).values, color=c, alpha=0.18, lw=0)
-    ax.set_xlabel("épisode (dans la phase)")
+    ax.set_xlabel("episode (within phase)")
 
 
 def fig_ttc(d, out, win, title):
@@ -116,7 +116,7 @@ def fig_ttc(d, out, win, title):
     line_by_phase(ax, d, "ttc", win)
     hz = d["sim_time"].max()
     ax.set_ylabel("Time to compromise (s)")
-    ax.set_title(f"{title} — TTC (moy. glissante {win} ép.; censuré à l'horizon)", color=INK, fontsize=10)
+    ax.set_title(f"{title} — TTC (rolling mean {win} ep.; censored at horizon)", color=INK, fontsize=10)
     ax.legend(loc="best")
     fig.tight_layout()
     fig.savefig(out / "fig_ttc.png")
@@ -125,18 +125,18 @@ def fig_ttc(d, out, win, title):
 
 def fig_rewards(d, out, title):
     fig, axs = plt.subplots(1, 2, figsize=(11, 4))
-    for ax, col, lab, phases in ((axs[0], "atk_return", "attaquant", (1, 2, 3)),
-                                 (axs[1], "def_return", "défenseur", (2, 3))):
+    for ax, col, lab, phases in ((axs[0], "atk_return", "attacker", (1, 2, 3)),
+                                 (axs[1], "def_return", "defender", (2, 3))):
         for ph in phases:
             for k, (_, g) in enumerate(d[d.phase == ph].groupby("run")):
                 g = g.sort_values("episode")
                 ax.plot(g.episode, g[col].cumsum(), color=PHASE_COLOR[ph], alpha=1.0 if k == 0 else 0.35,
                         lw=2 if k == 0 else 1, label=PHASE_NAME[ph] if k == 0 else None)
         ax.axhline(0, color=INK2, lw=1)
-        ax.set_ylabel(f"récompense cumulée {lab}")
-        ax.set_xlabel("épisode (dans la phase)")
+        ax.set_ylabel(f"cumulative {lab} reward")
+        ax.set_xlabel("episode (within phase)")
         ax.legend(loc="best", fontsize=8)
-    fig.suptitle(f"{title} — récompenses cumulées", color=INK, fontsize=10)
+    fig.suptitle(f"{title} — cumulative rewards", color=INK, fontsize=10)
     fig.tight_layout()
     fig.savefig(out / "fig_rewards.png")
     plt.close(fig)
@@ -146,8 +146,8 @@ def fig_dsr(d, out, win, title):
     fig, ax = plt.subplots(figsize=(7, 4))
     line_by_phase(ax, d, "defense_success", win, phases=(2, 3))
     ax.set_ylim(-0.02, 1.02)
-    ax.set_ylabel("taux de succès défensif")
-    ax.set_title(f"{title} — succès défensif (moy. glissante {win} ép.)", color=INK, fontsize=10)
+    ax.set_ylabel("defense success rate")
+    ax.set_title(f"{title} — defense success (rolling mean {win} ep.)", color=INK, fontsize=10)
     ax.legend(loc="best")
     fig.tight_layout()
     fig.savefig(out / "fig_defense_success.png")
@@ -156,17 +156,17 @@ def fig_dsr(d, out, win, title):
 
 def fig_deception(d, out, win, title):
     fig, axs = plt.subplots(1, 4, figsize=(17, 3.8))
-    for ax, col, lab in ((axs[0], "mtd_invalidations", "invalidations MTD / épisode"),
-                         (axs[1], "honeypot_captures", "captures honeypot / épisode"),
-                         (axs[2], "resources_mean", "fraction de ressources Edge"),
-                         (axs[3], "latency_ms_mean", "latence trafic légitime (ms)")):
+    for ax, col, lab in ((axs[0], "mtd_invalidations", "MTD invalidations / episode"),
+                         (axs[1], "honeypot_captures", "honeypot captures / episode"),
+                         (axs[2], "resources_mean", "Edge resource fraction"),
+                         (axs[3], "latency_ms_mean", "legitimate traffic latency (ms)")):
         line_by_phase(ax, d, col, win, label=(ax is axs[0]))
         ax.set_ylabel(lab)
     if "latency_ms_mean" in d:
         axs[3].axhline(50, color=INK2, lw=1, ls="--")
-        axs[3].text(1, 50, " plafond 50 ms", color=INK2, va="bottom", fontsize=8)
+        axs[3].text(1, 50, " 50 ms ceiling", color=INK2, va="bottom", fontsize=8)
     axs[0].legend(loc="best", fontsize=8)
-    fig.suptitle(f"{title} — pression de déception et coût opérationnel", color=INK, fontsize=10)
+    fig.suptitle(f"{title} — deception pressure and operational cost", color=INK, fontsize=10)
     fig.tight_layout()
     fig.savefig(out / "fig_deception.png")
     plt.close(fig)
@@ -174,7 +174,7 @@ def fig_deception(d, out, win, title):
 
 def fig_actions(d, out, title):
     kinds = ["scan", "exploit", "pivot", "wait"]
-    lab = {"scan": "scan", "exploit": "exploit", "pivot": "pivot", "wait": "attente"}
+    lab = {"scan": "scan", "exploit": "exploit", "pivot": "pivot", "wait": "wait"}
     phases = sorted(d.phase.unique())
     fig, ax = plt.subplots(figsize=(7, 4))
     x = np.arange(len(kinds))
@@ -189,8 +189,8 @@ def fig_actions(d, out, title):
                 ax.text(b.get_x() + b.get_width() / 2, v + 1, f"{v:.0f}", ha="center", fontsize=8, color=INK)
     ax.set_xticks(x)
     ax.set_xticklabels([lab[a] for a in kinds])
-    ax.set_ylabel("% des actions de l'attaquant")
-    ax.set_title(f"{title} — répartition des actions de l'attaquant", color=INK, fontsize=10)
+    ax.set_ylabel("% of attacker actions")
+    ax.set_title(f"{title} — attacker action distribution", color=INK, fontsize=10)
     ax.legend(loc="upper right", fontsize=8)
     fig.tight_layout()
     fig.savefig(out / "fig_actions.png")
@@ -198,8 +198,8 @@ def fig_actions(d, out, title):
 
 
 def fig_ppo(paths, out, title, combine_parts=False):
-    keys = [("entropy_loss", "entropie (−perte)", -1), ("approx_kl", "KL approx.", 1),
-            ("value_loss", "perte de valeur", 1), ("explained_variance", "variance expliquée", 1)]
+    keys = [("entropy_loss", "entropy (−loss)", -1), ("approx_kl", "approx. KL", 1),
+            ("value_loss", "value loss", 1), ("explained_variance", "explained variance", 1)]
     fig, axs = plt.subplots(1, 4, figsize=(17, 3.6))
     colors = {"attacker": "#257de0", "defender": "#00b894"}
     any_ = False
@@ -221,22 +221,22 @@ def fig_ppo(paths, out, title, combine_parts=False):
                     ax.plot(np.arange(offset, offset + len(group)), sgn * group[k],
                             color=color, linestyle=style, label=label, lw=1.5)
                     ax.set_title(lab, fontsize=9, color=INK)
-                    ax.set_xlabel("mise à jour PPO")
+                    ax.set_xlabel("PPO update")
             offset += len(group)
     if any_:
         axs[0].legend(fontsize=8)
-        suffix = " (fragments combinés)" if combine_parts else " (premier run)"
-        fig.suptitle(f"{title} — diagnostics PPO{suffix}", color=INK, fontsize=10)
+        suffix = " (combined fragments)" if combine_parts else " (first run)"
+        fig.suptitle(f"{title} — PPO diagnostics{suffix}", color=INK, fontsize=10)
         fig.tight_layout()
         fig.savefig(out / "fig_ppo.png")
     plt.close(fig)
 
 
-METRICS = [("ttc", "TTC (s)"), ("defense_success", "succès défensif"), ("atk_return", "R_atk / ép."),
-           ("def_return", "R_def / ép."), ("honeypot_captures", "captures honeypot"),
-           ("mtd_invalidations", "invalidations MTD"), ("resources_mean", "ressources"),
-           ("latency_ms_mean", "latence (ms)"), ("reconfig_ms_mean", "reconfiguration (ms)"),
-           ("atk_scan_frac", "part scan"), ("atk_exploit_frac", "part exploit")]
+METRICS = [("ttc", "TTC (s)"), ("defense_success", "defense success"), ("atk_return", "R_atk / ep."),
+           ("def_return", "R_def / ep."), ("honeypot_captures", "honeypot captures"),
+           ("mtd_invalidations", "MTD invalidations"), ("resources_mean", "resources"),
+           ("latency_ms_mean", "latency (ms)"), ("reconfig_ms_mean", "reconfiguration (ms)"),
+           ("atk_scan_frac", "scan share"), ("atk_exploit_frac", "exploit share")]
 
 
 def summary(d, window):
@@ -256,20 +256,20 @@ def summary(d, window):
             m = x.mean()
             half = stats.t.ppf(0.975, len(x) - 1) * x.std(ddof=1) / np.sqrt(len(x)) if len(x) > 1 else float("nan")
             row[lab] = m
-            row[lab + " ±IC95"] = half
+            row[lab + " ±CI95"] = half
         rows.append(row)
     return pd.DataFrame(rows)
 
 
 def generate(paths, out=None, win=50, steady=200, combine_parts=False):
-    """Génère les figures et les résumés d'un ou plusieurs runs."""
+    """Generate the figures and summaries of one or several runs."""
     paths = [str(p) for p in paths]
     d = load(paths, combine_parts=combine_parts)
     out = Path(out or Path(paths[0]) / "figures")
     out.mkdir(parents=True, exist_ok=True)
-    title = str(d["scenario"].iloc[0]).replace("scenario1_iot", "Scénario 1 (IoT)").replace("scenario2_edge", "Scénario 2 (Edge)")
+    title = str(d["scenario"].iloc[0]).replace("scenario1_iot", "Scenario 1 (IoT)").replace("scenario2_edge", "Scenario 2 (Edge)")
     if d.run.nunique() > 1:
-        title += f" — {d.run.nunique()} graines"
+        title += f" — {d.run.nunique()} seeds"
     fig_ttc(d, out, win, title)
     fig_rewards(d, out, title)
     fig_dsr(d, out, win, title)
@@ -285,7 +285,7 @@ def generate(paths, out=None, win=50, steady=200, combine_parts=False):
     with open(out / "summary.md", "w") as f:
         f.write(summary_md)
     print(s.round(3).T.to_string())
-    print(f"\nFigures : {out}")
+    print(f"\nFigures: {out}")
     return out
 
 
@@ -296,7 +296,7 @@ def main():
     ap.add_argument("--win", type=int, default=50)
     ap.add_argument("--steady", type=int, default=200)
     ap.add_argument("--combine-parts", action="store_true",
-                    help="assembler, dans l'ordre fourni, plusieurs fragments d'un même run")
+                    help="assemble, in the given order, several fragments of the same run")
     a = ap.parse_args()
     paths = [p for r in a.runs for p in sorted(glob.glob(r))] or a.runs
     generate(paths, out=a.out, win=a.win, steady=a.steady, combine_parts=a.combine_parts)

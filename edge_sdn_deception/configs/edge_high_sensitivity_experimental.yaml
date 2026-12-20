@@ -1,6 +1,3 @@
-# Experimental Edge preset for a high-sensitivity IDS scenario.
-# These optimistic assumptions are not comparable to the default/article setup:
-# 95% scan detection, guaranteed honeypot capture, and honeypots lasting one horizon.
 detection:
   p_scan: 0.95
 

@@ -1,34 +1,33 @@
 """
-Spécification unique de la topologie SDN/Edge/IoT (32 nœuds par défaut).
+Single specification of the SDN/Edge/IoT topology (32 nodes by default).
 
-Ce module est en Python pur (aucune dépendance) et compatible Python >= 3.8 :
-il est importé à la fois
-  * par le script Mininet (exécuté en root avec le python3 système),
-  * par l'environnement RL (venv d'entraînement),
-de sorte que les adresses, MAC, DPID et le câblage soient STRICTEMENT identiques
-des deux côtés.
+This module is pure Python (no dependency) and compatible with Python >= 3.8:
+it is imported both
+  * by the Mininet script (run as root with the system python3),
+  * by the RL environment (training venv),
+so that addresses, MACs, DPIDs and wiring are STRICTLY identical on both sides.
 
-Composition par défaut (article, §5.1.3 : « 32 nodes distributed over switches,
-edge servers, access points, and IoT devices ») :
-    Nsw = 4 commutateurs OpenFlow (s1 = cœur, s2..s4 = agrégation)
-    NE  = 4 serveurs Edge
-    NAP = 4 points d'accès (commutateurs OVS d'accès)
-    NI  = 20 dispositifs IoT
-    -> 4 + 4 + 4 + 20 = 32 nœuds
+Default composition (article, §5.1.3: "32 nodes distributed over switches,
+edge servers, access points, and IoT devices"):
+    Nsw = 4 OpenFlow switches (s1 = core, s2..s4 = aggregation)
+    NE  = 4 Edge servers
+    NAP = 4 access points (OVS access switches)
+    NI  = 20 IoT devices
+    -> 4 + 4 + 4 + 20 = 32 nodes
 
-Infrastructure de déception (non comptée dans les 32 nœuds) :
-    hp1..hpNE  : instances leurres (une par serveur Edge, co-localisée)
-    sink       : puits (sinkhole) pour l'isolation
-    attacker   : hôte de l'attaquant, rattaché à un point d'accès
+Deception infrastructure (not counted in the 32 nodes):
+    hp1..hpNE  : decoy instances (one per Edge server, co-located)
+    sink       : sinkhole used for isolation
+    attacker   : attacker host, attached to an access point
 
-Plan d'adressage :
-    réel IoT      10.0.2.<i+1>
-    réel Edge     10.0.1.<k+1>
+Addressing plan:
+    real IoT      10.0.2.<i+1>
+    real Edge     10.0.1.<k+1>
     honeypots     10.0.3.<k+1>
     sinkhole      10.0.4.1
-    attaquant     10.99.0.1          (préfixe « externe » 10.99.0.0/16)
-    adresses virtuelles exposées (T_MTD) : 10.200.<node>.<1..250>
-Tout est dans 10.0.0.0/8, donc aucun routage n'est nécessaire.
+    attacker      10.99.0.1          ("external" prefix 10.99.0.0/16)
+    exposed virtual addresses (T_MTD): 10.200.<node>.<1..250>
+Everything is inside 10.0.0.0/8, so no routing is needed.
 """
 from __future__ import print_function
 
@@ -45,12 +44,12 @@ def _mac(kind, idx):
 
 
 class TopologySpec(object):
-    """Description déterministe de la topologie."""
+    """Deterministic description of the topology."""
 
     def __init__(self, num_switches=4, num_edge=4, num_ap=4, num_iot=20,
                  attacker_ap=0, link_delays_ms=None, link_bw_mbps=None):
         if num_switches < 1 or num_edge < 1 or num_ap < 1 or num_iot < 1:
-            raise ValueError("toutes les tailles doivent être >= 1")
+            raise ValueError("all sizes must be >= 1")
         self.num_switches = int(num_switches)
         self.num_edge = int(num_edge)
         self.num_ap = int(num_ap)
@@ -66,10 +65,8 @@ class TopologySpec(object):
             self.link_bw_mbps.update(link_bw_mbps)
         self._build()
 
-    # ------------------------------------------------------------------
     def _build(self):
         ns, ne, na, ni = self.num_switches, self.num_edge, self.num_ap, self.num_iot
-        # commutateurs : s1 cœur, s2..sNsw agrégation (si Nsw == 1, s1 fait tout)
         self.switches = []
         for k in range(ns):
             self.switches.append(dict(name="s%d" % (k + 1), dpid=k + 1,
@@ -79,10 +76,9 @@ class TopologySpec(object):
         for a in range(na):
             self.aps.append(dict(name="ap%d" % (a + 1), dpid=0x100 + a + 1,
                                  uplink=agg[a % len(agg)]["name"]))
-        self.datapaths = self.switches + self.aps          # Ndp = Nsw + NAP
+        self.datapaths = self.switches + self.aps
         self.dpid_index = {d["dpid"]: i for i, d in enumerate(self.datapaths)}
 
-        # nœuds ciblables par l'attaquant : IoT puis Edge (indices 0..N-1)
         self.nodes = []
         for i in range(ni):
             ap = self.aps[i % na]
@@ -107,10 +103,9 @@ class TopologySpec(object):
         self.attacker = dict(name="attacker", ip=ATTACKER_IP, mac=_mac(0x99, 0),
                              attach=self.aps[self.attacker_ap]["name"])
 
-    # ------------------------------------------------------------------
     @property
     def n_nodes(self):
-        """N : nœuds ciblables (IoT + Edge)."""
+        """N: targetable nodes (IoT + Edge)."""
         return self.num_iot + self.num_edge
 
     @property
@@ -119,7 +114,7 @@ class TopologySpec(object):
 
     @property
     def total_nodes(self):
-        """Taille de la topologie au sens de l'article (32 par défaut)."""
+        """Topology size as defined in the article (32 by default)."""
         return self.num_switches + self.num_edge + self.num_ap + self.num_iot
 
     def iot_ids(self):
@@ -132,11 +127,11 @@ class TopologySpec(object):
         return node_id - self.num_iot
 
     def segment_of_edge(self, edge_node):
-        """Nœuds IoT rattachés (home_edge) à un serveur Edge."""
+        """IoT nodes attached (home_edge) to an Edge server."""
         return [n["id"] for n in self.nodes if n["kind"] == "iot" and n["home_edge"] == edge_node]
 
     def path_datapaths(self, node_id):
-        """Datapaths traversés entre le point d'entrée de l'attaquant et le nœud."""
+        """Datapaths crossed between the attacker entry point and the node."""
         n = self.nodes[node_id]
         att_ap = self.aps[self.attacker_ap]
         path = [att_ap["name"], att_ap["uplink"]]
@@ -156,7 +151,7 @@ class TopologySpec(object):
         return [idx[p] for p in path if p in idx]
 
     def path_rtt_ms(self, node_id):
-        """RTT nominal (aller-retour, délais de liens uniquement) attaquant/IoT -> Edge."""
+        """Nominal RTT (round trip, link delays only) attacker/IoT -> Edge."""
         d = self.link_delays_ms
         n = self.nodes[node_id]
         if n["kind"] == "iot":
@@ -179,7 +174,7 @@ class TopologySpec(object):
                     external_prefix=EXTERNAL_PREFIX, vip_prefix=VIP_PREFIX)
 
     def signature(self):
-        """Empreinte utilisée pour vérifier que Mininet et l'env ont la même topologie."""
+        """Fingerprint used to check that Mininet and the env share the same topology."""
         return json.dumps([(n["name"], n["ip"], n["mac"]) for n in self.nodes], sort_keys=True)
 
     @classmethod
@@ -194,7 +189,7 @@ class TopologySpec(object):
 
 
 def vip_for(node_id, version_token):
-    """Adresse virtuelle (fictive) exposée pour un nœud : 10.200.<node>.<1..250>."""
+    """Exposed (fictitious) virtual address of a node: 10.200.<node>.<1..250>."""
     return "10.200.%d.%d" % (node_id % 256, (version_token % 250) + 1)
 
 

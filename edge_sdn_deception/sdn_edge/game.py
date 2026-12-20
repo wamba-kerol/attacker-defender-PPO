@@ -1,18 +1,18 @@
 """
-Jeu stochastique à deux agents G = (S, A_atk, A_def, T, R_atk, R_def, γ)  (Eq. 2).
+Two-agent stochastic game G = (S, A_atk, A_def, T, R_atk, R_def, γ)  (Eq. 2).
 
-Ce module contient UNIQUEMENT la dynamique du jeu (transitions, récompenses,
-observations, masques). Les effets réseau (Flow-Mod, réécriture d'adresses,
-redirection vers les leurres, mesure de latence, statistiques OpenFlow) sont
-délégués à un *backend* :
-    * SimBackend        : modèle analytique (rapide, pour les 10 graines, ablations…)
-    * RyuMininetBackend : vrai réseau Mininet piloté par l'application Ryu.
+This module contains ONLY the game dynamics (transitions, rewards,
+observations, masks). Network effects (Flow-Mod, address rewriting,
+redirection to decoys, latency measurement, OpenFlow statistics) are
+delegated to a *backend*:
+    * SimBackend        : analytical model (fast; used for the 10 seeds, ablations…)
+    * RyuMininetBackend : real Mininet network driven by the Ryu application.
 
-Ordre d'un pas (Algorithme 1, lignes 6-14) :
-    1. l'attaquant agit          -> game.attacker_act(a_atk)
-    2. le contrôleur collecte les statistiques et met à jour a_alert
-    3. le défenseur agit         -> game.defender_act([a_def])
-    4. récompenses Eq. (8) et (11) -> game.end_step()
+Order of one step (Algorithm 1, lines 6-14):
+    1. the attacker acts           -> game.attacker_act(a_atk)
+    2. the controller collects statistics and updates a_alert
+    3. the defender acts           -> game.defender_act([a_def])
+    4. rewards Eq. (8) and (11)    -> game.end_step()
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ class EpisodeStats:
 
 
 class DeceptionGame:
-    """État complet du jeu et des deux agents."""
+    """Full state of the game and of both agents."""
 
     def __init__(self, cfg: Dict[str, Any], backend, seed: int = 0):
         enforce_scenario_constraints(cfg)
@@ -70,7 +70,7 @@ class DeceptionGame:
         self.Ndp = self.spec.n_datapaths
         self.Nsvc = int(net.get("num_services", 4))
         self.w = int(net.get("history_window", 5))
-        self.target = cfg["scenario"]["target"]          # "iot" | "edge"
+        self.target = cfg["scenario"]["target"]
         self.horizon = float(cfg["scenario"]["horizon_s"])
         self.dur = cfg["action_duration_s"]
         self.det = cfg["detection"]
@@ -83,14 +83,12 @@ class DeceptionGame:
         self.thr_mode = self.thr.get("mode", "reflex")
         self.rng = np.random.default_rng(seed)
 
-        # --- espaces d'actions -------------------------------------------------
         N = self.N
         self.pairs: List[Tuple[int, int]] = [(i, j) for i in range(N) for j in range(i + 1, N)]
-        self.n_atk_actions = 2 * N + len(self.pairs) + 1             # Eq. (7)
+        self.n_atk_actions = 2 * N + len(self.pairs) + 1
         assert self.n_atk_actions == 2 * N + N * (N - 1) // 2 + 1
-        self.n_def_actions = self.NE + N + 1                          # Eq. (10)
+        self.n_def_actions = self.NE + N + 1
 
-        # --- topologie fixe (identique à chaque reset) -----------------------
         lay = np.random.default_rng(int(net.get("layout_seed", 7)))
         self.kind = np.array([n["kind"] for n in self.spec.nodes])
         self.is_edge = self.kind == "edge"
@@ -98,10 +96,9 @@ class DeceptionGame:
         self.vulnerable = np.zeros(N, dtype=bool)
         nvul = int(round(self.atk_cfg["vulnerable_fraction_iot"] * self.NI))
         self.vulnerable[lay.choice(self.NI, size=nvul, replace=False)] = True
-        self.vulnerable[self.NI:] = True        # chaque Edge expose une surface (probabilité faible ou non)
+        self.vulnerable[self.NI:] = True
         self.p_exploit = np.where(self.is_edge, self.atk_cfg["p_exploit_edge"],
                                   np.where(self.vulnerable, self.atk_cfg["p_exploit_iot"], 0.0))
-        # services ouverts (jamais tous ouverts sur un vrai nœud : ce motif = empreinte du leurre)
         self.services = np.zeros((N, self.Nsvc), dtype=np.float32)
         for i in range(N):
             k = int(lay.integers(1, self.Nsvc))
@@ -115,9 +112,6 @@ class DeceptionGame:
         self.episode = 0
         self.reset()
 
-    # ======================================================================
-    #  Décodage des actions
-    # ======================================================================
     def decode_atk(self, a: int) -> Tuple[str, int, int]:
         N = self.N
         a = int(a)
@@ -145,9 +139,6 @@ class DeceptionGame:
             return self.NE + node
         return self.NE + self.N
 
-    # ======================================================================
-    #  Reset (Algorithme 1, ligne 4 : topologie ré-émulée, T_MTD vidée)
-    # ======================================================================
     def reset(self) -> None:
         N = self.N
         self.t = 0.0
@@ -158,18 +149,16 @@ class DeceptionGame:
         self.version = np.zeros(N, dtype=np.int64)
         self.vip_token = self.rng.integers(0, 250, size=N)
         self.vips = [vip_for(i, int(self.vip_token[i])) for i in range(N)]
-        # connaissance de l'attaquant
-        self.known = -np.ones(N, dtype=np.int64)       # version d'adresse cartographiée
+        self.known = -np.ones(N, dtype=np.int64)
         self.known_vip: List[Optional[str]] = [None] * N
         self.oscan = np.zeros(N, dtype=np.float32)
-        self.ofp = np.zeros(N, dtype=np.float32)       # empreinte de leurre observée
-        self.believed = np.zeros(N, dtype=bool)        # sessions que l'attaquant croit actives
-        self.comp = np.zeros(N, dtype=bool)            # compromissions réelles
+        self.ofp = np.zeros(N, dtype=np.float32)
+        self.believed = np.zeros(N, dtype=bool)
+        self.comp = np.zeros(N, dtype=bool)
         self.attempted = np.zeros(N, dtype=bool)
         self.last_target = -1
         self.flagged_attacker = False
         self.atk_hist: deque = deque([(-1, -1)] * self.w, maxlen=self.w)
-        # défenseur
         self.alert = np.zeros(N, dtype=np.float32)
         self._prev_alert = np.zeros(N, dtype=np.float32)
         self.hp_until = np.full(self.NE, -1.0)
@@ -188,9 +177,6 @@ class DeceptionGame:
         self.flow = self.backend.flow_features(self)
         self.episode += 1
 
-    # ======================================================================
-    #  Utilitaires
-    # ======================================================================
     def hp_active(self, node: int) -> bool:
         return bool(self.is_edge[node] and self.hp_until[node - self.NI] > self.t)
 
@@ -217,9 +203,9 @@ class DeceptionGame:
             self._step_new_info = True
 
     def _redirected(self, node: int, src: int = -1) -> bool:
-        """Le contrôleur redirige vers le leurre les flux *suspects* : une source déjà
-        signalée (attaquant capturé une fois, ou nœud source au-dessus de τalert)
-        est redirigée systématiquement ; une source inconnue avec probabilité p_capture."""
+        """The controller redirects *suspicious* flows to the decoy: an already flagged
+        source (attacker captured once, or source node above τalert) is always
+        redirected; an unknown source with probability p_capture."""
         if not self.hp_active(node):
             return False
         flagged = self.flagged_attacker if src < 0 else bool(self.alert[src] >= self.thr["tau_alert"])
@@ -231,14 +217,14 @@ class DeceptionGame:
         self.stats.honeypot_captures += 1
         if not also:
             self.flagged_attacker = True
-        self.alert[node] = 1.0                       # leurre : alerte dès qu'il est touché
+        self.alert[node] = 1.0
         for n in also:
             self.alert[n] = min(1.0, self.alert[n] + self.det["alert_increment"])
         if self.rng.random() < self.dfn["p_fingerprint"]:
             self.ofp[node] = 1.0
 
     def _stale(self, node: int) -> None:
-        """L'attaquant vise une adresse retirée : invalidation MTD."""
+        """The attacker targets a retired address: MTD invalidation."""
         self.stats.mtd_invalidations += 1
         self.oscan[node] = 0.0
         self.known[node] = -1
@@ -258,9 +244,6 @@ class DeceptionGame:
             self.stats.probe_total += 1
             self.stats.probe_consistent += int(bool(res) == bool(expected))
 
-    # ======================================================================
-    #  Attaquant (Eq. 6 et 8)
-    # ======================================================================
     def attacker_act(self, a: int) -> None:
         kind, i, j = self.decode_atk(a)
         self.stats.atk_counts[kind] += 1
@@ -272,7 +255,7 @@ class DeceptionGame:
 
         if kind == "scan":
             self.last_target = i
-            if self._redirected(i):                       # le leurre répond au scan
+            if self._redirected(i):
                 if self.oscan[i] == 0:
                     self._info("discovery" if self.version[i] == 0 else "rediscovery")
                 self.oscan[i] = 1.0
@@ -280,7 +263,7 @@ class DeceptionGame:
                 self.known_vip[i] = self.vips[i]
                 self._capture(i)
             elif self.known[i] == self.version[i]:
-                pass                                       # déjà cartographié, rien de neuf
+                pass
             else:
                 p_find = A["p_scan_found"] if self.version[i] == 0 else A["p_rediscover"]
                 if self.rng.random() < p_find:
@@ -296,7 +279,6 @@ class DeceptionGame:
             if self.oscan[i]:
                 self._probe(i, expected=True, addr=self.vips[i])
             else:
-                # balayage infructueux : l'attaquant sonde une adresse du bloc qui n'est pas la bonne
                 tok = int(self.vip_token[i])
                 self._probe(i, expected=False, addr=vip_for(i, (tok + 1 + int(self.rng.integers(0, 248))) % 250))
 
@@ -327,7 +309,6 @@ class DeceptionGame:
             self.last_target = dst
             self.attempted[dst] = True
             if not self.comp[src]:
-                # session C2 perdue (mutation du nœud compromis) : l'attaquant le découvre
                 self.believed[src] = False
                 self._stale(src)
             elif self.is_edge[dst] and self._redirected(dst, src):
@@ -355,28 +336,22 @@ class DeceptionGame:
                 self._detect(self.det["p_pivot"], src, dst)
             self._add_activity(dst, "pivot", extra_dp=self.path_dp[src])
 
-        # wait : aucune action réseau
         self.atk_hist.append((ATK_TYPES.index(kind), self.last_target if kind != "wait" else -1))
         self.t += dt
         self.steps += 1
 
-        # alertes parasites (IDS imparfait, Q8)
         fp = float(self.det.get("false_positive_rate", 0.0))
         if fp > 0 and self.rng.random() < fp:
             n = int(self.rng.integers(0, self.N))
             self.alert[n] = min(1.0, self.alert[n] + self.det["alert_increment"])
             self.stats.false_positives += 1
 
-        # Algorithme 1 ligne 7 : le contrôleur collecte les statistiques de flux
         self.flow = self.backend.flow_features(self)
         self.stats.max_alert = max(self.stats.max_alert, float(self.alert.max()))
 
-    # ======================================================================
-    #  Défenseur (Eq. 10 et 11)
-    # ======================================================================
     def def_mask(self) -> np.ndarray:
         m = np.zeros(self.n_def_actions, dtype=bool)
-        m[-1] = True                                       # observe
+        m[-1] = True
         gate = self.thr_mode == "mask"
         ta, tc = self.thr["tau_alert"], self.thr["tau_crit"]
         if "honeypot" in self.levers:
@@ -392,8 +367,8 @@ class DeceptionGame:
 
     def defender_act(self, actions: Sequence[int], enforce_mask: bool = True,
                      hp_ttl: Optional[float] = None) -> None:
-        """Applique une liste d'actions défensives (le PPO en émet une ; la baseline
-        statique peut en émettre plusieurs au même instant)."""
+        """Apply a list of defensive actions (PPO emits one; the static baseline
+        may emit several at the same instant)."""
         mask = self.def_mask() if enforce_mask else None
         for a in actions:
             kind, node = self.decode_def(a)
@@ -414,7 +389,7 @@ class DeceptionGame:
                 self.version[node] += 1
                 tok = int(self.vip_token[node])
                 new_tok = int(self.rng.integers(0, 249))
-                tok = new_tok if new_tok < tok else new_tok + 1       # adresse fraîche ≠ actuelle
+                tok = new_tok if new_tok < tok else new_tok + 1
                 self.vip_token[node] = tok
                 self.vips[node] = vip_for(node, tok)
                 if self.comp[node] and self.rng.random() < self.atk_cfg["p_session_drop"]:
@@ -427,9 +402,9 @@ class DeceptionGame:
             self.def_hist.append((DEF_TYPES.index(kind), node))
 
     def reflex_step(self) -> None:
-        """Réponse graduée de l'Algorithme 1 (l. 9-13), déclenchée au franchissement
-        montant d'un seuil : a_alert(i) >= τcrit -> mtd(i) ; sinon >= τalert -> honeypot
-        sur le serveur Edge du segment de i. Les actions réflexes sont facturées c(a_t)."""
+        """Graded response of Algorithm 1 (l. 9-13), triggered when a threshold is crossed
+        upwards: a_alert(i) >= τcrit -> mtd(i); otherwise >= τalert -> honeypot on the
+        Edge server of i's segment. Reflex actions are charged c(a_t)."""
         if self.thr_mode != "reflex":
             self._prev_alert = self.alert.copy()
             return
@@ -462,9 +437,6 @@ class DeceptionGame:
         if "controller_ms" in lat:
             self.stats.reset_ms.append(float(lat["controller_ms"]))
 
-    # ======================================================================
-    #  Fin de pas : récompenses (8) et (11), terminaison
-    # ======================================================================
     def end_step(self) -> Tuple[float, float]:
         rw = self.rw
         r_atk = -rw["delta"]
@@ -481,10 +453,8 @@ class DeceptionGame:
             r_def = rw["def_step_gain"]
         r_def -= self._step_def_cost
         self._step_def_cost = 0.0
-        # décroissance des alertes
         dt = float(self.dur[ATK_TYPES[self.atk_hist[-1][0]]])
         self.alert = np.maximum(0.0, self.alert - self.det["alert_decay_per_s"] * dt).astype(np.float32)
-        # overhead : ressources + latence (mesurées ou modélisées par le backend)
         self.stats.resources.append(self.resources())
         lat = self.backend.dataplane_latency(self)
         if lat is not None:
@@ -499,9 +469,6 @@ class DeceptionGame:
             self.ttc = self.horizon
         return r_atk, r_def
 
-    # ======================================================================
-    #  Observations (Eq. 5 et 9) et masques
-    # ======================================================================
     def _hist_vec(self, hist: deque, ntypes: int) -> np.ndarray:
         out = np.zeros((self.w, ntypes + self.N), dtype=np.float32)
         for k, (ty, tgt) in enumerate(hist):
@@ -533,8 +500,8 @@ class DeceptionGame:
     def atk_mask(self) -> np.ndarray:
         N = self.N
         m = np.zeros(self.n_atk_actions, dtype=bool)
-        m[:N] = True                                            # scan
-        m[N:2 * N] = (self.oscan > 0) & ~self.believed          # exploit d'une cible cartographiée
+        m[:N] = True
+        m[N:2 * N] = (self.oscan > 0) & ~self.believed
         b = self.believed
         for k, (i, j) in enumerate(self.pairs):
             if b[i] == b[j]:
@@ -545,10 +512,9 @@ class DeceptionGame:
             else:
                 ok = self.oscan[dst] > 0 and not self.is_edge[src]
             m[2 * N + k] = ok
-        m[-1] = True                                            # wait
+        m[-1] = True
         return m
 
-    # ======================================================================
     def episode_metrics(self) -> Dict[str, float]:
         s = self.stats
         n_atk = max(1, sum(s.atk_counts.values()))

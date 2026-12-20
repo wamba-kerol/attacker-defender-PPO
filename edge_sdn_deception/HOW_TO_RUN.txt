@@ -1,0 +1,182 @@
+=====================================================================
+  edge_sdn_deception: how to run the code
+  (adversarial PPO self-play attacker / defender, SDN / Edge / IoT deception)
+=====================================================================
+
+
+There are two ways to run the code:
+  A. SIMULATION ("sim" backend): the same game, without a network. Fast; this is
+     the one used to produce the statistics (seeds, ablation, sensitivity...).
+  B. EMULATION ("ryu" backend): real Ryu SDN controller + 32-node Mininet
+     network, real packets. Much slower; used to validate on a real network.
+
+Default budget: 5,000 episodes for EACH phase (phases 1, 2 and 3), i.e.
+15,000 episodes per training run, in simulation as well as in emulation.
+
+
+---------------------------------------------------------------------
+1. REQUIREMENTS
+---------------------------------------------------------------------
+- Ubuntu 20.04, 22.04 or 24.04 (Linux is required for Mininet).
+- Python 3.10 to 3.13 for training.
+- For emulation only: Python 3.8 or 3.9 for Ryu, Mininet, Open vSwitch,
+  and sudo rights.
+
+Run ALL the commands below from the project folder:
+
+    cd edge_sdn_deception
+
+
+---------------------------------------------------------------------
+2. INSTALLATION
+---------------------------------------------------------------------
+2.1 Python training environment (required)
+
+    python3 -m venv .venv
+    . .venv/bin/activate
+    pip install -r requirements.txt
+
+    (Run ". .venv/bin/activate" again in every new terminal.)
+
+2.2 Check the installation (about 2 minutes)
+
+    python3 -m pytest tests -q
+
+    Expected result: "21 passed" (or a few "skipped": one test compares training
+    with a reference trace produced with specific versions of torch / numpy;
+    with other versions it is skipped, which is not an error).
+
+2.3 For emulation only: network and Ryu
+
+    sudo apt install mininet openvswitch-switch iproute2 iputils-ping
+    ./scripts/install_ryu.sh        # creates the ryu-env/ venv (Ryu 4.34, Python 3.8/3.9)
+
+    Ubuntu 22.04 / 24.04 do not ship Python 3.9:
+      sudo add-apt-repository ppa:deadsnakes/ppa
+      sudo apt install python3.9 python3.9-venv
+    then run ./scripts/install_ryu.sh again
+
+
+---------------------------------------------------------------------
+3. TRAINING IN SIMULATION (the simplest)
+---------------------------------------------------------------------
+Scenario 1 (IoT) and scenario 2 (Edge), seed 0:
+
+    python3 train.py --scenario iot  --backend sim --seed 0
+    python3 train.py --scenario edge --backend sim --seed 0
+
+Duration: about 1 h to 2 h per training run (15,000 episodes) on one CPU.
+
+Useful options:
+    --episodes N          N episodes per phase instead of 5,000 (e.g. --episodes 50
+                          for a quick trial of a few minutes)
+    --run-dir runs/NAME   output folder (otherwise a dated name is created in runs/)
+    -v 0 / -v 1 / -v 2    silent console / summaries / one line per episode
+    --set self_play.league.enabled=true
+                          "league training" option (scenario 2, see REVISION.md §3.1)
+
+Recommended quick trial before anything else:
+
+    python3 train.py --scenario edge --backend sim --seed 0 --episodes 50 --run-dir runs/trial
+
+
+---------------------------------------------------------------------
+4. TRAINING IN EMULATION (Ryu + Mininet)
+---------------------------------------------------------------------
+You need THREE terminals, started in this order, which stay open. Since it
+takes a long time, using tmux is recommended (sudo apt install tmux):
+
+
+
+Window 0: Ryu controller (leave it running)
+
+    ./scripts/start_ryu.sh
+    (if Ryu is in another venv: RYU_VENV=/path/ryu-env ./scripts/start_ryu.sh)
+
+Window 1: Mininet network (leave it running)
+
+    sudo ./scripts/start_mininet.sh
+
+    Wait for the line:  "RPC agent ready on 127.0.0.1:9091 — you can start training:"
+    Without the OVS kernel module (container / VM): sudo ./scripts/start_mininet.sh --datapath user
+
+    Optional network check (about 10 s):
+    python3 tests/test_e2e_ryu.py
+
+Window 2: training
+
+    . .venv/bin/activate
+    python3 train.py --scenario edge --backend ryu --seed 0 --run-dir runs/ryu_edge_s0 -v 1
+
+    The first line must read: "[backend] Ryu + Mininet OK — 8 datapaths connected, ...".
+
+Notes:
+- Never restart Ryu or Mininet during training: training itself resets the
+  network between two episodes.
+- Ctrl-c in window 2 stops cleanly and saves the models in
+  runs/<run>/models/*_interrupted.zip.
+- If leftovers of an old topology remain: stop Ryu, run "sudo mn -c",
+  then restart Ryu and Mininet.
+- Emulation is much slower than simulation (several hours to several days
+  for 15,000 episodes). The elapsed time is shown at the end of each summary
+  in the console: extrapolate after the first 50 episodes.
+- To check that the Mininet switches are up: run "ip addr" or "ifconfig" (Ubuntu).
+
+
+---------------------------------------------------------------------
+5. MONITORING A TRAINING RUN AND READING THE RESULTS
+---------------------------------------------------------------------
+During training, in another terminal:
+
+    python3 monitor.py runs/<run> --text      # dashboard in the terminal
+    tensorboard --logdir runs/<run>/tb        # curves in the browser
+
+Files produced in runs/<run>/:
+    episodes.csv          one line per episode (TTC, defense success, rewards,
+                          captures, latencies, resources...)
+    updates_*.csv         every PPO update of both agents
+    models/               attacker_phase1/2/3.zip, defender_phase3.zip
+    figures/              figures and summary.csv / summary.md (generated at the end)
+    run_meta.json         full configuration, software versions, hardware
+
+Main indicator: "defense success" = share of episodes in which the attacker
+fails (mean over the last 200 episodes of each phase in summary.csv).
+
+
+---------------------------------------------------------------------
+6. REVISION EXPERIMENTS (simulation)
+---------------------------------------------------------------------
+All at once (several days of computation, run inside tmux):
+
+    ./reproduce_revision.sh
+
+Or separately:
+
+    python3 experiments.py seeds --scenario iot --n 10 --jobs 2     # 10 seeds
+    python3 experiments.py stats "runs/seeds_iot/s*" --out results/iot
+    python3 experiments.py holdout runs/seeds_iot/s0                # unseen attackers + baselines
+    python3 experiments.py ablation --scenario edge --init-attacker runs/seeds_edge/s0/models/attacker_phase2.zip
+    python3 experiments.py sensitivity --scenario iot --init-attacker runs/seeds_iot/s0/models/attacker_phase2.zip
+    python3 experiments.py ids runs/seeds_iot/s0                    # IDS false positives / negatives
+    python3 experiments.py scaling                                   # 32 -> 320 nodes
+    python3 experiments.py latency --n 200                           # requires Ryu + Mininet
+
+Aggregated results are written to results/; the results already present
+were obtained with a smaller budget (see README.md §6).
+
+Scaling curves from the scaling CSV:
+
+    python3 scripts/plot_scaling.py revision_20261216/results/scaling_iot.csv
+
+
+---------------------------------------------------------------------
+7. COMMON PROBLEMS
+---------------------------------------------------------------------
+- "ryu-manager not found"     : run ./scripts/install_ryu.sh, or set
+                                RYU_VENV=/path/to/ryu-env
+- Ryu training stops with "[backend ERROR]": Ryu or Mininet stopped;
+  the models are saved; restart Ryu, then Mininet, then train.py.
+- "duplicate session: sdn" in tmux: the session already exists;
+  "tmux attach -t sdn" to join it.
+- "skipped" tests: normal if the torch / numpy versions differ from those
+  of the reference trace (see 2.2).

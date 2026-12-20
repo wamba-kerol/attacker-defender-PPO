@@ -1,13 +1,13 @@
 """
-Backends réseau.
+Network backends.
 
-SimBackend        — modèle analytique : statistiques de flux corrélées au type
-                    d'action (§6.4), latence = délais de liens + coût des règles.
-RyuMininetBackend — le vrai réseau : chaque action défensive devient des
-                    Flow-Mod installés par l'application Ryu (latence mesurée
-                    par OFPBarrierRequest/Reply), les statistiques f_flow sont
-                    les compteurs OpenFlow réels, et les actions de l'attaquant
-                    émettent de vrais paquets depuis l'hôte `attacker` de Mininet.
+SimBackend        — analytical model: flow statistics correlated with the action
+                    type (§6.4), latency = link delays + rule cost.
+RyuMininetBackend — the real network: every defensive action becomes Flow-Mods
+                    installed by the Ryu application (latency measured with
+                    OFPBarrierRequest/Reply), the f_flow statistics are the real
+                    OpenFlow counters, and attacker actions send real packets
+                    from Mininet's `attacker` host.
 """
 from __future__ import annotations
 
@@ -25,9 +25,6 @@ class BackendError(RuntimeError):
     pass
 
 
-# ==========================================================================
-#  Backend simulé
-# ==========================================================================
 class SimBackend:
     name = "sim"
 
@@ -38,7 +35,6 @@ class SimBackend:
         self.noise = float(cfg["detection"].get("flow_noise", 0.15))
 
     def _n_rules(self, game) -> int:
-        # 2 règles (aller/retour) par adresse virtuelle et par datapath, + leurres + adresses retirées
         base = 2 * game.N * game.Ndp
         hp = 2 * int(game.hp_active_vec().sum()) * game.Ndp
         stale = int(game.mtd_active_vec().sum()) * game.Ndp
@@ -54,16 +50,16 @@ class SimBackend:
         return {"controller_ms": ms, "e2e_ms": ms + 1.0}
 
     def mtd(self, game, node: int, old_vip: str, new_vip: str) -> Dict[str, float]:
-        return self._reconf(game, 4 * game.Ndp)          # suppr. ancien couple + nouveau couple + drop
+        return self._reconf(game, 4 * game.Ndp)
 
     def honeypot(self, game, node: int, ttl: float) -> Dict[str, float]:
         return self._reconf(game, 2 * game.Ndp)
 
     def probe(self, game, node: int, vip: str, expected: bool):
-        return None                                        # aucune vérification physique
+        return None
 
     def flow_features(self, game) -> np.ndarray:
-        """f_flow par datapath : (débit entrant, débit sortant, flux actifs, entropie des sources)."""
+        """f_flow per datapath: (incoming rate, outgoing rate, active flows, source entropy)."""
         Ndp = game.Ndp
         out = np.zeros((Ndp, 4), dtype=np.float32)
         act = game.activity
@@ -87,14 +83,11 @@ class SimBackend:
         pass
 
 
-# ==========================================================================
-#  Backend Ryu + Mininet
-# ==========================================================================
 class RyuMininetBackend:
-    """Client du contrôleur Ryu (REST) et de l'agent RPC du script Mininet.
+    """Client of the Ryu controller (REST) and of the Mininet script's RPC agent.
 
-    Ne démarre ni n'arrête Ryu ou Mininet : il se contente de s'y connecter.
-    Ryu et Mininet restent donc actifs entre les épisodes, les phases et les runs.
+    Never starts or stops Ryu or Mininet: it only connects to them.
+    Ryu and Mininet therefore stay up across episodes, phases and runs.
     """
     name = "ryu"
 
@@ -116,7 +109,6 @@ class RyuMininetBackend:
         self._prev_counters: Dict[str, float] = {}
         self._step = 0
 
-    # ---------------------------------------------------------------- REST
     def _http(self, method: str, path: str, body: Optional[Dict[str, Any]] = None,
               timeout: Optional[float] = None) -> Dict[str, Any]:
         data = json.dumps(body).encode() if body is not None else None
@@ -128,9 +120,8 @@ class RyuMininetBackend:
         except urllib.error.HTTPError as e:
             raise BackendError(f"Ryu {method} {path} -> HTTP {e.code}: {e.read()[:300]!r}")
         except (urllib.error.URLError, socket.timeout, ConnectionError) as e:
-            raise BackendError(f"Ryu injoignable ({self.rest}{path}) : {e}")
+            raise BackendError(f"Ryu unreachable ({self.rest}{path}): {e}")
 
-    # ----------------------------------------------------------------- RPC
     def _rpc(self, cmd: str, **kw) -> Dict[str, Any]:
         for attempt in range(2):
             try:
@@ -142,12 +133,12 @@ class RyuMininetBackend:
                 self._sock_file.flush()
                 line = self._sock_file.readline()
                 if not line:
-                    raise ConnectionError("connexion RPC fermée")
+                    raise ConnectionError("RPC connection closed")
                 return json.loads(line)
             except (OSError, ConnectionError, ValueError) as e:
                 self._close_rpc()
                 if attempt == 1:
-                    raise BackendError(f"agent RPC Mininet injoignable {self.rpc_addr} : {e}")
+                    raise BackendError(f"Mininet RPC agent unreachable {self.rpc_addr}: {e}")
         return {}
 
     def _close_rpc(self):
@@ -159,22 +150,21 @@ class RyuMininetBackend:
         self._sock = None
         self._sock_file = None
 
-    # ------------------------------------------------------------- contrôle
     def check(self, game) -> Dict[str, Any]:
-        """Vérifie que Ryu et Mininet tournent et décrivent la même topologie."""
+        """Check that Ryu and Mininet are running and describe the same topology."""
         h = self._http("GET", "/deception/health")
         info = self._rpc("info")
         sig = game.spec.signature()
         if info.get("signature") != sig:
-            raise BackendError("La topologie Mininet ne correspond pas à la configuration de "
-                               "l'entraînement (relancez mininet/topology.py avec les mêmes tailles).")
+            raise BackendError("The Mininet topology does not match the training configuration "
+                               "(restart mininet/topology.py with the same sizes).")
         expected = {d["dpid"] for d in game.spec.datapaths}
         connected = set(h.get("datapaths", []))
         missing = expected - connected
         if missing:
-            raise BackendError(f"Datapaths non connectés à Ryu : {sorted(missing)}")
+            raise BackendError(f"Datapaths not connected to Ryu: {sorted(missing)}")
         if not h.get("wiring_loaded"):
-            raise BackendError("Ryu n'a pas reçu le câblage (le script Mininet l'envoie au démarrage).")
+            raise BackendError("Ryu has not received the wiring (the Mininet script sends it at start-up).")
         return dict(ryu=h, mininet=info)
 
     def reset(self, game) -> Dict[str, Any]:
@@ -219,7 +209,6 @@ class RyuMininetBackend:
             k = idx.get(int(dpid_s))
             if k is None:
                 continue
-            # normalisation : kB/s et nombre de sources, ramenés à O(1)
             out[k, 0] = np.log1p(f.get("rx_Bps", 0.0) / 1000.0)
             out[k, 1] = np.log1p(f.get("tx_Bps", 0.0) / 1000.0)
             out[k, 2] = f.get("active_sources", 0.0) / 10.0
@@ -234,7 +223,7 @@ class RyuMininetBackend:
         return out
 
     def dataplane_latency(self, game):
-        return None          # mesurée par legit_check (RTT réel du trafic légitime)
+        return None
 
     def legit_check(self, game):
         self._step += 1
@@ -255,4 +244,4 @@ def make_backend(cfg: Dict[str, Any], seed: int = 0):
         return SimBackend(cfg, seed)
     if kind == "ryu":
         return RyuMininetBackend(cfg, seed)
-    raise ValueError(f"backend inconnu : {kind}")
+    raise ValueError(f"unknown backend: {kind}")

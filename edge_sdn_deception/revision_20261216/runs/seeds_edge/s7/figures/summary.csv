@@ -1,4 +1,4 @@
-phase,runs,TTC (s),TTC (s) ±IC95,succès défensif,succès défensif ±IC95,R_atk / ép.,R_atk / ép. ±IC95,R_def / ép.,R_def / ép. ±IC95,captures honeypot,captures honeypot ±IC95,invalidations MTD,invalidations MTD ±IC95,ressources,ressources ±IC95,latence (ms),latence (ms) ±IC95,reconfiguration (ms),reconfiguration (ms) ±IC95,part scan,part scan ±IC95,part exploit,part exploit ±IC95
+phase,runs,TTC (s),TTC (s) ±CI95,defense success,defense success ±CI95,R_atk / ep.,R_atk / ep. ±CI95,R_def / ep.,R_def / ep. ±CI95,honeypot captures,honeypot captures ±CI95,MTD invalidations,MTD invalidations ±CI95,resources,resources ±CI95,latency (ms),latency (ms) ±CI95,reconfiguration (ms),reconfiguration (ms) ±CI95,scan share,scan share ±CI95,exploit share,exploit share ±CI95
 1,1,6.71,,0.0,,51.08,,-17.08,,0.0,,0.0,,0.0,,41.05395141989234,,,,0.35250748556998557,,0.6474925144300144,
 2,1,8.375,,0.0,,49.77,,-17.490000000000006,,0.9,,0.0,,0.1661420764625655,,41.48227645851941,,9.369232618728862,,0.43569531857031857,,0.5643046814296815,
-3,1,51.525,,0.55,,7.29,,17.723999999999997,,7.625,,3.045,,0.23658406685921635,,41.634429820602854,,10.110317200975476,,0.5157324550957734,,0.35134312078924645,
+3,1,51.525,,0.55,,7.29,,17.723999999999997,,7.625,,3.045,,0.23658406685921635,,41.634429820602854,,10.110317200975476,,0.5157324550957734,,0.35134312078924634,

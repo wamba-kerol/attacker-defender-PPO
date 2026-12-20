@@ -1,5 +1,3 @@
-# First tuning bundle after the 6,000-episode P3 run.
-# It changes the defender's discount, rollout length, batch size, learning rate, and value-loss weight.
 ppo:
   defender:
     gamma: 0.995

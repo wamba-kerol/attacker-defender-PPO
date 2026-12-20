@@ -1,4 +1,4 @@
-"""Tests unitaires des délais HTTP du backend Ryu."""
+"""Unit tests of the Ryu backend HTTP timeouts."""
 import sys
 from pathlib import Path
 from unittest.mock import Mock

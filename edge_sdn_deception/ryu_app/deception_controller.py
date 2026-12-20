@@ -1,27 +1,26 @@
-# -*- coding: utf-8 -*-
 """
-Application Ryu du cadre de déception (contrôleur = capteur ET actionneur, §3.1).
+Ryu application of the deception framework (controller = sensor AND actuator, §3.1).
 
-Lancement (venv Ryu, Python 3.8/3.9) :
+Launch (Ryu venv, Python 3.8/3.9):
     ryu-manager --ofp-tcp-listen-port 6633 --wsapi-port 8080 ryu_app/deception_controller.py
 
-Pipeline OpenFlow 1.3 installé sur chaque datapath :
-    table 0  ACCT       comptage par source (eth_src) -> entropie des sources, flux actifs
-    table 1  DECEPTION  T_MTD : réécriture IP_fict <-> IP_réel (Eq. 1), adresses retirées
-                        (drop), redirection vers les leurres, isolation, piège ARP des vIP
-    table 2  FORWARD    acheminement L2 proactif calculé à partir du câblage (arbre,
-                        donc sans boucle ni tempête de broadcast)
+OpenFlow 1.3 pipeline installed on every datapath:
+    table 0  ACCT       per-source counting (eth_src) -> source entropy, active flows
+    table 1  DECEPTION  T_MTD: rewriting IP_fict <-> IP_real (Eq. 1), retired addresses
+                        (drop), redirection to decoys, isolation, ARP trap for vIPs
+    table 2  FORWARD    proactive L2 forwarding computed from the wiring (a tree,
+                        hence no loop and no broadcast storm)
 
-Invariant de transparence (§3.3) : le trafic légitime interne utilise les adresses
-réelles et ne traverse aucune règle de déception ; seules les adresses virtuelles
-(10.200.0.0/16) exposées à l'extérieur (10.99.0.0/16) sont réécrites.
+Transparency invariant (§3.3): internal legitimate traffic uses real addresses
+and crosses no deception rule; only the virtual addresses (10.200.0.0/16)
+exposed to the outside (10.99.0.0/16) are rewritten.
 
-Latence de reconfiguration (Reviewer 2, Q9) : chaque action renvoie `controller_ms`,
-mesuré de la réception de la requête jusqu'à la réception des OFPBarrierReply de
-TOUS les datapaths (traitement contrôleur + envoi des Flow-Mod + installation dans
-les switches). Le client mesure en plus le temps de bout en bout (HTTP compris).
+Reconfiguration latency (Reviewer 2, Q9): every action returns `controller_ms`,
+measured from request reception until the OFPBarrierReply of ALL datapaths is
+received (controller processing + Flow-Mod sending + installation in the
+switches). The client additionally measures end-to-end time (HTTP included).
 
-API REST (JSON) :
+REST API (JSON):
     GET  /deception/health
     POST /deception/wiring    {hosts:{name:{ip,mac,dpid,port}}, links:[[dpA,portA,dpB,portB]]}
     POST /deception/reset     {nodes:[{id,real_ip,mac,vip}], honeypots:{node:{ip,mac}}}
@@ -51,7 +50,6 @@ from webob import Response
 APP_NAME = "deception_app"
 T_ACCT, T_DEC, T_FWD = 0, 1, 2
 
-# cookies : KIND << 56 | node << 16
 K_BASE, K_VIP_FWD, K_VIP_REV, K_STALE, K_HP_FWD, K_HP_REV, K_ISO, K_ARP, K_ACCT, K_L2 = range(1, 11)
 KIND_MASK = 0xFF << 56
 NODE_MASK = 0xFFFF << 16
@@ -76,29 +74,23 @@ class DeceptionController(app_manager.RyuApp):
         self.started = time.time()
         self.datapaths = {}
         self.wiring = None
-        self.host_port = {}            # mac -> (dpid, port)
-        self.fwd_port = {}             # (dpid, mac) -> port
-        # T_MTD
-        self.nodes = {}                # node -> {real_ip, mac}
-        self.node_vip = {}             # node -> vip courant
-        self.tmtd = {}                 # vip -> node (adresses courantes uniquement)
-        self.honeypots = {}            # node -> {ip, mac}
-        self.hp_expiry = {}            # node -> instant d'expiration
-        # synchronisation barrier
+        self.host_port = {}
+        self.fwd_port = {}
+        self.nodes = {}
+        self.node_vip = {}
+        self.tmtd = {}
+        self.honeypots = {}
+        self.hp_expiry = {}
         self.waiters = {}
-        # statistiques
-        self.port_prev = {}            # dpid -> (t, rx, tx)
-        self.acct_prev = {}            # dpid -> {mac: bytes}
+        self.port_prev = {}
+        self.acct_prev = {}
         self.dp_feat = defaultdict(lambda: dict(rx_Bps=0.0, tx_Bps=0.0, active_sources=0,
                                                 src_entropy=0.0, n_flows=0))
-        self.rule_counts = {}          # (dpid, cookie, match) -> packets (cumulatif par épisode)
+        self.rule_counts = {}
         self.n_flowmods = 0
         self.last_latency = deque(maxlen=200)
         self.poll_thread = hub.spawn(self._poll_loop)
 
-    # ==================================================================
-    #  Connexion des datapaths
-    # ==================================================================
     @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
     def on_features(self, ev):
         dp = ev.msg.datapath
@@ -108,20 +100,17 @@ class DeceptionController(app_manager.RyuApp):
             self._install_forwarding(dp)
             self._install_accounting(dp)
             self._install_vips(dp)
-        self.logger.info("datapath %016x connecté (%d au total)", dp.id, len(self.datapaths))
+        self.logger.info("datapath %016x connected (%d in total)", dp.id, len(self.datapaths))
 
     @set_ev_cls(ofp_event.EventOFPStateChange, [MAIN_DISPATCHER, DEAD_DISPATCHER])
     def on_state(self, ev):
         dp = ev.datapath
         if ev.state == DEAD_DISPATCHER and dp.id in self.datapaths:
             del self.datapaths[dp.id]
-            self.logger.warning("datapath %016x déconnecté", dp.id)
+            self.logger.warning("datapath %016x disconnected", dp.id)
         elif ev.state == MAIN_DISPATCHER and dp.id is not None:
             self.datapaths[dp.id] = dp
 
-    # ==================================================================
-    #  Outils OpenFlow
-    # ==================================================================
     def _mod(self, dp, table, prio, match, actions=None, goto=None, ck=0,
              hard=0, idle=0, flags=0):
         p, o = dp.ofproto_parser, dp.ofproto
@@ -165,22 +154,16 @@ class DeceptionController(app_manager.RyuApp):
         if w is not None:
             w.set()
 
-    # ==================================================================
-    #  Règles de base
-    # ==================================================================
     def _install_base(self, dp):
         p, o = dp.ofproto_parser, dp.ofproto
         for t in (T_ACCT, T_DEC, T_FWD):
             dp.send_msg(p.OFPFlowMod(datapath=dp, table_id=t, command=o.OFPFC_DELETE,
                                      out_port=o.OFPP_ANY, out_group=o.OFPG_ANY, match=p.OFPMatch()))
-        # table 0 : IPv6 ignoré (bruit de Mininet), sinon -> table 1
         self._mod(dp, T_ACCT, 50, p.OFPMatch(eth_type=0x86DD), ck=cookie(K_BASE))
         self._mod(dp, T_ACCT, 0, p.OFPMatch(), goto=T_DEC, ck=cookie(K_BASE))
-        # table 1 : piège ARP des adresses virtuelles -> contrôleur (proxy ARP de T_MTD)
         self._mod(dp, T_DEC, 100, p.OFPMatch(eth_type=ether_types.ETH_TYPE_ARP, arp_op=1, arp_tpa=VIP_NET),
                   actions=[p.OFPActionOutput(o.OFPP_CONTROLLER, o.OFPCML_NO_BUFFER)], ck=cookie(K_ARP))
         self._mod(dp, T_DEC, 0, p.OFPMatch(), goto=T_FWD, ck=cookie(K_BASE))
-        # table 2 : broadcast -> flood (arbre), inconnu -> contrôleur
         self._mod(dp, T_FWD, 5, p.OFPMatch(eth_dst="ff:ff:ff:ff:ff:ff"),
                   actions=[p.OFPActionOutput(o.OFPP_FLOOD)], ck=cookie(K_BASE))
         self._mod(dp, T_FWD, 0, p.OFPMatch(),
@@ -192,7 +175,7 @@ class DeceptionController(app_manager.RyuApp):
             self._mod(dp, T_ACCT, 10, p.OFPMatch(eth_src=h["mac"]), goto=T_DEC, ck=cookie(K_ACCT))
 
     def _compute_forwarding(self):
-        """Port de sortie de chaque datapath vers chaque MAC (BFS sur l'arbre)."""
+        """Output port of every datapath towards every MAC (BFS over the tree)."""
         adj = defaultdict(list)
         for a, pa, b, pb in self.wiring["links"]:
             adj[a].append((b, pa))
@@ -203,8 +186,6 @@ class DeceptionController(app_manager.RyuApp):
         for name, h in self.wiring["hosts"].items():
             mac, hd, hp = h["mac"], h["dpid"], h["port"]
             self.host_port[mac] = (hd, hp)
-            # BFS depuis le datapath de l'hôte : pour chaque voisin découvert, le port de
-            # sortie est celui qui ramène vers le parent
             self.fwd_port[(hd, mac)] = hp
             seen = {hd}
             q = deque([hd])
@@ -214,7 +195,6 @@ class DeceptionController(app_manager.RyuApp):
                     if v in seen:
                         continue
                     seen.add(v)
-                    # port de v qui mène à u
                     back = [pv for (w, pv) in adj[v] if w == u]
                     if back:
                         self.fwd_port[(v, mac)] = back[0]
@@ -228,9 +208,6 @@ class DeceptionController(app_manager.RyuApp):
                 self._mod(dp, T_FWD, 10, p.OFPMatch(eth_dst=mac),
                           actions=[p.OFPActionOutput(port)], ck=cookie(K_L2))
 
-    # ==================================================================
-    #  T_MTD : adresses virtuelles, mutations, leurres
-    # ==================================================================
     def _vip_rules(self, dp, node, vip):
         p = dp.ofproto_parser
         n = self.nodes[node]
@@ -278,7 +255,7 @@ class DeceptionController(app_manager.RyuApp):
         t0 = time.time()
         node = int(node)
         if node not in self.nodes:
-            raise ValueError("nœud %d inconnu (reset manquant ?)" % node)
+            raise ValueError("unknown node %d (missing reset?)" % node)
         old = self.node_vip.get(node, old_vip)
         self._delete_node_kind(node, K_VIP_FWD, K_VIP_REV)
         hp_left = self.hp_expiry.get(node, 0) - time.time()
@@ -291,7 +268,6 @@ class DeceptionController(app_manager.RyuApp):
         for dp in list(self.datapaths.values()):
             p = dp.ofproto_parser
             self._vip_rules(dp, node, new_vip)
-            # l'ancienne adresse devient un piège : tout paquet y est compté puis jeté
             self._mod(dp, T_DEC, 150, p.OFPMatch(eth_type=0x0800, ipv4_dst=old),
                       ck=cookie(K_STALE, node), hard=STALE_TTL_S)
             if hp_left > 0:
@@ -303,7 +279,7 @@ class DeceptionController(app_manager.RyuApp):
         t0 = time.time()
         node = int(node)
         if node not in self.honeypots:
-            raise ValueError("aucun leurre défini pour le nœud %d" % node)
+            raise ValueError("no decoy defined for node %d" % node)
         self._delete_node_kind(node, K_HP_FWD, K_HP_REV)
         vip = self.node_vip[node]
         for dp in list(self.datapaths.values()):
@@ -328,9 +304,6 @@ class DeceptionController(app_manager.RyuApp):
         return dict(ok=bool(ok), controller_ms=ms, datapaths=len(self.datapaths),
                     flowmods_total=self.n_flowmods)
 
-    # ==================================================================
-    #  Packet-In : proxy ARP des adresses virtuelles
-    # ==================================================================
     @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
     def on_packet_in(self, ev):
         msg = ev.msg
@@ -342,7 +315,7 @@ class DeceptionController(app_manager.RyuApp):
             return
         node = self.tmtd.get(a.dst_ip)
         if node is None:
-            return                              # adresse retirée ou inconnue : pas de réponse
+            return
         mac = self.nodes[node]["mac"]
         eth = pkt.get_protocol(ethernet.ethernet)
         rep = packet.Packet()
@@ -354,9 +327,6 @@ class DeceptionController(app_manager.RyuApp):
         dp.send_msg(p.OFPPacketOut(datapath=dp, buffer_id=o.OFP_NO_BUFFER, in_port=o.OFPP_CONTROLLER,
                                    actions=[p.OFPActionOutput(in_port)], data=rep.data))
 
-    # ==================================================================
-    #  Statistiques (capteur) : f_flow par datapath
-    # ==================================================================
     def _poll_loop(self):
         while True:
             for dp in list(self.datapaths.values()):
@@ -367,7 +337,7 @@ class DeceptionController(app_manager.RyuApp):
                                                       cookie(K_ACCT), KIND_MASK, p.OFPMatch()))
                     dp.send_msg(p.OFPFlowStatsRequest(dp, 0, T_DEC, o.OFPP_ANY, o.OFPG_ANY,
                                                       0, 0, p.OFPMatch()))
-                except Exception as e:  # ne jamais tuer la boucle de collecte
+                except Exception as e:
                     self.logger.debug("poll %s : %s", dp.id, e)
             hub.sleep(POLL_S)
 
@@ -448,14 +418,11 @@ class DeceptionController(app_manager.RyuApp):
             self._install_accounting(dp)
             self._install_vips(dp)
         ok = self._barrier_all()
-        self.logger.info("câblage reçu : %d hôtes, %d liens, %d règles L2",
+        self.logger.info("wiring received: %d hosts, %d links, %d L2 rules",
                          len(self.wiring["hosts"]), len(self.wiring["links"]), len(self.fwd_port))
         return dict(ok=ok, hosts=len(self.wiring["hosts"]), l2_rules=len(self.fwd_port))
 
 
-# ======================================================================
-#  REST
-# ======================================================================
 def _json(obj, status=200):
     return Response(status=status, content_type="application/json", charset="utf-8",
                     body=json.dumps(obj).encode("utf-8"))
@@ -466,7 +433,7 @@ def _guard(fn):
         try:
             body = json.loads(req.body.decode("utf-8")) if req.body else {}
             return _json(fn(self, body))
-        except Exception as e:      # une requête invalide ne doit jamais arrêter Ryu
+        except Exception as e:
             self.app.logger.exception("REST %s", fn.__name__)
             return _json(dict(ok=False, error="%s: %s" % (type(e).__name__, e)), status=500)
     wrapper.__name__ = fn.__name__

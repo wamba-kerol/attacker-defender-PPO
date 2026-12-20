@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
-Topologie Mininet SDN/Edge/IoT (32 nœuds) pilotée par le contrôleur Ryu de déception.
+SDN/Edge/IoT Mininet topology (32 nodes) driven by the deception Ryu controller.
 
-ORDRE DE LANCEMENT (trois terminaux) :
-    1) Ryu      : ./scripts/start_ryu.sh                 (reste actif)
-    2) Mininet  : sudo ./scripts/start_mininet.sh        (attend Ryu)
+LAUNCH ORDER (three terminals):
+    1) Ryu      : ./scripts/start_ryu.sh                 (stays up)
+    2) Mininet  : sudo ./scripts/start_mininet.sh        (waits for Ryu)
     3) Agents   : python3 train.py --backend ryu ...
 
-Ce script :
-  * attend que Ryu réponde (il ne le lance ni ne l'arrête jamais) ;
-  * construit la topologie décrite par sdn_edge/topology.py (mêmes IP/MAC/DPID que
-    l'environnement RL), avec les délais de liens (TCLink) ;
-  * attend que tous les datapaths soient connectés à Ryu puis lui envoie le câblage
-    (ports), à partir duquel Ryu installe un acheminement L2 proactif sans boucle ;
-  * lance un trafic légitime de fond (chaque IoT -> son serveur Edge) ;
-  * expose un agent RPC JSON (127.0.0.1:9091) utilisé par l'entraînement pour faire
-    émettre de vrais paquets à l'hôte `attacker` et mesurer le trafic légitime ;
-  * reste actif (Ctrl-C pour arrêter) ; option --cli pour la console Mininet.
+This script:
+  * waits for Ryu to answer (it never starts or stops it);
+  * builds the topology described by sdn_edge/topology.py (same IP/MAC/DPID as the
+    RL environment), with link delays (TCLink);
+  * waits until all datapaths are connected to Ryu, then sends it the wiring
+    (ports), from which Ryu installs loop-free proactive L2 forwarding;
+  * starts background legitimate traffic (each IoT -> its Edge server);
+  * exposes a JSON RPC agent (127.0.0.1:9091) used by training to make the
+    `attacker` host send real packets and to measure legitimate traffic;
+  * stays up (Ctrl-C to stop); --cli option for the Mininet console.
 """
 from __future__ import print_function
 
@@ -65,9 +64,9 @@ def wait_for_ryu(rest, timeout):
                 return h
         except Exception:
             pass
-        log("en attente de Ryu sur %s ... (lancez scripts/start_ryu.sh)" % rest)
+        log("waiting for Ryu on %s ... (run scripts/start_ryu.sh)" % rest)
         time.sleep(2)
-    raise SystemExit("Ryu ne répond pas sur %s — abandon (Ryu n'est pas touché)." % rest)
+    raise SystemExit("Ryu does not answer on %s — giving up (Ryu is left untouched)." % rest)
 
 
 def build(spec, args):
@@ -125,9 +124,6 @@ def wiring_of(net, spec):
     return dict(hosts=hosts, links=links, sink=dict(ip=spec.sink["ip"], mac=spec.sink["mac"]))
 
 
-# ======================================================================
-#  Agent RPC
-# ======================================================================
 RTT_RE = re.compile(r"time[=<]([\d.]+)\s*ms")
 
 
@@ -183,7 +179,7 @@ class Agent(object):
             rtts = [r for ok, r in res if ok and r is not None]
             loss = 1.0 - (sum(1 for ok, _ in res if ok) / float(len(res) or 1))
             return dict(ok=True, loss=loss, rtt_ms=(sum(rtts) / len(rtts)) if rtts else None, n=len(res))
-        return dict(ok=False, error="commande inconnue %r" % cmd)
+        return dict(ok=False, error="unknown command %r" % cmd)
 
 
 def serve_rpc(agent, port):
@@ -210,7 +206,7 @@ def serve_rpc(agent, port):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Topologie Mininet du cadre de déception")
+    ap = argparse.ArgumentParser(description="Mininet topology of the deception framework")
     ap.add_argument("--switches", type=int, default=4)
     ap.add_argument("--edge", type=int, default=4)
     ap.add_argument("--ap", type=int, default=4)
@@ -222,15 +218,15 @@ def main():
     ap.add_argument("--rest", default="http://127.0.0.1:8080")
     ap.add_argument("--rpc-port", type=int, default=9091)
     ap.add_argument("--datapath", choices=["kernel", "user"], default="kernel",
-                    help="user = datapath OVS en espace utilisateur (conteneurs sans module noyau)")
-    ap.add_argument("--no-tc", action="store_true", help="liens sans délai/débit (TCLink désactivé)")
+                    help="user = user-space OVS datapath (containers without the kernel module)")
+    ap.add_argument("--no-tc", action="store_true", help="links without delay/bandwidth (TCLink disabled)")
     ap.add_argument("--no-bg-traffic", action="store_true")
-    ap.add_argument("--cli", action="store_true", help="ouvrir la console Mininet")
+    ap.add_argument("--cli", action="store_true", help="open the Mininet console")
     ap.add_argument("--ryu-wait", type=float, default=120.0)
     args = ap.parse_args()
 
     if os.geteuid() != 0:
-        raise SystemExit("Mininet doit être lancé en root : sudo python3 mininet/topology.py")
+        raise SystemExit("Mininet must be run as root: sudo python3 mininet/topology.py")
     from mininet.cli import CLI
     from mininet.log import setLogLevel
     setLogLevel("warning")
@@ -238,11 +234,11 @@ def main():
     spec = TopologySpec(num_switches=args.switches, num_edge=args.edge, num_ap=args.ap,
                         num_iot=args.iot, attacker_ap=args.attacker_ap,
                         link_delays_ms=dict(ap_iot=args.wifi_delay_ms))
-    log("topologie : %d switches + %d Edge + %d AP + %d IoT = %d nœuds (+ %d leurres, puits, attaquant)"
+    log("topology: %d switches + %d Edge + %d AP + %d IoT = %d nodes (+ %d decoys, sink, attacker)"
         % (spec.num_switches, spec.num_edge, spec.num_ap, spec.num_iot, spec.total_nodes,
            len(spec.honeypots)))
     wait_for_ryu(args.rest, args.ryu_wait)
-    log("Ryu répond sur %s" % args.rest)
+    log("Ryu answers on %s" % args.rest)
 
     net, nodes = build(spec, args)
     stop = threading.Event()
@@ -256,41 +252,39 @@ def main():
             if expected <= set(h.get("datapaths", [])):
                 break
             if time.time() - t0 > 60:
-                raise SystemExit("datapaths non connectés à Ryu : %s"
+                raise SystemExit("datapaths not connected to Ryu: %s"
                                  % sorted(expected - set(h.get("datapaths", []))))
             time.sleep(0.5)
-        log("%d datapaths connectés à Ryu" % len(expected))
+        log("%d datapaths connected to Ryu" % len(expected))
         r = http("POST", args.rest + "/deception/wiring", wiring_of(net, spec), timeout=30)
-        log("câblage envoyé à Ryu : %s" % r)
-        # désactiver IPv6 (bruit) dans les hôtes
+        log("wiring sent to Ryu: %s" % r)
         for h in net.hosts:
             h.cmd("sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1")
         time.sleep(1.0)
-        # contrôle de connectivité légitime
         agent = Agent(net, spec)
         chk = agent.handle(dict(cmd="legit", pairs=len([n for n in spec.nodes if n["kind"] == "iot"])))
-        log("trafic légitime IoT -> Edge : perte %.0f %%, RTT moyen %s ms"
+        log("legitimate traffic IoT -> Edge: loss %.0f %%, mean RTT %s ms"
             % (100 * chk["loss"], "%.1f" % chk["rtt_ms"] if chk["rtt_ms"] else "-"))
         if not args.no_bg_traffic:
             for n in spec.nodes:
                 if n["kind"] == "iot":
                     edge = spec.nodes[n["home_edge"]]
                     net.get(n["name"]).cmd("ping -q -i 1 %s > /dev/null 2>&1 &" % edge["ip"])
-            log("trafic de fond lancé (chaque IoT -> son Edge, 1 paquet/s)")
+            log("background traffic started (each IoT -> its Edge, 1 packet/s)")
         srv = serve_rpc(agent, args.rpc_port)
-        log("agent RPC prêt sur 127.0.0.1:%d — vous pouvez lancer l'entraînement :" % args.rpc_port)
+        log("RPC agent ready on 127.0.0.1:%d — you can start training:" % args.rpc_port)
         log("    python3 train.py --backend ryu --scenario iot")
         if args.cli:
             CLI(net)
         else:
             signal.signal(signal.SIGTERM, lambda *a: stop.set())
-            log("Mininet reste actif. Ctrl-C pour arrêter.")
+            log("Mininet stays up. Ctrl-C to stop.")
             while not stop.is_set():
                 stop.wait(1.0)
     except KeyboardInterrupt:
         pass
     finally:
-        log("arrêt de Mininet (Ryu reste actif)")
+        log("stopping Mininet (Ryu stays up)")
         if srv is not None:
             srv.shutdown()
         for h in net.hosts:
